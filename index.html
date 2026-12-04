@@ -2,12 +2,28 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<!--son:bas-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-xzy1LGW76VvAmzAfdt31iji7s1MyLq+UeXUDrEX1N0w='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuaTro Studio">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="QuaTro Studio">
+<meta property="og:description" content="QuaTro Studio: Türkiye&#x27;den iki kişilik bağımsız oyun stüdyosu. Hikâye odaklı, kararlarınla değişen ve oynarken bir şey öğreten oyunlar.">
+<meta property="og:url" content="https://geylanikaragenc.github.io/quatrostudio-web/">
+<meta property="og:image" content="https://geylanikaragenc.github.io/quatrostudio-web/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuaTro Studio logosu ve QuaTro Cyber Simulator">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/logo-512.png">
+<!--son:bitis-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuaTro Studio</title>
 <meta name="description" content="QuaTro Studio: Türkiye'den iki kişilik bağımsız oyun stüdyosu. Hikâye odaklı, kararlarınla değişen ve oynarken bir şey öğreten oyunlar.">
 <link rel="icon" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/fontlar.css">
 <link rel="stylesheet" href="css/site.css">
 <script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
 </head>
@@ -30,7 +46,7 @@
 .sema .dugum{cursor:pointer;transition:r .25s}
 .sema .baglanti{stroke-dasharray:600;stroke-dashoffset:600;animation:ciz 1.6s .2s ease forwards}
 @keyframes ciz{to{stroke-dashoffset:0}}
-@media(max-width:760px){.sahne{grid-template-columns:1fr 1fr}.sahne svg.sema{grid-column:1/-1;grid-row:1;max-height:300px}.ilke{grid-row:auto}}
+@media(max-width:760px){.sahne{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ilke{padding:14px;overflow-wrap:anywhere}.sahne svg.sema{grid-column:1/-1;grid-row:1;max-height:300px}.ilke{grid-row:auto!important;grid-column:auto!important}}
 </style>
 <section class="band hero"><div class="in">
   <h1>Kararlarınla değişen dünyalar kuruyoruz.</h1>

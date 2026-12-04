@@ -41,8 +41,8 @@
     <div><a class="logo" href="index.html">${Q}<span>QuaTro Studio</span></a><p class="mut kucuk" style="margin-top:12px">Türkiye'den iki kişilik bağımsız oyun stüdyosu. Kararlarınla değişen, oynarken bir şey öğreten oyunlar.</p></div>
     <div><h4>Oyunlar</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="oyunlar.html">Tüm oyunlar</a></li><li><a href="${OYUN_ADRESI}" rel="noopener">Tarayıcıda oyna</a></li></ul></div>
     <div><h4>Stüdyo</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="gunluk.html">Günlük</a></li><li><a href="basin.html">Basın kiti</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
-    <div><h4>Yasal</h4><ul><li><a href="gizlilik.html">Gizlilik</a></li><li><a href="kosullar.html">Kullanım koşulları</a></li></ul></div></div>
-    <div class="telif"><span>© 2026 QuaTro Studio. Tüm hakları saklıdır.</span><span>quatrostudio.com</span></div>`;
+    <div><h4>Yasal</h4><ul><li><a href="gizlilik.html">Gizlilik</a></li><li><a href="kosullar.html">Kullanım koşulları</a></li><li><a href="kosullar.html#kunye">Künye</a></li></ul></div></div>
+    <div class="telif"><span>© 2026 QuaTro Studio. Tüm hakları saklıdır.</span><span>Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye</span></div>`;
   document.body.append(alt);
 
   // Kopyala düğmeleri: data-kopyala="#hedef" ya da data-metin="..."
