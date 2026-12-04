@@ -11,6 +11,9 @@ window.QSV = {
     { id: "oyuncu",  ad: "Sen",            rol: "Ajan",                                metin: "Hangi fraksiyona katılacağına, kimi koruyacağına ve şehrin karanlığını nasıl kullanacağına sen karar verirsin." },
   ],
   GUNLUK: [
+    { id: "sehir-gezilebilir", tarih: "4 Aralık 2026", etiket: "Güncelleme", baslik: "Sürüm 1.1: şehir artık gezilebilir",
+      ozet: "QuaTro'da artık sekmeler arasında değil, şehrin içinde dolaşıyorsun: 8 mekân, konuşmalar ve seçimler.",
+      metin: ["1.1 sürümüyle oyunun yapısını baştan kurduk. Evinden çıkıp Mavi Fincan'a, hastaneye, bankaya, üniversiteye, haber merkezine, karakola ve Bodrum'a gidebiliyorsun. Her mekânda incelenecek eşyalar ve konuşulacak insanlar var.", "Konuşmalarda seçenekleri sen seçiyorsun; seçimlerin ilişkilerini, itibarını ve hikâyenin gidişatını değiştiriyor. Karakterler artık konuşurken kendilerine özgü bir mırıltıyla sesleniyor. Proxy sunucuları da artık başta hazır gelmiyor: Darknet Market'ten kiralayıp ağına ekliyorsun."] },
     { id: "web-yayini", tarih: "4 Aralık 2026", etiket: "Duyuru", baslik: "QuaTro tarayıcıda yayında",
       ozet: "Oyunun tamamı artık tarayıcıda ücretsiz oynanabiliyor. Google Play sürümü test aşamasında.",
       metin: ["QuaTro Cyber Simulator'ın web sürümünü yayına aldık. Oyunun tamamı ücretsiz; hesap açmak gerekmiyor ve ilk açılıştan sonra internetsiz de oynanıyor.", "Android sürümü için Google Play test sürecine başlıyoruz. Bilgisayar için Steam sürümünü de planlıyoruz."] },
