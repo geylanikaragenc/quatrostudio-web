@@ -1,0 +1,64 @@
+/* VOICE: kurumsal, sakin, kendinden emin; iki kişilik bağımsız oyun stüdyosu
+   IDEA: stüdyonun logosu olan "dört düğümlü Q" bir ağ şeması gibi davranır; her bölüm bir düğüme bağlanır
+   PICTURE: anasayfada büyük, tıklanabilir Q şeması; düğümler stüdyonun dört ilkesini açar
+   COLOUR and TYPE: beyaz zemin + kobalt alan, dört düğüm rengi yalnızca işaret olarak; gece: aynı fikir koyu zeminde. Unbounded başlık + Manrope metin
+   LAYOUT: tam genişlik bantlar, 1200px içerik, 600px altı tek sütun */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0a0c11);--ink:light-dark(#0e1320,#e9edf4);--mut:light-dark(#566072,#9ba4b4);
+  --line:light-dark(#e2e5ea,#232937);--card:light-dark(#f5f5f3,#12151d);--field:light-dark(#1d36f0,#2a43ff);--fink:#fff;
+  --n1:light-dark(#00a86b,#21d68f);--n2:light-dark(#0098b8,#2cd3f5);--n3:light-dark(#c99700,#f5c518);--n4:light-dark(#e5244a,#ff4d6b);
+  --r:14px;--w:1200px;--sh:0 1px 0 var(--line)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;transition:background .25s,color .25s}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.2vw,56px);font-weight:700}h2{font-size:clamp(26px,3.4vw,38px);font-weight:700}h3{font-size:19px;font-weight:600}
+p{margin:0 0 1em;max-width:68ch}a{color:inherit}
+.in{max-width:var(--w);margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.alan{background:var(--field);color:var(--fink)}.alan .mut{color:#dfe4ff}
+.mut{color:var(--mut)}.kucuk{font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;font:600 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.dolu{background:var(--ink);color:var(--bg);border-color:var(--ink)}.alan .btn.dolu{background:#fff;color:#1123b8;border-color:#fff}
+.btn:hover{transform:translateY(-1px)}
+:focus-visible{outline:3px solid var(--n2);outline-offset:3px}
+.etiket{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.etiket.canli{color:var(--n1);border-color:currentColor}.etiket.yakin{color:var(--n3);border-color:currentColor}.etiket.plan{color:var(--n2);border-color:currentColor}
+.ornek{font-size:13px;color:var(--mut);font-style:italic}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* üst menü */
+.ust{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:var(--sh)}
+.ust .in{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px);max-width:calc(var(--w) + 10vw)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px Unbounded,sans-serif;white-space:nowrap}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mut)}
+.nav a:hover,.nav a[aria-current=page]{color:var(--ink);background:var(--card)}
+.tema{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.tema button{border:0;background:none;color:var(--mut);min-width:38px;min-height:38px;border-radius:999px;cursor:pointer;display:grid;place-items:center}
+.tema button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tema svg{width:18px;height:18px}
+.menu-ac{display:none;margin-left:auto;border:1px solid var(--line);background:none;color:var(--ink);border-radius:10px;min-height:44px;padding:0 14px;font:600 15px Manrope,sans-serif}
+@media(max-width:860px){.menu-ac{display:block}.nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bg);flex-direction:column;padding:8px max(5vw,16px) 16px;box-shadow:0 8px 20px #0002}.nav.acik{display:flex}.nav a{padding:12px}.tema{margin-left:8px}}
+
+/* alt bilgi */
+.alt{border-top:1px solid var(--line);padding:48px max(5vw,16px) 32px}
+.alt .in{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr));gap:32px}
+.alt h4{font:700 14px Manrope,sans-serif;margin:0 0 10px}.alt ul{list-style:none;margin:0;padding:0}.alt li{margin:6px 0}.alt a{color:var(--mut);text-decoration:none}.alt a:hover{color:var(--ink)}
+.telif{max-width:var(--w);margin:32px auto 0;color:var(--mut);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.alt .in{grid-template-columns:1fr 1fr}.alt .in>div:first-child{grid-column:1/-1}}
+
+/* ortak bileşenler */
+.izgara{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.kart{background:var(--card);border-radius:var(--r);padding:24px;border:1px solid var(--line)}
+.sayfa-bas{padding:clamp(40px,6vw,80px) max(5vw,16px) 24px}
+.sayfa-bas p{font-size:18px;color:var(--mut)}
+details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mut)}details[open] summary::after{content:"–"}details p{margin:10px 0 0;color:var(--mut)}
+.kopyala{font:600 14px Manrope,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;min-height:38px;padding:0 12px;cursor:pointer}
+.bildirim{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:600;z-index:50;opacity:0;transition:opacity .2s;pointer-events:none}.bildirim.goster{opacity:1}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mut)}}
+.taslak{background:var(--n3);color:#111;text-align:center;font-size:13px;font-weight:700;padding:6px 12px}

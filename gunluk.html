@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Günlük — QuaTro Studio</title>
+<meta name="description" content="QuaTro Studio geliştirme günlüğü ve duyurular.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.arac{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.arac input{font:16px Manrope,sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 240px}
+.arac button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.arac button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.yazi{padding:28px 0;border-bottom:1px solid var(--line)}
+.yazi .ust-bilgi{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:6px}
+</style>
+<section class="sayfa-bas"><div class="in"><h1>Günlük</h1><p>Geliştirme notları, duyurular ve stüdyodan haberler.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in" style="max-width:860px">
+  <div class="arac"><input type="search" id="ara" placeholder="Yazılarda ara" aria-label="Yazılarda ara"><div id="etiketler" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div id="yazilar"></div><p id="bos" class="mut" hidden>Aramana uyan yazı yok.</p>
+</div></section>
+<script src="js/site.js"></script>
+<script src="js/veri.js"></script>
+<script>
+{
+  const kac = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let etiket = "Tümü";
+  const ETK = ["Tümü", ...new Set(QSV.GUNLUK.map(y => y.etiket))];
+  const eb = document.getElementById("etiketler"), ara = document.getElementById("ara");
+  eb.innerHTML = ETK.map(e => `<button aria-pressed="${e === etiket}">${kac(e)}</button>`).join("");
+  const ciz = () => {
+    const q = ara.value.trim().toLocaleLowerCase("tr");
+    const l = QSV.GUNLUK.filter(y => (etiket === "Tümü" || y.etiket === etiket) && (!q || (y.baslik + " " + y.ozet + " " + y.metin.join(" ")).toLocaleLowerCase("tr").includes(q)));
+    document.getElementById("yazilar").innerHTML = l.map(y => `<article class="yazi" id="${y.id}"><div class="ust-bilgi"><time>${kac(y.tarih)}</time><span class="etiket">${kac(y.etiket)}</span></div><h2 style="font-size:26px">${kac(y.baslik)}</h2>${y.metin.map(p => `<p>${kac(p)}</p>`).join("")}</article>`).join("");
+    document.getElementById("bos").hidden = l.length > 0;
+  };
+  eb.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; etiket = b.textContent; eb.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); ciz(); });
+  ara.addEventListener("input", ciz); ciz();
+  if (location.hash) { const h = document.getElementById(location.hash.slice(1)); h && h.scrollIntoView(); }
+}
+</script>
+</body>
+</html>

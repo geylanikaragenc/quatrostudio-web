@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro Cyber Simulator</title>
+<meta name="description" content="QuaTro Cyber Simulator: kurgusal bir şehirde hikâye odaklı siber strateji oyunu. 13 son, 19 güvenlik konusu, 24 mekân.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.q-bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.q-bas .rozetler{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sayilar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.sayilar div{border-top:3px solid var(--field);padding-top:10px}.sayilar b{display:block;font:700 34px Unbounded,sans-serif}.sayilar span{color:var(--mut);font-size:14px}
+.galeri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.galeri figure{flex:0 0 min(240px,70%);scroll-snap-align:start;margin:0}
+.galeri img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.galeri figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.galeri-dugme{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.sekmeler{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.sekmeler button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sekmeler button[aria-selected=true]{background:var(--field);border-color:var(--field);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.panel[hidden]{display:none}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+@media(max-width:760px){.q-bas,.panel{grid-template-columns:1fr}.sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="in q-bas">
+  <div>
+    <div class="rozetler"><span class="etiket canli">Tarayıcıda oynanabilir</span><span class="etiket yakin">Google Play: test aşamasında</span><span class="etiket plan">Steam: planlanıyor</span><span class="etiket">13+</span></div>
+    <h1>QuaTro Cyber Simulator</h1>
+    <p style="font-size:18px" class="mut">Kurgusal bir şehirde geçen, hikâye odaklı bir siber strateji oyunu. Ağ haritasında hedefini seç, araya proxy düğümleri ekleyerek zaman kazan, bulmacaları iz sayacı dolmadan çöz. Gelen kutuna düşen kararlar günler sonra karşına çıkar.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dolu" data-oyun href="#">Tarayıcıda ücretsiz oyna</a><a class="btn" href="#sss">Sık sorulanlar</a></div>
+    <div class="sayilar" id="sayilar"></div>
+  </div>
+  <div>
+    <div class="galeri-dugme"><button class="kopyala" id="geri" aria-label="Önceki görsel">←</button><button class="kopyala" id="ileri" aria-label="Sonraki görsel">→</button></div>
+    <div class="galeri" id="galeri" tabindex="0" aria-label="Ekran görüntüleri">
+      <figure><img src="img/ss/menu.webp" alt="QuaTro ana menüsü"><figcaption>Ana menü</figcaption></figure>
+      <figure><img src="img/ss/harita.webp" alt="Ağ haritası ekranı"><figcaption>Ağ haritası ve hedef seçimi</figcaption></figure>
+      <figure><img src="img/ss/bulmaca.webp" alt="Bulmaca ekranı"><figcaption>İz sayacına karşı bulmaca</figcaption></figure>
+      <figure><img src="img/ss/posta.webp" alt="Gelen kutusu ve karakter"><figcaption>Gelen kutusu ve kararlar</figcaption></figure>
+      <figure><img src="img/ss/bilgi.webp" alt="Bilgi bankası"><figcaption>Bilgi Bankası</figcaption></figure>
+      <figure><img src="img/ss/borsa.webp" alt="Kripto borsası ekranı"><figcaption>Kurgusal kripto borsası</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="in">
+  <h2>Neler var?</h2>
+  <div class="sekmeler" role="tablist" id="sekmeler">
+    <button role="tab" aria-selected="true" aria-controls="p0" id="s0">Hikâye</button>
+    <button role="tab" aria-selected="false" aria-controls="p1" id="s1">Oynanış</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="s2">Öğrenme</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="s3">İlerleme</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="s0"><p>Hikâye e-postayla gelir. Bir hemşire, bir kafe sahibi, bir gazeteci, üniversiteli kuzenin, rakip hacker Vex ve seni izleyen Komiser Kaya… Verdiğin kararların yankıları günler sonra karşına çıkar.</p><ul><li>13 farklı son</li><li>"Karartma": şehrin havalimanı, limanı, suyu ve elektriği hedefte</li><li>3 fraksiyon ya da bağımsız yol</li></ul></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="s1" hidden><p>Ağ haritasında rotanı kur, iz sayacına karşı yarış. Görevler bulmaca ve mini oyun aşamalarından oluşur; yakalanırsan avukat tutar ya da her şeyi bırakıp kaçarsın.</p><ul><li>6 mini oyun: firewall kırma, paket avı, bellek dizisi, şifre kırma, port avı, sinyal eşleme</li><li>Üs yükseltmeleri ve 14. günden sonra kontrat görevleri</li><li>Kurgusal kripto borsası</li></ul></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="s2" hidden><p>Her bulmaca gerçek bir güvenlik kavramını savunma amaçlı öğretir. Öğrendiklerin Bilgi Bankası'nda birikir, sınavlarla pekişir.</p><ul><li>19 konu: oltalama, SMS ve QR tuzakları, ses taklidi, MFA, SIM kart değiştirme, sahte iş ilanları, endüstriyel sistemler…</li><li>Her konu için senaryo bulmacaları ve sınavlar</li></ul></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="s3" hidden><p>İlerlemen yalnızca cihazında saklanır. 5 kayıt slotu, kaydı dışa/içe aktarma ve Yeni Oyun+ vardır.</p><ul><li>Zer0 Dosyası'nın 8 parçası</li><li>Günün Hedefi ve seri ödülleri</li><li>34 başarım</li></ul></div>
+</div></section>
+
+<section class="band" id="sss"><div class="in" style="max-width:820px">
+  <h2>Sık sorulanlar</h2>
+  <details><summary>Oyun ücretli mi?</summary><p>Hayır. Oyunun tamamı ücretsiz oynanır. Google Play sürümünde isteğe bağlı destek paketleri ve reklamsız oyun seçeneği olacak.</p></details>
+  <details><summary>Hesap açmam gerekiyor mu?</summary><p>Hayır. Kayıtların yalnızca cihazında tutulur; kaydını dosya olarak dışa aktarıp başka cihaza taşıyabilirsin.</p></details>
+  <details><summary>İnternetsiz oynanır mı?</summary><p>Evet. İlk açılıştan sonra oyun dosyaları cihazına kaydedilir.</p></details>
+  <details><summary>Oyun gerçek "hack" öğretiyor mu?</summary><p>Hayır. Oyun tamamen kurgusaldır ve gerçek sistemlere hiçbir şey yapmaz. Bulmacalar dolandırıcılıktan ve saldırılardan korunmayı öğreten temel güvenlik kavramlarını anlatır.</p></details>
+  <details><summary>Hangi dilde?</summary><p>Şimdilik Türkçe. Steam sürümüyle birlikte İngilizce de planlıyoruz.</p></details>
+</div></section>
+<script src="js/site.js"></script>
+<script src="js/veri.js"></script>
+<script>
+{
+  document.getElementById("sayilar").innerHTML = QSV.QUATRO.sayilar.map(([s, a]) => `<div><b>${s}</b><span>${a}</span></div>`).join("");
+  const gal = document.getElementById("galeri");
+  const kay = y => gal.scrollBy({ left: y * (gal.querySelector("figure").offsetWidth + 16), behavior: "smooth" });
+  document.getElementById("geri").addEventListener("click", () => kay(-1));
+  document.getElementById("ileri").addEventListener("click", () => kay(1));
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") kay(-1); if (e.key === "ArrowRight") kay(1); });
+  const sek = [...document.querySelectorAll("#sekmeler button")];
+  const ac = i => sek.forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); document.getElementById("p" + j).hidden = i !== j; });
+  sek.forEach((b, i) => { b.addEventListener("click", () => ac(i)); b.addEventListener("keydown", e => { if (e.key === "ArrowRight") { ac((i + 1) % 4); sek[(i + 1) % 4].focus(); } if (e.key === "ArrowLeft") { ac((i + 3) % 4); sek[(i + 3) % 4].focus(); } }); });
+}
+</script>
+</body>
+</html>

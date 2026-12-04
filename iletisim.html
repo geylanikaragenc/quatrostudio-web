@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim — QuaTro Studio</title>
+<meta name="description" content="QuaTro Studio ile iletişim.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.ilet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.posta{font:700 clamp(20px,3vw,28px) Unbounded,sans-serif;word-break:break-all}
+.konu{display:grid;gap:10px}
+.konu label{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.konu input{width:20px;height:20px;accent-color:var(--field)}
+.konu label:has(input:checked){border-color:var(--field)}
+@media(max-width:760px){.ilet{grid-template-columns:1fr}}
+</style>
+<section class="sayfa-bas"><div class="in"><h1>İletişim</h1><p>Soru, öneri, hata bildirimi ya da iş birliği: e-postayla yazın, en kısa sürede dönelim.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in ilet">
+  <div>
+    <p class="mut">E-posta</p>
+    <p class="posta" id="posta">iletisim@quatrostudio.com</p>
+    <p class="ornek">Bu adres alan adı alındığında açılacak. O zamana kadar: geylani.karagenc34@gmail.com</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="kopyala" data-kopyala="#posta">Adresi kopyala</button><a class="btn dolu" id="yaz" href="mailto:iletisim@quatrostudio.com">E-posta yaz</a></div>
+    <p class="mut kucuk" style="margin-top:20px">Sitede form yok; bu yüzden sizden hiçbir kişisel veri toplanmaz. Yazdığınız e-posta yalnızca cevap vermek için kullanılır.</p>
+  </div>
+  <div>
+    <p class="mut">Konu seç, e-postanın başlığı hazır gelsin</p>
+    <div class="konu" id="konu" role="radiogroup" aria-label="Konu">
+      <label><input type="radio" name="k" value="Soru" checked> Genel soru</label>
+      <label><input type="radio" name="k" value="Hata bildirimi"> Oyunda hata buldum</label>
+      <label><input type="radio" name="k" value="Satın alma / iade"> Satın alma ya da iade</label>
+      <label><input type="radio" name="k" value="KVKK başvurusu"> Kişisel veri başvurusu (KVKK)</label>
+      <label><input type="radio" name="k" value="Basın / iş birliği"> Basın ya da iş birliği</label>
+    </div>
+  </div>
+</div></section>
+<script src="js/site.js"></script>
+<script src="js/veri.js"></script>
+<script>
+{
+  const yaz = document.getElementById("yaz"), konu = document.getElementById("konu");
+  const g = () => { const k = konu.querySelector("input:checked").value; yaz.href = "mailto:iletisim@quatrostudio.com?subject=" + encodeURIComponent("[QuaTro] " + k); };
+  konu.addEventListener("change", g); g();
+}
+</script>
+</body>
+</html>

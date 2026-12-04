@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro Studio</title>
+<meta name="description" content="QuaTro Studio: Türkiye'den iki kişilik bağımsız oyun stüdyosu. Hikâye odaklı, kararlarınla değişen ve oynarken bir şey öğreten oyunlar.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hero h1{max-width:16ch}
+.hero .giris{font-size:19px;color:var(--mut);max-width:56ch}
+.hero .eylem{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}
+.sahne{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:18px 24px;align-items:center}
+.sahne svg.sema{grid-column:2;grid-row:1/3;width:100%;height:auto;max-height:440px}
+.ilke{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 20px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);transition:border-color .2s,opacity .2s,transform .2s}
+.ilke b{display:flex;align-items:center;gap:10px;font:600 17px Unbounded,sans-serif}
+.ilke b i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.ilke span{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.ilke[aria-pressed=true]{border-color:var(--c);transform:translateY(-2px)}
+.sahne.secili .ilke[aria-pressed=false]{opacity:.55}
+.ilke:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sema .dugum{cursor:pointer;transition:r .25s}
+.sema .baglanti{stroke-dasharray:600;stroke-dashoffset:600;animation:ciz 1.6s .2s ease forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+@media(max-width:760px){.sahne{grid-template-columns:1fr 1fr}.sahne svg.sema{grid-column:1/-1;grid-row:1;max-height:300px}.ilke{grid-row:auto}}
+</style>
+<section class="band hero"><div class="in">
+  <h1>Kararlarınla değişen dünyalar kuruyoruz.</h1>
+  <p class="giris">QuaTro Studio, Türkiye'den iki kişilik bağımsız bir oyun stüdyosu. Hikâye odaklı, strateji isteyen ve oynarken gerçek bir şey öğreten oyunlar yapıyoruz.</p>
+  <div class="eylem"><a class="btn dolu" data-oyun href="#">QuaTro'yu tarayıcıda oyna</a><a class="btn" href="oyunlar.html">Oyunlarımız</a></div>
+  <div class="sahne" id="sahne">
+    <button class="ilke" data-i="0" style="--c:var(--n1);grid-column:1;grid-row:1" aria-pressed="false"><b><i></i>Hikâye</b><span>Seçimlerin oyunun sonunu değiştirir.</span></button>
+    <button class="ilke" data-i="1" style="--c:var(--n2);grid-column:3;grid-row:1" aria-pressed="false"><b><i></i>Strateji</b><span>Refleks değil, iyi düşünülmüş karar.</span></button>
+    <button class="ilke" data-i="2" style="--c:var(--n3);grid-column:1;grid-row:2" aria-pressed="false"><b><i></i>Öğrenme</b><span>Oynarken gerçek bilgi.</span></button>
+    <button class="ilke" data-i="3" style="--c:var(--n4);grid-column:3;grid-row:2" aria-pressed="false"><b><i></i>Oyuncu</b><span>Zamanına ve gizliliğine saygı.</span></button>
+    <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studio logosu: dört düğümlü Q; her düğüm bir ilke">
+      <circle cx="188" cy="188" r="132" fill="none" stroke="var(--field)" stroke-width="30"/>
+      <line x1="245" y1="245" x2="340" y2="340" stroke="var(--field)" stroke-width="34" stroke-linecap="round"/>
+      <g fill="none" stroke="var(--mut)" stroke-width="4">
+        <path class="baglanti" d="M144 144H232V232H144Z"/><path class="baglanti" d="M144 144L232 232"/>
+      </g>
+      <g id="dugumler"></g>
+    </svg>
+  </div>
+  <p id="ilke-metin" class="mut" aria-live="polite" style="margin-top:20px;min-height:3.2em">Bir düğüme ya da kutuya dokun: stüdyomuzun dört ilkesi, logomuzdaki dört düğümdür.</p>
+</div></section>
+
+<style>
+.oyunlar{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px}
+.oyun-kart{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card)}
+.oyun-kart .vitrin{display:flex;gap:12px;padding:24px 24px 0;overflow:hidden;height:300px;align-items:flex-end;background:var(--field)}
+.oyun-kart .vitrin img{width:150px;flex:none;border-radius:16px 16px 0 0;box-shadow:0 10px 30px #0006;transition:transform .3s}
+.oyun-kart .vitrin img:nth-child(2){transform:translateY(-24px)}
+.oyun-kart:hover .vitrin img{transform:translateY(-8px)}.oyun-kart:hover .vitrin img:nth-child(2){transform:translateY(-32px)}
+.oyun-kart .govde{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.oyun-kart .rozetler{display:flex;gap:8px;flex-wrap:wrap}
+.gelecek .vitrin{background:linear-gradient(160deg,#141a2a,#2a1747);align-items:center;justify-content:center}
+.gelecek .vitrin svg{width:180px;height:180px}
+@media(max-width:860px){.oyunlar{grid-template-columns:1fr}}
+</style>
+<section class="band" id="oyunlar" style="padding-top:24px"><div class="in">
+  <h2>Oyunlarımız</h2>
+  <div class="oyunlar">
+    <article class="oyun-kart">
+      <div class="vitrin" aria-hidden="true"><img src="img/ss/menu.webp" alt=""><img src="img/ss/harita.webp" alt=""><img src="img/ss/posta.webp" alt=""></div>
+      <div class="govde">
+        <div class="rozetler"><span class="etiket canli">Tarayıcıda oynanabilir</span><span class="etiket yakin">Google Play: test aşamasında</span><span class="etiket plan">Steam: planlanıyor</span></div>
+        <h3>QuaTro Cyber Simulator</h3>
+        <p class="mut">Kurgusal bir şehirde siber strateji. Ağ haritasında hedefini seç, iz sayacını yen; gelen kutuna düşen kararlar şehri ve 13 farklı sonu belirler.</p>
+        <div><a class="btn dolu" href="quatro.html">Oyunu tanı</a></div>
+      </div>
+    </article>
+    <article class="oyun-kart gelecek">
+      <div class="vitrin" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 8 92 30v40L50 92 8 70V30Z" fill="none" stroke="#8fa2ff" stroke-width="2"/><path d="M50 8v84M8 30l84 40M92 30 8 70" stroke="#8fa2ff55" stroke-width="1"/><circle cx="50" cy="50" r="6" fill="#ff4d6b"/></svg></div>
+      <div class="govde">
+        <div class="rozetler"><span class="etiket">Geliştirmede</span></div>
+        <h3>Adı henüz açıklanmadı</h3>
+        <p class="mut">Gün gün verdiğin kararlara göre değişen, 3B açık dünya bir hikâye oyunu. QuaTro'dan sonraki büyük projemiz.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.karakter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.k-sahne{position:relative;aspect-ratio:5/6;max-height:520px;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#3a4cff55,transparent 60%),#0d1020;overflow:hidden}
+.k-sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.k-liste{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.k-liste button{all:unset;box-sizing:border-box;cursor:pointer;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#0d1020}
+.k-liste button img{width:200%;margin-left:-50%;margin-top:-10%}
+.k-liste button[aria-pressed=true]{border-color:var(--field);box-shadow:0 0 0 3px color-mix(in srgb,var(--field) 30%,transparent)}
+.k-liste button:focus-visible{outline:3px solid var(--n2);outline-offset:2px}
+.k-ad{font:700 26px Unbounded,sans-serif;margin:0}.k-rol{color:var(--n2);font-weight:700;margin:4px 0 12px}
+@media(max-width:760px){.karakter{grid-template-columns:1fr}.k-sahne{max-height:380px}}
+</style>
+<section class="band" style="background:var(--card)"><div class="in karakter">
+  <div class="k-sahne" aria-hidden="true"><img id="k-resim" src="img/k/zer0.webp" alt=""></div>
+  <div>
+    <h2>Şehrin insanları</h2>
+    <p class="mut">QuaTro'nun karakterlerini Blender'da 3B olarak modelledik. Oyunda nefes alıyor, göz kırpıyor ve seninle konuşuyorlar.</p>
+    <div class="k-liste" id="k-liste" role="group" aria-label="Karakter seç"></div>
+    <p class="k-ad" id="k-ad"></p><p class="k-rol" id="k-rol"></p><p id="k-metin" class="mut"></p>
+  </div>
+</div></section>
+
+<style>
+.bulmaca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.sifre{font:700 clamp(28px,5vw,48px) Unbounded,sans-serif;letter-spacing:.12em;word-break:break-all}
+.sifre.dogru{color:#7dffb7}
+.kaydir{width:100%;accent-color:#fff;height:44px}
+.sonuc{min-height:3em;font-weight:600}
+@media(max-width:760px){.bulmaca{grid-template-columns:1fr}}
+</style>
+<section class="band alan"><div class="in bulmaca">
+  <div>
+    <h2>Bir bulmaca dene</h2>
+    <p class="mut">QuaTro'daki her bulmaca gerçek bir güvenlik kavramı öğretir. Bu, iki bin yıllık Sezar şifresi: her harf alfabede aynı sayıda kaydırılmış. Kaydırıcıyla anahtarı bul.</p>
+    <p class="kucuk mut">Neden önemli? Sezar şifresinin yalnızca 29 olası anahtarı var, bu yüzden denemeyle saniyeler içinde kırılır. Bugünkü şifreleme yöntemleri ise sayısız anahtar kullanır.</p>
+  </div>
+  <div>
+    <div class="sifre" id="sifre" aria-live="polite"></div>
+    <label for="kaydir" class="kucuk">Anahtar: <b id="anahtar">0</b></label>
+    <input type="range" id="kaydir" class="kaydir" min="0" max="28" value="0">
+    <p class="sonuc" id="sonuc"></p>
+    <button class="btn" id="yeni">Yeni kelime</button>
+  </div>
+</div></section>
+
+<style>
+.yol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.yol li{position:relative;padding:28px 20px 0 0;border-top:3px solid var(--line)}
+.yol li::before{content:"";position:absolute;top:-10px;left:0;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--c)}
+.yol li.tamam::before{background:var(--c)}
+.yol time{font-weight:700;color:var(--c)}
+@media(max-width:760px){.yol{grid-template-columns:1fr}.yol li{border-top:0;border-left:3px solid var(--line);padding:0 0 26px 24px}.yol li::before{top:2px;left:-10px}}
+</style>
+<section class="band"><div class="in">
+  <h2>Yol haritası</h2>
+  <ol class="yol">
+    <li class="tamam" style="--c:var(--n1)"><time>Aralık 2026</time><h3>QuaTro web'de</h3><p class="mut kucuk">Oyunun tamamı tarayıcıda ücretsiz oynanabilir.</p></li>
+    <li style="--c:var(--n3)"><time>Sırada</time><h3>Google Play</h3><p class="mut kucuk">Android sürümü test aşamasında.</p></li>
+    <li style="--c:var(--n2)"><time>Planlanıyor</time><h3>Steam</h3><p class="mut kucuk">Reklamsız, tam sürüm bilgisayar oyunu ve İngilizce dil desteği.</p></li>
+    <li style="--c:var(--n4)"><time>Geliştirmede</time><h3>3B açık dünya</h3><p class="mut kucuk">Yeni oyunumuz; ayrıntılar yakında.</p></li>
+  </ol>
+</div></section>
+
+<style>
+.haber{display:block;text-decoration:none;padding:22px;border-radius:var(--r);border:1px solid var(--line)}
+.haber:hover{border-color:var(--field)}.haber time{font-size:14px;color:var(--mut)}.haber h3{margin:6px 0}
+</style>
+<section class="band" style="padding-top:0"><div class="in">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>Günlükten</h2><a class="btn" href="gunluk.html">Tüm yazılar</a></div>
+  <div class="izgara" id="son-haberler" style="margin-top:12px"></div>
+</div></section>
+
+<script src="js/site.js"></script>
+<script src="js/veri.js"></script>
+<script>
+{
+  // Ana sahne: dört ilke ↔ dört düğüm
+  const ILKE = [
+    ["Hikâye", "var(--n1)", 144, 144, "Her oyunumuz bir hikâyeyle başlar. Verdiğin kararlar karakterlerin hayatını, şehri ve oyunun sonunu değiştirir; QuaTro'da 13 farklı son var."],
+    ["Strateji", "var(--n2)", 232, 144, "Hızlı parmaklar değil, iyi düşünülmüş kararlar kazanır. Riski, zamanı ve kaynakları dengelemek oyunun kalbidir."],
+    ["Öğrenme", "var(--n3)", 144, 232, "Oynarken gerçek bir şey öğrenirsin. QuaTro'da oltalamadan SIM kart dolandırıcılığına 19 siber güvenlik konusu, savunma amaçlı anlatılır."],
+    ["Oyuncu", "var(--n4)", 232, 232, "Hesap açtırmayız, gereksiz veri toplamayız. Reklam yalnızca izin verirsen gösterilir; oyunun tamamı ücretsiz oynanır."],
+  ];
+  const sahne = document.getElementById("sahne"), metin = document.getElementById("ilke-metin"), g = document.getElementById("dugumler");
+  g.innerHTML = ILKE.map(([ad, c, x, y], i) => `<circle class="dugum" data-i="${i}" cx="${x}" cy="${y}" r="20" fill="${c}" tabindex="0" role="button" aria-label="${ad}"/>`).join("");
+  const sec = i => {
+    sahne.classList.add("secili");
+    sahne.querySelectorAll(".ilke").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+    g.querySelectorAll(".dugum").forEach(d => d.setAttribute("r", +d.dataset.i === i ? 30 : 18));
+    metin.textContent = ILKE[i][4];
+  };
+  sahne.addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (t) sec(+t.dataset.i); });
+  g.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.i) { e.preventDefault(); sec(+e.target.dataset.i); } });
+
+  // Karakter seçici
+  const liste = document.getElementById("k-liste"), resim = document.getElementById("k-resim");
+  liste.innerHTML = QSV.KARAKTERLER.map((k, i) => `<button aria-pressed="${i === 0}" data-k="${i}" aria-label="${k.ad}"><img src="img/k/${k.id}.webp" alt=""></button>`).join("");
+  const kGoster = i => {
+    const k = QSV.KARAKTERLER[i];
+    resim.style.opacity = 0;
+    setTimeout(() => { resim.src = `img/k/${k.id}.webp`; resim.style.opacity = 1; }, 150);
+    document.getElementById("k-ad").textContent = k.ad;
+    document.getElementById("k-rol").textContent = k.rol;
+    document.getElementById("k-metin").textContent = k.metin;
+    liste.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === i)));
+  };
+  liste.addEventListener("click", e => { const b = e.target.closest("button"); if (b) kGoster(+b.dataset.k); });
+  kGoster(0);
+
+  // Sezar bulmacası (Türk alfabesi, 29 harf)
+  const ABC = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", KELIME = ["PAROLA", "GÜVENLİK", "OLTALAMA", "ŞİFRE", "AĞ", "KARAR", "HİKAYE", "SİBER"];
+  const kaydir = (s, n) => [...s].map(h => { const i = ABC.indexOf(h); return i < 0 ? h : ABC[(i + n + 29) % 29]; }).join("");
+  let hedef, anahtar;
+  const sifre = document.getElementById("sifre"), r = document.getElementById("kaydir"), sonuc = document.getElementById("sonuc");
+  const yeni = () => { hedef = KELIME[Math.floor(Math.random() * KELIME.length)]; anahtar = 3 + Math.floor(Math.random() * 24); r.value = 0; ciz(); };
+  const ciz = () => {
+    const n = +r.value, coz = kaydir(kaydir(hedef, anahtar), -n);
+    document.getElementById("anahtar").textContent = n;
+    sifre.textContent = coz; const ok = n === anahtar;
+    sifre.classList.toggle("dogru", ok);
+    sonuc.textContent = ok ? `Çözdün! Anahtar ${anahtar}. Gördüğün gibi deneme yanılmayla kısa sürede bulunuyor.` : "Anlamlı bir kelime çıkana kadar kaydır.";
+  };
+  r.addEventListener("input", ciz); document.getElementById("yeni").addEventListener("click", yeni); yeni();
+
+  // Son günlük yazıları
+  document.getElementById("son-haberler").innerHTML = QSV.GUNLUK.slice(0, 3).map(y => `<a class="haber" href="gunluk.html#${y.id}"><time>${y.tarih}</time><h3>${y.baslik}</h3><p class="mut kucuk" style="margin:0">${y.ozet}</p></a>`).join("");
+}
+</script>
+</body>
+</html>
