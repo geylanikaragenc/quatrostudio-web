@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-Mkii0E8Q9jDWog69uJ3cGUywxtjwfzSUnohxrdAQpSg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-dAf1JjS9zF1wZj2/7ZExjN51QkgNym/y+rkmp5dOPuY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/">
@@ -15,9 +15,11 @@
 <meta property="og:url" content="https://geylanikaragenc.github.io/quatrostudio-web/">
 <meta property="og:image" content="https://geylanikaragenc.github.io/quatrostudio-web/img/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="QuaTro Studios logosu ve QuaTro Cyber Simulator">
+<meta property="og:image:alt" content="QuaTro Studios logosu ve uygulamalarından ekranlar">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="img/logo-512.png">
+
+<link rel="alternate" hreflang="tr" href="https://geylanikaragenc.github.io/quatrostudio-web/"><link rel="alternate" hreflang="en" href="https://geylanikaragenc.github.io/quatrostudio-web/en/"><link rel="alternate" hreflang="de" href="https://geylanikaragenc.github.io/quatrostudio-web/de/"><link rel="alternate" hreflang="x-default" href="https://geylanikaragenc.github.io/quatrostudio-web/">
 <!--son:bitis-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QuaTro Studios</title>
@@ -75,7 +77,7 @@
   <div class="sahne" id="sahne">
     <button class="ilke" data-i="0" style="--c:var(--n1);grid-column:1;grid-row:1" aria-pressed="false"><b><i></i>Tasarım</b><span>Kolay, sade ve göz yormayan.</span></button>
     <button class="ilke" data-i="1" style="--c:var(--n2);grid-column:3;grid-row:1" aria-pressed="false"><b><i></i>Güven</b><span>Verine ve gizliliğine saygı.</span></button>
-    <button class="ilke" data-i="2" style="--c:var(--n3);grid-column:1;grid-row:2" aria-pressed="false"><b><i></i>Öğrenme</b><span>Kullanırken bir şey kazandırır.</span></button>
+    <button class="ilke" data-i="2" style="--c:var(--n3);grid-column:1;grid-row:2" aria-pressed="false"><b><i></i>Öğrenme</b><span>Her sürümde daha iyisi.</span></button>
     <button class="ilke" data-i="3" style="--c:var(--n4);grid-column:3;grid-row:2" aria-pressed="false"><b><i></i>Fayda</b><span>Gerçek bir ihtiyaca çözüm.</span></button>
     <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studios logosu: dört düğümlü Q; her düğüm bir ilke">
       <circle cx="188" cy="188" r="132" fill="none" stroke="var(--field)" stroke-width="30"/>
@@ -175,11 +177,11 @@
       metin: "Her uygulamaya onu kullanacak kişiden başlarız. İlk açılışta ne yapacağını bilmeli, gözünü yormadan uzun süre kullanabilmelisin.",
       maddeler: ["İlk açılışta anlaşılan, sade ekranlar", "Açık, koyu ve cihaz teması", "Telefonda da bilgisayarda da rahat okunan yazılar"] },
     { ad: "Güven", c: "var(--n2)", x: 232, y: 144, kisa: "Verine ve gizliliğine saygı.",
-      metin: "Siber güvenlikle başlayan bir ekibiz. Bir uygulamanın en önce güvenli olması gerektiğine inanıyoruz.",
+      metin: "Güvenliği sonradan eklemeyiz, işin en başından kurarız. Verine yalnızca gerektiği kadar dokunuruz.",
       maddeler: ["Gereksiz veri toplamayız", "Mümkün olduğunda kayıtların yalnızca cihazında kalır", "Her uygulamada açık bir aydınlatma metni"] },
-    { ad: "Öğrenme", c: "var(--n3)", x: 144, y: 232, kisa: "Kullanırken bir şey kazandırır.",
-      metin: "Uygulamalarımız ekran başında geçen zamanı boşa harcatmaz; kullanırken gerçek bir şey öğrenirsin.",
-      maddeler: ["CodLab'da gerçek kod yazarak", "Cyber Simulator'da 19 güvenlik konusuyla", "Başlangıç'tan Uzman'a beş seviye"] },
+    { ad: "Öğrenme", c: "var(--n3)", x: 144, y: 232, kisa: "Her sürümde daha iyisi.",
+      metin: "Her projede kullananları dinler, ölçer ve öğreniriz. Bir uygulama yayınlandığında iş bitmez; her sürümde biraz daha iyi olur.",
+      maddeler: ["Geri bildirimleri dinleriz", "Her sürümü baştan sona test ederiz", "Gerektiğinde bir şeyi çıkarmaktan çekinmeyiz"] },
     { ad: "Fayda", c: "var(--n4)", x: 232, y: 232, kisa: "Gerçek bir ihtiyaca çözüm.",
       metin: "Gösteriş için değil, gerçek bir ihtiyaç için yaparız. Eğitim, oyun, iş ya da günlük hayat; alan fark etmez.",
       maddeler: ["Gerçek bir sorundan yola çıkarız", "Eğitimden oyuna her alan için", "Kullananların geri bildirimiyle büyür"] },

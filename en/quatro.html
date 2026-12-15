@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--son:bas-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-Blh21JnL3l5mAi/34pGdY7931e75P7dyIH6vEz71hDI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/en/quatro.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuaTro Studios">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="QuaTro Cyber Simulator">
+<meta property="og:description" content="QuaTro Cyber Simulator: a story-driven cyber strategy game in a fictional city. 13 endings, 19 security topics, 24 locations.">
+<meta property="og:url" content="https://geylanikaragenc.github.io/quatrostudio-web/en/quatro.html">
+<meta property="og:image" content="https://geylanikaragenc.github.io/quatrostudio-web/img/og-en.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuaTro Studios logo and screens from its apps">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/logo-512.png">
+<link rel="alternate" hreflang="tr" href="https://geylanikaragenc.github.io/quatrostudio-web/quatro.html"><link rel="alternate" hreflang="en" href="https://geylanikaragenc.github.io/quatrostudio-web/en/quatro.html"><link rel="alternate" hreflang="de" href="https://geylanikaragenc.github.io/quatrostudio-web/de/quatro.html"><link rel="alternate" hreflang="x-default" href="https://geylanikaragenc.github.io/quatrostudio-web/quatro.html">
+<!--son:bitis-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro Cyber Simulator</title>
+<meta name="description" content="QuaTro Cyber Simulator: a story-driven cyber strategy game in a fictional city. 13 endings, 19 security topics, 24 locations.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/fontlar.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.q-bas{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.q-bas .rozetler{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.sayilar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.sayilar div{border-top:3px solid var(--field);padding-top:10px}.sayilar b{display:block;font:700 34px Unbounded,sans-serif}.sayilar span{color:var(--mut);font-size:14px}
+.galeri{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.galeri figure{flex:0 0 min(240px,70%);scroll-snap-align:start;margin:0}
+.galeri img{width:100%;border-radius:18px;border:1px solid var(--line);display:block}
+.galeri figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.galeri-dugme{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.sekmeler{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+.sekmeler button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.sekmeler button[aria-selected=true]{background:var(--field);border-color:var(--field);color:#fff}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.panel[hidden]{display:none}
+.panel ul{margin:0;padding-left:20px}.panel li{margin:6px 0}
+@media(max-width:760px){.q-bas,.panel{grid-template-columns:1fr}.sayilar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band"><div class="in q-bas">
+  <div>
+    <div class="rozetler"><span class="etiket canli">Playable in the browser</span><span class="etiket yakin">Google Play: in testing</span><span class="etiket plan">Steam: planned</span><span class="etiket">13+</span></div>
+    <h1>QuaTro Cyber Simulator</h1>
+    <p style="font-size:18px" class="mut">A story-driven cyber strategy game set in a fictional city. Pick your target on the network map, gain time by adding proxy nodes, and solve the puzzles before the trace counter fills up. The decisions in your inbox come back to you days later.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn dolu" data-oyun href="#">Play free in your browser</a><a class="btn" href="#sss">Frequently asked questions</a></div>
+    <div class="sayilar" id="sayilar"></div>
+  </div>
+  <div>
+    <div class="galeri-dugme"><button class="kopyala" id="geri" aria-label="Previous image">←</button><button class="kopyala" id="ileri" aria-label="Next image">→</button></div>
+    <div class="galeri" id="galeri" tabindex="0" aria-label="Screenshots">
+      <figure><img src="../img/ss/menu.webp" alt="QuaTro main menu"><figcaption>Main menu</figcaption></figure>
+      <figure><img src="../img/ss/harita.webp" alt="Network map screen"><figcaption>Network map and target selection</figcaption></figure>
+      <figure><img src="../img/ss/bulmaca.webp" alt="Puzzle screen"><figcaption>Puzzles against the trace counter</figcaption></figure>
+      <figure><img src="../img/ss/posta.webp" alt="Inbox and character"><figcaption>Inbox and decisions</figcaption></figure>
+      <figure><img src="../img/ss/bilgi.webp" alt="Knowledge base"><figcaption>Knowledge Base</figcaption></figure>
+      <figure><img src="../img/ss/borsa.webp" alt="Crypto exchange screen"><figcaption>Fictional crypto exchange</figcaption></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="in">
+  <h2>What's inside?</h2>
+  <div class="sekmeler" role="tablist" id="sekmeler">
+    <button role="tab" aria-selected="true" aria-controls="p0" id="s0">Story</button>
+    <button role="tab" aria-selected="false" aria-controls="p1" id="s1">Gameplay</button>
+    <button role="tab" aria-selected="false" aria-controls="p2" id="s2">Learning</button>
+    <button role="tab" aria-selected="false" aria-controls="p3" id="s3">Progress</button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="s0"><p>Explore the city: walk into the café, the hospital, the bank and the police station; talk to people and inspect objects. A nurse, a café owner, a journalist, your cousin at university, the rival hacker Vex and Inspector Kaya, who is watching you… The echoes of your choices in conversations come back days later.</p><ul><li>13 different endings</li><li>"Blackout": the city's airport, harbour, water and power are under attack</li><li>3 factions or an independent path</li></ul></div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="s1" hidden><p>8 explorable locations, branching conversations and items piling up in your bag. Open the network map on your home computer, build your route with rented proxy servers and race the trace counter. Missions are made of puzzle and mini-game stages; if you get caught, you hire a lawyer or drop everything and run.</p><ul><li>5 mini-games: firewall breaking, packet hunt, memory sequence, port hunt, signal matching</li><li>Base upgrades and contract missions from day 14</li><li>Fictional crypto exchange</li></ul></div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="s2" hidden><p>Every puzzle teaches a real security concept for defence. What you learn collects in the Knowledge Base and is reinforced with quizzes.</p><ul><li>19 topics: phishing, SMS and QR traps, voice cloning, MFA, SIM swapping, fake job ads, industrial systems…</li><li>Scenario puzzles and quizzes for every topic</li></ul></div>
+  <div class="panel" role="tabpanel" id="p3" aria-labelledby="s3" hidden><p>Your progress is stored only on your device. There are 5 save slots, save export/import and New Game+.</p><ul><li>8 pieces of the Zer0 File</li><li>Daily Goal and streak rewards</li><li>34 achievements</li></ul></div>
+</div></section>
+
+<style>
+.karakter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.k-sahne{position:relative;aspect-ratio:5/6;max-height:520px;border-radius:var(--r);background:radial-gradient(circle at 50% 40%,#3a4cff55,transparent 60%),#0d1020;overflow:hidden}
+.k-sahne img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .3s}
+.k-liste{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.k-liste button{all:unset;box-sizing:border-box;cursor:pointer;width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid var(--line);background:#0d1020}
+.k-liste button img{width:200%;margin-left:-50%;margin-top:-10%}
+.k-liste button[aria-pressed=true]{border-color:var(--field);box-shadow:0 0 0 3px color-mix(in srgb,var(--field) 30%,transparent)}
+.k-liste button:focus-visible{outline:3px solid var(--n2);outline-offset:2px}
+.k-ad{font:700 26px Unbounded,sans-serif;margin:0}.k-rol{color:var(--n2);font-weight:700;margin:4px 0 12px}
+@media(max-width:760px){.karakter{grid-template-columns:1fr}.k-sahne{max-height:380px}}
+</style>
+<section class="band"><div class="in karakter">
+  <div class="k-sahne" aria-hidden="true"><img id="k-resim" src="../img/k/zer0.webp" alt=""></div>
+  <div>
+    <h2>The people of the city</h2>
+    <p class="mut">We modelled QuaTro's characters in 3D in Blender. In the game they breathe, blink and talk to you.</p>
+    <div class="k-liste" id="k-liste" role="group" aria-label="Choose a character"></div>
+    <p class="k-ad" id="k-ad"></p><p class="k-rol" id="k-rol"></p><p id="k-metin" class="mut"></p>
+  </div>
+</div></section>
+
+<style>
+.bulmaca{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.sifre{font:700 clamp(28px,5vw,48px) Unbounded,sans-serif;letter-spacing:.12em;word-break:break-all}
+.sifre.dogru{color:#7dffb7}
+.kaydir{width:100%;accent-color:#fff;height:44px}
+.sonuc{min-height:3em;font-weight:600}
+@media(max-width:760px){.bulmaca{grid-template-columns:1fr}}
+</style>
+<section class="band alan"><div class="in bulmaca">
+  <div>
+    <h2>Try a puzzle</h2>
+    <p class="mut">Every puzzle in the game teaches a real security concept. This is the two-thousand-year-old Caesar cipher: every letter is shifted by the same number of places in the alphabet. Find the key with the slider.</p>
+    <p class="kucuk mut">Why does it matter? The Caesar cipher has only 26 possible keys, so trial and error cracks it in seconds. Today's encryption methods use countless keys.</p>
+  </div>
+  <div>
+    <div class="sifre" id="sifre" aria-live="polite"></div>
+    <label for="kaydir" class="kucuk">Key: <b id="anahtar">0</b></label>
+    <input type="range" id="kaydir" class="kaydir" min="0" max="25" value="0">
+    <p class="sonuc" id="sonuc"></p>
+    <button class="btn" id="yeni">New word</button>
+  </div>
+</div></section>
+
+<section class="band" id="sss"><div class="in" style="max-width:820px">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Does the game cost money?</summary><p>No. The whole game is free to play. The Google Play version will have optional supporter packs and an ad-free option.</p></details>
+  <details><summary>Do I need an account?</summary><p>No. Your saves stay only on your device; you can export a save as a file and move it to another device.</p></details>
+  <details><summary>Can I play offline?</summary><p>Yes. After the first launch, the game files are saved on your device.</p></details>
+  <details><summary>Does the game teach real "hacking"?</summary><p>No. The game is entirely fictional and does nothing to real systems. The puzzles explain basic security concepts that teach you how to protect yourself from scams and attacks.</p></details>
+  <details><summary>Which language is it in?</summary><p>Turkish for now. We are planning English together with the Steam version.</p></details>
+</div></section>
+<script src="../js/site.js"></script>
+<script src="../js/veri.en.js"></script>
+<script>
+{
+  document.getElementById("sayilar").innerHTML = QSV.QUATRO.sayilar.map(([s, a]) => `<div><b>${s}</b><span>${a}</span></div>`).join("");
+  const gal = document.getElementById("galeri");
+  const kay = y => gal.scrollBy({ left: y * (gal.querySelector("figure").offsetWidth + 16), behavior: "smooth" });
+  document.getElementById("geri").addEventListener("click", () => kay(-1));
+  document.getElementById("ileri").addEventListener("click", () => kay(1));
+  gal.addEventListener("keydown", e => { if (e.key === "ArrowLeft") kay(-1); if (e.key === "ArrowRight") kay(1); });
+  const sek = [...document.querySelectorAll("#sekmeler button")];
+  const ac = i => sek.forEach((b, j) => { b.setAttribute("aria-selected", String(i === j)); document.getElementById("p" + j).hidden = i !== j; });
+  // Karakter seçici
+  const liste = document.getElementById("k-liste"), resim = document.getElementById("k-resim");
+  liste.innerHTML = QSV.KARAKTERLER.map((k, i) => `<button aria-pressed="${i === 0}" data-k="${i}" aria-label="${k.ad}"><img src="../img/k/${k.id}.webp" alt=""></button>`).join("");
+  const kGoster = i => {
+    const k = QSV.KARAKTERLER[i];
+    resim.style.opacity = 0;
+    setTimeout(() => { resim.src = `../img/k/${k.id}.webp`; resim.style.opacity = 1; }, 150);
+    document.getElementById("k-ad").textContent = k.ad;
+    document.getElementById("k-rol").textContent = k.rol;
+    document.getElementById("k-metin").textContent = k.metin;
+    liste.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.k === i)));
+  };
+  liste.addEventListener("click", e => { const b = e.target.closest("button"); if (b) kGoster(+b.dataset.k); });
+  kGoster(0);
+
+  // Sezar bulmacası (Türk alfabesi, 29 harf)
+  const ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", KELIME = ["PASSWORD", "SECURITY", "PHISHING", "CIPHER", "NETWORK", "DECISION", "STORY", "CYBER"];
+  const kaydir = (s, n) => [...s].map(h => { const i = ABC.indexOf(h); return i < 0 ? h : ABC[(i + n + 26) % 26]; }).join("");
+  let hedef, anahtar;
+  const sifre = document.getElementById("sifre"), r = document.getElementById("kaydir"), sonuc = document.getElementById("sonuc");
+  const yeni = () => { hedef = KELIME[Math.floor(Math.random() * KELIME.length)]; anahtar = 3 + Math.floor(Math.random() * 22); r.value = 0; ciz(); };
+  const ciz = () => {
+    const n = +r.value, coz = kaydir(kaydir(hedef, anahtar), -n);
+    document.getElementById("anahtar").textContent = n;
+    sifre.textContent = coz; const ok = n === anahtar;
+    sifre.classList.toggle("dogru", ok);
+    sonuc.textContent = ok ? `Solved! The key is ${anahtar}. As you can see, trial and error finds it quickly.` : "Slide until a meaningful word appears.";
+  };
+  r.addEventListener("input", ciz); document.getElementById("yeni").addEventListener("click", yeni); yeni();
+
+  sek.forEach((b, i) => { b.addEventListener("click", () => ac(i)); b.addEventListener("keydown", e => { if (e.key === "ArrowRight") { ac((i + 1) % 4); sek[(i + 1) % 4].focus(); } if (e.key === "ArrowLeft") { ac((i + 3) % 4); sek[(i + 3) % 4].focus(); } }); });
+}
+</script>
+</body>
+</html>

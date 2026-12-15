@@ -1,4 +1,4 @@
-/* VOICE: kurumsal, sakin, kendinden emin; iki kişilik bağımsız oyun stüdyosu
+/* VOICE: kurumsal, sakin, kendinden emin; her alana uygulama geliştiren iki kişilik bağımsız stüdyo
    IDEA: stüdyonun logosu olan "dört düğümlü Q" bir ağ şeması gibi davranır; her bölüm bir düğüme bağlanır
    PICTURE: anasayfada büyük, tıklanabilir Q şeması; düğümler stüdyonun dört ilkesini açar
    COLOUR and TYPE: beyaz zemin + kobalt alan, dört düğüm rengi yalnızca işaret olarak; gece: aynı fikir koyu zeminde. Unbounded başlık + Manrope metin
@@ -86,3 +86,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 12p
 .gunluk-kart:focus-visible{outline:3px solid var(--n2);outline-offset:3px}
 .gunluk-kart time{font-size:14px;color:var(--mut)}.gunluk-kart h3{margin:2px 0}.gunluk-kart p{margin:0;color:var(--mut);font-size:15px}
 .gunluk-kart .devam{margin-top:auto;padding-top:8px;font-weight:700;font-size:14px;color:var(--field)}
+
+/* dil seçici */
+.dil{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;margin-left:8px}
+.dil a{min-width:34px;min-height:34px;display:grid;place-items:center;border-radius:999px;font:700 12px Manrope,sans-serif;color:var(--mut);text-decoration:none;letter-spacing:.04em}
+.dil a:hover{color:var(--ink)}.dil a[aria-current]{background:var(--field);color:#fff}
+@media(max-width:520px){.dil{margin-left:4px}.dil a{min-width:28px;min-height:30px;font-size:11px}}

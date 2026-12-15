@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!--son:bas-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-DKrZWjV8g08LTYlaC7ZIfHrwlN5wBGVOWASHJblu0RI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/de/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuaTro Studios">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="QuaTro Studios">
+<meta property="og:description" content="QuaTro Studios: ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich, von Bildung bis Spielen.">
+<meta property="og:url" content="https://geylanikaragenc.github.io/quatrostudio-web/de/">
+<meta property="og:image" content="https://geylanikaragenc.github.io/quatrostudio-web/img/og-de.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuaTro Studios Logo und Screenshots seiner Apps">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/logo-512.png">
+
+<link rel="alternate" hreflang="tr" href="https://geylanikaragenc.github.io/quatrostudio-web/"><link rel="alternate" hreflang="en" href="https://geylanikaragenc.github.io/quatrostudio-web/en/"><link rel="alternate" hreflang="de" href="https://geylanikaragenc.github.io/quatrostudio-web/de/"><link rel="alternate" hreflang="x-default" href="https://geylanikaragenc.github.io/quatrostudio-web/">
+<!--son:bitis-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro Studios</title>
+<meta name="description" content="QuaTro Studios: ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich, von Bildung bis Spielen.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/fontlar.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,64px)}
+.hero h1{max-width:16ch}
+.hero .giris{font-size:19px;color:var(--mut);max-width:56ch}
+.hero .eylem{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}
+.sahne{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:18px 24px;align-items:center}
+.sahne svg.sema{grid-column:2;grid-row:1/3;width:100%;height:auto;max-height:440px}
+.ilke{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 20px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);transition:border-color .2s,opacity .2s,transform .2s}
+.ilke b{display:flex;align-items:center;gap:10px;font:600 17px Unbounded,sans-serif}
+.ilke b i{width:14px;height:14px;border-radius:50%;background:var(--c)}
+.ilke span{display:block;color:var(--mut);font-size:15px;margin-top:6px}
+.ilke[aria-pressed=true]{border-color:var(--c);transform:translateY(-2px)}
+.sahne.secili .ilke[aria-pressed=false]{opacity:.55}
+.ilke:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.sema .dugum{cursor:pointer;transition:r .25s}
+.sema .baglanti{stroke-dasharray:600;stroke-dashoffset:600;animation:ciz 1.6s .2s ease forwards}
+@keyframes ciz{to{stroke-dashoffset:0}}
+.ilke:hover{border-color:var(--c);transform:translateY(-2px)}
+.ilke-perde{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgb(5 8 15 / 0);transition:background .4s ease}
+.ilke-perde.acik{background:rgb(5 8 15 / .6)}
+.ilke-pano{position:relative;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 30px 90px #000a;
+  clip-path:circle(0px at var(--ox) var(--oy));transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
+.ilke-perde.acik .ilke-pano{clip-path:circle(160% at var(--ox) var(--oy))}
+.ilke-perde.kapaniyor .ilke-pano{transition-duration:.45s}
+.ilke-icerik{transform-origin:var(--ox) var(--oy);transform:scale(1.35);filter:blur(8px);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+.ilke-perde.acik .ilke-icerik{transform:none;filter:none}
+.ilke-bas{background:radial-gradient(circle at var(--ox) var(--oy),color-mix(in srgb,var(--c) 85%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000));color:#fff;padding:36px 32px 28px}
+.ilke-bas small{font:700 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.ilke-bas h2{color:#fff;margin:8px 0 6px;font-size:clamp(30px,5vw,42px)}.ilke-bas p{margin:0;font-size:18px;opacity:.95}
+.ilke-govde{padding:26px 32px 32px}.ilke-govde p{font-size:17px;line-height:1.7}
+.ilke-govde ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.ilke-govde li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--card)}
+.ilke-govde li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--c)}
+.ilke-kapat{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#0003;color:#fff;font-size:22px;cursor:pointer}
+.mercek{position:fixed;z-index:61;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:6px solid var(--c);box-shadow:0 0 0 3px #fff8,inset 0 0 30px #fff6;opacity:1;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
+.mercek::after{content:"";position:absolute;left:78%;top:78%;width:40%;height:10px;border-radius:6px;background:var(--c);transform:rotate(45deg);transform-origin:0 50%}
+.mercek.buyu{transform:scale(7);opacity:0}
+@media(max-width:760px){.sahne{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ilke{padding:14px;overflow-wrap:anywhere}.sahne svg.sema{grid-column:1/-1;grid-row:1;max-height:300px}.ilke{grid-row:auto!important;grid-column:auto!important}}
+</style>
+<section class="band hero"><div class="in">
+  <h1>Wir machen aus Ideen Apps, die funktionieren.</h1>
+  <p class="giris">QuaTro Studios ist ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Von Bildung bis Spielen und vom Alltag bis zur Sicherheit entwerfen und entwickeln wir für jeden Bereich Apps, die einfach zu bedienen, sicher und wirklich nützlich sind.</p>
+  <div class="eylem"><a class="btn dolu" href="#oyunlar">Unsere Apps ansehen</a><a class="btn" href="iletisim.html">Kontakt aufnehmen</a></div>
+  <div class="sahne" id="sahne">
+    <button class="ilke" data-i="0" style="--c:var(--n1);grid-column:1;grid-row:1" aria-pressed="false"><b><i></i>Design</b><span>Einfach, schlicht und augenschonend.</span></button>
+    <button class="ilke" data-i="1" style="--c:var(--n2);grid-column:3;grid-row:1" aria-pressed="false"><b><i></i>Vertrauen</b><span>Respekt vor deinen Daten und deiner Privatsphäre.</span></button>
+    <button class="ilke" data-i="2" style="--c:var(--n3);grid-column:1;grid-row:2" aria-pressed="false"><b><i></i>Lernen</b><span>Mit jeder Version besser.</span></button>
+    <button class="ilke" data-i="3" style="--c:var(--n4);grid-column:3;grid-row:2" aria-pressed="false"><b><i></i>Nutzen</b><span>Eine Lösung für ein echtes Bedürfnis.</span></button>
+    <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studios Logo: ein Q mit vier Knoten, jeder Knoten ein Prinzip">
+      <circle cx="188" cy="188" r="132" fill="none" stroke="var(--field)" stroke-width="30"/>
+      <line x1="245" y1="245" x2="340" y2="340" stroke="var(--field)" stroke-width="34" stroke-linecap="round"/>
+      <g fill="none" stroke="var(--mut)" stroke-width="4">
+        <path class="baglanti" d="M144 144H232V232H144Z"/><path class="baglanti" d="M144 144L232 232"/>
+      </g>
+      <g id="dugumler"></g>
+    </svg>
+  </div>
+  <p class="mut kucuk" style="margin-top:20px">Tippe auf ein Feld oder einen Knoten im Q, um eines unserer Prinzipien unter die Lupe zu nehmen.</p>
+</div></section>
+
+<style>
+.oyunlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.oyun-kart{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card)}
+.oyun-kart .vitrin{display:flex;gap:12px;padding:24px 24px 0;overflow:hidden;height:300px;align-items:flex-end;background:var(--field)}
+.oyun-kart .vitrin img{width:150px;flex:none;border-radius:16px 16px 0 0;box-shadow:0 10px 30px #0006;transition:transform .3s}
+.oyun-kart .vitrin img:nth-child(2){transform:translateY(-24px)}
+.oyun-kart:hover .vitrin img{transform:translateY(-8px)}.oyun-kart:hover .vitrin img:nth-child(2){transform:translateY(-32px)}
+.oyun-kart .govde{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.oyun-kart .rozetler{display:flex;gap:8px;flex-wrap:wrap}
+.codlab .vitrin{background:radial-gradient(circle at 30% 20%,#5ef2ff55,transparent 50%),linear-gradient(160deg,#1b1336,#7c5cff)}
+@media(max-width:860px){.oyunlar{grid-template-columns:1fr}}
+</style>
+<section class="band" id="oyunlar" style="padding-top:24px"><div class="in">
+  <h2>Unsere Apps</h2>
+  <div class="oyunlar">
+    <article class="oyun-kart">
+      <div class="vitrin" aria-hidden="true"><img src="../img/ss/menu.webp" alt=""><img src="../img/ss/harita.webp" alt=""><img src="../img/ss/posta.webp" alt=""></div>
+      <div class="govde">
+        <div class="rozetler"><span class="etiket canli">Im Browser spielbar</span><span class="etiket yakin">Google Play: im Test</span><span class="etiket plan">Steam: geplant</span></div>
+        <h3>QuaTro Cyber Simulator</h3>
+        <p class="mut">Cyber-Strategie in einer fiktiven Stadt. Wähle dein Ziel auf der Netzwerkkarte und schlage den Spurenzähler; die Entscheidungen in deinem Posteingang bestimmen die Stadt und 13 verschiedene Enden.</p>
+        <div><a class="btn dolu" href="quatro.html">Das Spiel entdecken</a></div>
+      </div>
+    </article>
+    <article class="oyun-kart codlab">
+      <div class="vitrin" aria-hidden="true"><img src="../img/codlab/karsilama.webp" alt=""><img src="../img/codlab/menu.webp" alt=""><img src="../img/codlab/terminal.webp" alt=""></div>
+      <div class="govde">
+        <div class="rozetler"><span class="etiket yakin">Google Play: in Vorbereitung</span><span class="etiket plan">App Store: geplant</span></div>
+        <h3>QuaTro CodLab</h3>
+        <p class="mut">Programmieren spielerisch lernen: SQL, HTML, CSS, JavaScript, Python und C#. Fünf Stufen in jedem Bereich, echter Code und virtuelle Labs. Dein Begleiter ist Quatro, ein Roboter mit Würfelkopf.</p>
+      </div>
+    </article>
+  </div>
+</div></section>
+
+
+
+
+
+
+
+<style>
+.yol-bas{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.yol-filtre{display:flex;gap:6px;flex-wrap:wrap}
+.yol-filtre button{font:600 14px Manrope,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.yol-filtre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.zaman{position:relative;list-style:none;margin:0;padding:0}
+.zaman::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(var(--n1),var(--n2) 60%,var(--line))}
+.zaman li{position:relative;width:50%;padding:0 40px 28px 0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.zaman li:nth-child(even){margin-left:50%;padding:0 0 28px 40px}
+.zaman li.gorundu{opacity:1;transform:none}
+.zaman li[hidden]{display:none}
+.zaman li::before{content:"";position:absolute;top:22px;right:-11px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c);z-index:1}
+.zaman li:nth-child(even)::before{right:auto;left:-11px}
+.zaman li.tamam::before{background:var(--c)}
+.zaman li.sirada::before{animation:nabiz 1.8s ease-in-out infinite}
+@keyframes nabiz{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 25%,transparent)}}
+.z-kart{padding:18px 20px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);border-top:4px solid var(--c);transition:transform .2s,box-shadow .2s}
+.z-kart:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0002}
+.z-ust{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;font-weight:700}
+.z-ust time{color:var(--c)}.z-ust span{color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.z-kart h3{margin:8px 0 4px;font-size:17px}.z-kart p{margin:0;color:var(--mut);font-size:15px}
+.z-durum{margin-left:auto;color:var(--c)}
+@media(max-width:760px){.zaman::before{left:8px}.zaman li,.zaman li:nth-child(even){width:auto;margin-left:0;padding:0 0 22px 36px}.zaman li::before,.zaman li:nth-child(even)::before{left:1px;right:auto}}
+</style>
+<section class="band" style="background:var(--card)"><div class="in">
+  <div class="yol-bas"><div><h2 style="margin-bottom:6px">Roadmap</h2><p class="mut" style="margin:0">Was wir geschafft haben, was als Nächstes kommt und was wir planen.</p></div>
+  <div class="yol-filtre" id="yol-filtre" role="group" aria-label="Roadmap filtern"><button aria-pressed="true" data-f="hepsi">Alle</button><button aria-pressed="false" data-f="Cyber Simulator">Cyber Simulator</button><button aria-pressed="false" data-f="CodLab">CodLab</button><button aria-pressed="false" data-f="Studio">Studio</button></div></div>
+  <ol class="zaman" id="zaman"></ol>
+</div></section>
+
+<section class="band"><div class="in">
+  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>Aus dem Tagebuch</h2><a class="btn" href="gunluk.html">Alle Einträge</a></div>
+  <div class="izgara" id="son-haberler" style="margin-top:12px"></div>
+</div></section>
+
+<script src="../js/site.js"></script>
+<script src="../js/veri.de.js"></script>
+<script>
+{
+  // İlkeler: Q'daki düğümden büyüteçle büyür gibi açılan pencere
+  const ILKE = [
+    { ad: "Design", c: "var(--n1)", x: 144, y: 144, kisa: "Einfach, schlicht und augenschonend.",
+      metin: "Jede App beginnt bei uns mit der Person, die sie nutzen wird. Du sollst beim ersten Öffnen wissen, was zu tun ist, und sie lange nutzen können, ohne dass deine Augen ermüden.",
+      maddeler: ["Schlichte Bildschirme, die man sofort versteht", "Helles, dunkles und Gerätedesign", "Gut lesbare Texte auf Handy und Computer"] },
+    { ad: "Vertrauen", c: "var(--n2)", x: 232, y: 144, kisa: "Respekt vor deinen Daten und deiner Privatsphäre.",
+      metin: "Sicherheit fügen wir nie nachträglich hinzu, wir bauen sie von Anfang an ein. Deine Daten berühren wir nur so weit wie nötig.",
+      maddeler: ["Wir sammeln keine unnötigen Daten", "Wo immer möglich, bleiben deine Daten nur auf deinem Gerät", "Ein klarer Datenschutzhinweis in jeder App"] },
+    { ad: "Lernen", c: "var(--n3)", x: 144, y: 232, kisa: "Mit jeder Version besser.",
+      metin: "In jedem Projekt hören wir den Nutzenden zu, messen und lernen. Mit der Veröffentlichung ist die Arbeit nicht vorbei; jede Version wird ein bisschen besser.",
+      maddeler: ["Wir hören auf Feedback", "Wir testen jede Version von Anfang bis Ende", "Wenn nötig, streichen wir auch etwas"] },
+    { ad: "Nutzen", c: "var(--n4)", x: 232, y: 232, kisa: "Eine Lösung für ein echtes Bedürfnis.",
+      metin: "Wir entwickeln für echte Bedürfnisse, nicht für den Schein. Bildung, Spiele, Arbeit oder Alltag; der Bereich spielt keine Rolle.",
+      maddeler: ["Wir starten bei einem echten Problem", "Für jeden Bereich, von Bildung bis Spielen", "Wächst mit dem Feedback der Nutzenden"] },
+  ];
+  const sahne = document.getElementById("sahne"), g = document.getElementById("dugumler");
+  g.innerHTML = ILKE.map((k, i) => `<circle class="dugum" data-i="${i}" cx="${k.x}" cy="${k.y}" r="20" fill="${k.c}" tabindex="0" role="button" aria-label="${k.ad}"/>`).join("");
+  let ilkePerde = null, ilkeOdak = null;
+  const ilkeKapat = () => {
+    const p = ilkePerde; if (!p) return; ilkePerde = null;
+    p.classList.remove("acik"); p.classList.add("kapaniyor");
+    setTimeout(() => { p.remove(); document.documentElement.classList.remove("kilitli"); }, 480);
+    ilkeOdak && ilkeOdak.focus();
+  };
+  const ilkeAc = i => {
+    const k = ILKE[i], dugum = g.querySelector(`[data-i="${i}"]`), r = dugum.getBoundingClientRect();
+    const nx = r.left + r.width / 2, ny = r.top + r.height / 2;
+    ilkeOdak = document.activeElement;
+    const p = document.createElement("div");
+    p.className = "ilke-perde"; p.style.setProperty("--c", k.c);
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", k.ad);
+    p.innerHTML = `<div class="ilke-pano" tabindex="-1"><button class="ilke-kapat" aria-label="Schließen">×</button><div class="ilke-icerik">
+      <div class="ilke-bas"><small>Unser Prinzip</small><h2>${k.ad}</h2><p>${k.kisa}</p></div>
+      <div class="ilke-govde"><p>${k.metin}</p><ul>${k.maddeler.map(m => `<li>${m}</li>`).join("")}</ul></div></div></div>`;
+    document.body.append(p); document.documentElement.classList.add("kilitli");
+    const pano = p.querySelector(".ilke-pano"), pr = pano.getBoundingClientRect();
+    p.style.setProperty("--ox", (nx - pr.left) + "px"); p.style.setProperty("--oy", (ny - pr.top) + "px");
+    const m = document.createElement("div"); m.className = "mercek"; m.style.setProperty("--c", k.c); m.style.left = nx + "px"; m.style.top = ny + "px"; document.body.append(m);
+    requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add("acik"); m.classList.add("buyu"); }));
+    setTimeout(() => m.remove(), 800);
+    pano.focus(); ilkePerde = p;
+    p.addEventListener("click", e => { if (e.target === p || e.target.closest(".ilke-kapat")) ilkeKapat(); });
+  };
+  sahne.addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (t) ilkeAc(+t.dataset.i); });
+  g.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.i) { e.preventDefault(); ilkeAc(+e.target.dataset.i); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") ilkeKapat(); });
+
+  // Yol haritası: zaman çizelgesi, ürüne göre süzme, kaydırınca beliren kartlar
+  const RENK = { tamam: "var(--n1)", sirada: "var(--n3)", plan: "var(--n2)" }, DURUM = { tamam: "Erledigt", sirada: "Als Nächstes", plan: "Geplant" };
+  const zaman = document.getElementById("zaman");
+  zaman.innerHTML = QSV.YOL.map(y => `<li class="${y.durum}" style="--c:${RENK[y.durum]}" data-urun="${y.urun}"><div class="z-kart"><div class="z-ust"><time>${y.tarih}</time><span>${y.urun}</span><b class="z-durum">${DURUM[y.durum]}</b></div><h3>${y.baslik}</h3><p>${y.metin}</p></div></li>`).join("");
+  const gozcu = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("gorundu"); gozcu.unobserve(e.target); } }), { threshold: .15 }) : null;
+  zaman.querySelectorAll("li").forEach((li, i) => { li.style.transitionDelay = (i % 4) * 70 + "ms"; gozcu ? gozcu.observe(li) : li.classList.add("gorundu"); });
+  document.getElementById("yol-filtre").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    e.currentTarget.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+    zaman.querySelectorAll("li").forEach(li => { li.hidden = b.dataset.f !== "hepsi" && li.dataset.urun !== b.dataset.f; if (!li.hidden) li.classList.add("gorundu"); });
+  });
+
+  // Son günlük yazıları: tıklanınca ekranın ortasında açılır
+  document.getElementById("son-haberler").innerHTML = QSV.GUNLUK.slice(0, 3).map(y => `<a class="gunluk-kart" href="gunluk.html#${y.id}" data-yazi="${y.id}"><time>${y.tarih}</time><h3>${y.baslik}</h3><p>${y.ozet}</p><span class="devam">Eintrag öffnen</span></a>`).join("");
+}
+</script>
+</body>
+</html>

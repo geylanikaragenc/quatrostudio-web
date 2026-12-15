@@ -1,6 +1,21 @@
 // QuaTro Studios — ortak betik: üst menü, alt bilgi, tema (sistem/açık/koyu), kopyalama
 {
-  const SAYFALAR = [["index.html", "Anasayfa"], ["oyunlar.html", "Oyunlar"], ["quatro.html", "QuaTro"], ["hakkimizda.html", "Hakkımızda"], ["gunluk.html", "Günlük"], ["basin.html", "Basın"], ["iletisim.html", "İletişim"]];
+  const DIL = ["en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "tr";
+  const METIN = {
+    tr: { sayfalar: ["Anasayfa", "Uygulamalar", "Hakkımızda", "Günlük", "Basın", "İletişim"], anasayfa: "QuaTro Studios anasayfa", menu: "Menü", anaMenu: "Ana menü", tema: "Tema", temalar: ["Cihaz teması", "Açık tema", "Koyu tema"], dil: "Dil",
+      taslak: "Taslak: quatrostudios.com henüz yayında değil. İçerik ve görünüm değişebilir.", tanim: "Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.",
+      uygulamalar: "Uygulamalar", tumu: "Tüm uygulamalar", studyo: "Stüdyo", hakkimizda: "Hakkımızda", gunluk: "Günlük", basin: "Basın kiti", iletisim: "İletişim", yasal: "Yasal", gizlilik: "Gizlilik", kosullar: "Kullanım koşulları", kunye: "Künye",
+      telif: "© 2026 QuaTro Studios. Tüm hakları saklıdır.", kisiler: "Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye", kopyalandi: "Kopyalandı", kopyalanamadi: "Kopyalanamadı, metni elle seç", kapat: "Kapat", imza: "Maestro ve Quax" },
+    en: { sayfalar: ["Home", "Apps", "About", "Journal", "Press", "Contact"], anasayfa: "QuaTro Studios home", menu: "Menu", anaMenu: "Main menu", tema: "Theme", temalar: ["Device theme", "Light theme", "Dark theme"], dil: "Language",
+      taslak: "Draft: quatrostudios.com is not live yet. Content and design may change.", tanim: "A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.",
+      uygulamalar: "Apps", tumu: "All apps", studyo: "Studio", hakkimizda: "About us", gunluk: "Journal", basin: "Press kit", iletisim: "Contact", yasal: "Legal", gizlilik: "Privacy", kosullar: "Terms of use", kunye: "Legal notice",
+      telif: "© 2026 QuaTro Studios. All rights reserved.", kisiler: "Geylani Karagenç and Yusuf Muammer Yıldız · Turkey", kopyalandi: "Copied", kopyalanamadi: "Could not copy, please select the text manually", kapat: "Close", imza: "Maestro and Quax" },
+    de: { sayfalar: ["Start", "Apps", "Über uns", "Tagebuch", "Presse", "Kontakt"], anasayfa: "QuaTro Studios Startseite", menu: "Menü", anaMenu: "Hauptmenü", tema: "Design", temalar: ["Gerätedesign", "Helles Design", "Dunkles Design"], dil: "Sprache",
+      taslak: "Entwurf: quatrostudios.com ist noch nicht online. Inhalte und Gestaltung können sich ändern.", tanim: "Ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich.",
+      uygulamalar: "Apps", tumu: "Alle Apps", studyo: "Studio", hakkimizda: "Über uns", gunluk: "Tagebuch", basin: "Pressekit", iletisim: "Kontakt", yasal: "Rechtliches", gizlilik: "Datenschutz", kosullar: "Nutzungsbedingungen", kunye: "Impressum",
+      telif: "© 2026 QuaTro Studios. Alle Rechte vorbehalten.", kisiler: "Geylani Karagenç und Yusuf Muammer Yıldız · Türkei", kopyalandi: "Kopiert", kopyalanamadi: "Kopieren fehlgeschlagen, bitte Text manuell auswählen", kapat: "Schließen", imza: "Maestro und Quax" },
+  }[DIL];
+  const SAYFALAR = ["index.html", "oyunlar.html", "hakkimizda.html", "gunluk.html", "basin.html", "iletisim.html"].map((h, i) => [h, METIN.sayfalar[i]]);
   const OYUN_ADRESI = "https://geylanikaragenc.github.io/quatro-web/";
   const Q = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg>';
   const IKON = {
@@ -21,14 +36,15 @@
 
   const ust = document.createElement("header");
   ust.className = "ust";
-  ust.innerHTML = `<div class="in"><a class="logo" href="index.html" aria-label="QuaTro Studios anasayfa">${Q}<span>QuaTro Studios</span></a>
-    <button class="menu-ac" aria-expanded="false" aria-controls="nav">Menü</button>
-    <nav class="nav" id="nav" aria-label="Ana menü">${SAYFALAR.map(([h, a]) => `<a href="${h}"${h === burasi ? ' aria-current="page"' : ""}>${a}</a>`).join("")}</nav>
-    <div class="tema" role="group" aria-label="Tema">${[["sistem", "Cihaz teması"], ["acik", "Açık tema"], ["koyu", "Koyu tema"]].map(([t, a]) => `<button data-t="${t}" aria-label="${a}" title="${a}">${IKON[t]}</button>`).join("")}</div></div>`;
+  ust.innerHTML = `<div class="in"><a class="logo" href="index.html" aria-label="${METIN.anasayfa}">${Q}<span>QuaTro Studios</span></a>
+    <button class="menu-ac" aria-expanded="false" aria-controls="nav">${METIN.menu}</button>
+    <nav class="nav" id="nav" aria-label="${METIN.anaMenu}">${SAYFALAR.map(([h, a]) => `<a href="${h}"${h === burasi ? ' aria-current="page"' : ""}>${a}</a>`).join("")}</nav>
+    <div class="dil" role="group" aria-label="${METIN.dil}">${[["tr", "TR", "Türkçe"], ["en", "EN", "English"], ["de", "DE", "Deutsch"]].map(([d, k, a]) => `<a href="${(DIL === "tr" ? "" : "../") + (d === "tr" ? "" : d + "/") + burasi}" hreflang="${d}" lang="${d}" title="${a}"${d === DIL ? ' aria-current="true"' : ""}>${k}</a>`).join("")}</div>
+    <div class="tema" role="group" aria-label="${METIN.tema}">${[["sistem", METIN.temalar[0]], ["acik", METIN.temalar[1]], ["koyu", METIN.temalar[2]]].map(([t, a]) => `<button data-t="${t}" aria-label="${a}" title="${a}">${IKON[t]}</button>`).join("")}</div></div>`;
   document.body.prepend(ust);
   const taslak = document.createElement("div");
   taslak.className = "taslak";
-  taslak.textContent = "Taslak: quatrostudios.com henüz yayında değil. İçerik ve görünüm değişebilir.";
+  taslak.textContent = METIN.taslak;
   document.body.prepend(taslak);
   temaUygula(temaAl());
   ust.querySelectorAll(".tema button").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("qs-tema", b.dataset.t); } catch (e) {} temaUygula(b.dataset.t); }));
@@ -38,11 +54,11 @@
   const alt = document.createElement("footer");
   alt.className = "alt";
   alt.innerHTML = `<div class="in">
-    <div><a class="logo" href="index.html">${Q}<span>QuaTro Studios</span></a><p class="mut kucuk" style="margin-top:12px">Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.</p></div>
-    <div><h4>Uygulamalar</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="index.html#oyunlar">QuaTro CodLab</a></li><li><a href="oyunlar.html">Tüm oyunlar</a></li><li><a href="${OYUN_ADRESI}" rel="noopener">Tarayıcıda oyna</a></li></ul></div>
-    <div><h4>Stüdyo</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="gunluk.html">Günlük</a></li><li><a href="basin.html">Basın kiti</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
-    <div><h4>Yasal</h4><ul><li><a href="gizlilik.html">Gizlilik</a></li><li><a href="kosullar.html">Kullanım koşulları</a></li><li><a href="kosullar.html#kunye">Künye</a></li></ul></div></div>
-    <div class="telif"><span>© 2026 QuaTro Studios. Tüm hakları saklıdır.</span><span>Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye</span></div>`;
+    <div><a class="logo" href="index.html">${Q}<span>QuaTro Studios</span></a><p class="mut kucuk" style="margin-top:12px">${METIN.tanim}</p></div>
+    <div><h4>${METIN.uygulamalar}</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="oyunlar.html#codlab">QuaTro CodLab</a></li><li><a href="oyunlar.html">${METIN.tumu}</a></li></ul></div>
+    <div><h4>${METIN.studyo}</h4><ul><li><a href="hakkimizda.html">${METIN.hakkimizda}</a></li><li><a href="gunluk.html">${METIN.gunluk}</a></li><li><a href="basin.html">${METIN.basin}</a></li><li><a href="iletisim.html">${METIN.iletisim}</a></li></ul></div>
+    <div><h4>${METIN.yasal}</h4><ul><li><a href="gizlilik.html">${METIN.gizlilik}</a></li><li><a href="kosullar.html">${METIN.kosullar}</a></li><li><a href="kosullar.html#kunye">${METIN.kunye}</a></li></ul></div></div>
+    <div class="telif"><span>${METIN.telif}</span><span>${METIN.kisiler}</span></div>`;
   document.body.append(alt);
 
   // Kopyala düğmeleri: data-kopyala="#hedef" ya da data-metin="..."
@@ -53,7 +69,7 @@
   document.addEventListener("click", async e => {
     const b = e.target.closest("[data-kopyala],[data-metin]"); if (!b) return;
     const metin = b.dataset.metin || (document.querySelector(b.dataset.kopyala) || {}).innerText || "";
-    try { await navigator.clipboard.writeText(metin.trim()); qsBildir("Kopyalandı"); } catch (err) { qsBildir("Kopyalanamadı, metni elle seç"); }
+    try { await navigator.clipboard.writeText(metin.trim()); qsBildir(METIN.kopyalandi); } catch (err) { qsBildir(METIN.kopyalanamadi); }
   });
 
   // Günlük yazısı penceresi: arka plan kararır, yazı tıklanan karttan ekranın ortasına büyüyerek gelir
@@ -64,10 +80,10 @@
     oncekiOdak = document.activeElement;
     const p = document.createElement("div");
     p.className = "yazi-perde"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "yazi-baslik");
-    p.innerHTML = `<article class="yazi-kutu" tabindex="-1"><button class="yazi-kapat" aria-label="Kapat">×</button>
+    p.innerHTML = `<article class="yazi-kutu" tabindex="-1"><button class="yazi-kapat" aria-label="${METIN.kapat}">×</button>
       <div class="yazi-ust"><time>${kacis(y.tarih)}${y.saat ? " · " + kacis(y.saat) : ""}</time><span class="etiket">${kacis(y.etiket)}</span></div>
       <h2 id="yazi-baslik">${kacis(y.baslik)}</h2>${y.metin.map(m => `<p>${kacis(m)}</p>`).join("")}
-      <p class="yazi-imza">Maestro ve Quax</p></article>`;
+      <p class="yazi-imza">${METIN.imza}</p></article>`;
     const kutu = p.querySelector(".yazi-kutu");
     if (kaynak) { const r = kaynak.getBoundingClientRect(); kutu.style.setProperty("--x", (r.left + r.width / 2 - innerWidth / 2) + "px"); kutu.style.setProperty("--y", (r.top + r.height / 2 - innerHeight / 2) + "px"); }
     document.body.append(p); document.documentElement.classList.add("kilitli");
@@ -85,6 +101,6 @@
   };
   document.addEventListener("keydown", e => { if (e.key === "Escape" && acikPencere) qsYaziKapat(); });
   document.addEventListener("click", e => { const a = e.target.closest("[data-yazi]"); if (!a || !window.QSV) return; e.preventDefault(); qsYaziAc(a.dataset.yazi, a); });
-  window.QS = { OYUN_ADRESI, Q };
+  window.QS = { OYUN_ADRESI, Q, DIL, METIN };
   document.querySelectorAll("[data-oyun]").forEach(a => a.href = OYUN_ADRESI);
 }

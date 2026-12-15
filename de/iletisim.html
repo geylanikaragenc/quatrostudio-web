@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<!--son:bas-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-YLbXLKJVMXrK8p/JjvC8P+JzsSCsIpqjQj4RvDda/18='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/de/iletisim.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuaTro Studios">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kontakt — QuaTro Studios">
+<meta property="og:description" content="Kontakt zu QuaTro Studios.">
+<meta property="og:url" content="https://geylanikaragenc.github.io/quatrostudio-web/de/iletisim.html">
+<meta property="og:image" content="https://geylanikaragenc.github.io/quatrostudio-web/img/og-de.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuaTro Studios Logo und Screenshots seiner Apps">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="../img/logo-512.png">
+
+<link rel="alternate" hreflang="tr" href="https://geylanikaragenc.github.io/quatrostudio-web/iletisim.html"><link rel="alternate" hreflang="en" href="https://geylanikaragenc.github.io/quatrostudio-web/en/iletisim.html"><link rel="alternate" hreflang="de" href="https://geylanikaragenc.github.io/quatrostudio-web/de/iletisim.html"><link rel="alternate" hreflang="x-default" href="https://geylanikaragenc.github.io/quatrostudio-web/iletisim.html">
+<!--son:bitis-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt — QuaTro Studios</title>
+<meta name="description" content="Kontakt zu QuaTro Studios.">
+<link rel="icon" href="../img/favicon.png">
+<link rel="stylesheet" href="../css/fontlar.css">
+<link rel="stylesheet" href="../css/site.css">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body>
+
+<style>
+.ilet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}
+.posta{font:700 clamp(20px,3vw,28px) Unbounded,sans-serif;word-break:break-all}
+.konu{display:grid;gap:10px}
+.konu label{display:flex;gap:12px;align-items:center;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}
+.konu input{width:20px;height:20px;accent-color:var(--field)}
+.konu label:has(input:checked){border-color:var(--field)}
+@media(max-width:760px){.ilet{grid-template-columns:1fr}}
+</style>
+<section class="sayfa-bas"><div class="in"><h1>Kontakt</h1><p>Sie haben eine App-Idee oder eine Frage? Schreiben Sie uns zu einem Projekt, einem Vorschlag, einem Fehlerbericht oder einer Zusammenarbeit, und wir antworten so bald wie möglich.</p></div></section>
+<section class="band" style="padding-top:0"><div class="in ilet">
+  <div>
+    <p class="mut">E-Mail</p>
+    <p class="posta" id="posta">iletisim@quatrostudios.com</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="kopyala" data-kopyala="#posta">Adresse kopieren</button><a class="btn dolu" id="yaz" href="mailto:iletisim@quatrostudios.com">E-Mail schreiben</a></div>
+    <p class="mut kucuk" style="margin-top:20px">Auf dieser Website gibt es keine Formulare, daher werden keine personenbezogenen Daten erhoben. Ihre E-Mail wird nur für die Antwort verwendet.</p>
+  </div>
+  <div>
+    <p class="mut">Wählen Sie ein Thema, dann ist der Betreff schon ausgefüllt</p>
+    <div class="konu" id="konu" role="radiogroup" aria-label="Thema">
+      <label><input type="radio" name="k" value="Frage" checked> Allgemeine Frage</label>
+    <label><input type="radio" name="k" value="Projektanfrage"> Ich möchte eine App in Auftrag geben</label>
+      <label><input type="radio" name="k" value="Fehlerbericht"> Ich habe einen Fehler in einer App gefunden</label>
+      <label><input type="radio" name="k" value="Kauf / Rückerstattung"> Kauf oder Rückerstattung</label>
+      <label><input type="radio" name="k" value="Datenschutzanfrage"> Antrag zu personenbezogenen Daten (KVKK)</label>
+      <label><input type="radio" name="k" value="Presse / Zusammenarbeit"> Presse oder Zusammenarbeit</label>
+    </div>
+  </div>
+</div></section>
+<script src="../js/site.js"></script>
+<script src="../js/veri.de.js"></script>
+<script>
+{
+  const yaz = document.getElementById("yaz"), konu = document.getElementById("konu");
+  const g = () => { const k = konu.querySelector("input:checked").value; yaz.href = "mailto:iletisim@quatrostudios.com?subject=" + encodeURIComponent("[QuaTro] " + k); };
+  konu.addEventListener("change", g); g();
+}
+</script>
+</body>
+</html>
