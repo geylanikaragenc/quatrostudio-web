@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-s+nESoJ6aG8lvuRuZLQZNA/NiNiYdGu4EjGNXjhdOUg='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-0NyB/Ngk0TBaYEuTEL4iE2Jg6gGaOnfXNg/NSrBo6ro='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/en/">
@@ -18,6 +18,8 @@
 <meta property="og:image:alt" content="QuaTro Studios logo and screens from its apps">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../img/logo-512.png">
+
+
 
 <link rel="alternate" hreflang="tr" href="https://geylanikaragenc.github.io/quatrostudio-web/"><link rel="alternate" hreflang="en" href="https://geylanikaragenc.github.io/quatrostudio-web/en/"><link rel="alternate" hreflang="de" href="https://geylanikaragenc.github.io/quatrostudio-web/de/"><link rel="alternate" hreflang="x-default" href="https://geylanikaragenc.github.io/quatrostudio-web/">
 <!--son:bitis-->
@@ -36,93 +38,113 @@
 .hero h1{max-width:16ch}
 .hero .giris{font-size:19px;color:var(--mut);max-width:56ch}
 .hero .eylem{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 28px}
-.sahne{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:auto auto;gap:18px 24px;align-items:center}
-.sahne svg.sema{grid-column:2;grid-row:1/3;width:100%;height:auto;max-height:440px}
-.ilke{all:unset;box-sizing:border-box;cursor:pointer;display:block;padding:18px 20px;border-radius:var(--r);border:1.5px solid var(--line);background:var(--bg);transition:border-color .2s,opacity .2s,transform .2s}
-.ilke b{display:flex;align-items:center;gap:10px;font:600 17px Unbounded,sans-serif}
-.ilke b i{width:14px;height:14px;border-radius:50%;background:var(--c)}
-.ilke span{display:block;color:var(--mut);font-size:15px;margin-top:6px}
-.ilke[aria-pressed=true]{border-color:var(--c);transform:translateY(-2px)}
-.sahne.secili .ilke[aria-pressed=false]{opacity:.55}
-.ilke:focus-visible{outline:3px solid var(--c);outline-offset:3px}
-.sema .dugum{cursor:pointer;transition:r .25s}
-.sema .baglanti{stroke-dasharray:600;stroke-dashoffset:600;animation:ciz 1.6s .2s ease forwards}
-@keyframes ciz{to{stroke-dashoffset:0}}
-.ilke:hover{border-color:var(--c);transform:translateY(-2px)}
-.ilke-perde{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgb(5 8 15 / 0);transition:background .4s ease}
-.ilke-perde.acik{background:rgb(5 8 15 / .6)}
-.ilke-pano{position:relative;width:min(560px,100%);max-height:calc(100dvh - 40px);overflow:auto;border-radius:24px;background:var(--bg);color:var(--ink);box-shadow:0 30px 90px #000a;
-  clip-path:circle(0px at var(--ox) var(--oy));transition:clip-path .7s cubic-bezier(.2,.8,.2,1)}
-.ilke-perde.acik .ilke-pano{clip-path:circle(160% at var(--ox) var(--oy))}
-.ilke-perde.kapaniyor .ilke-pano{transition-duration:.45s}
-.ilke-icerik{transform-origin:var(--ox) var(--oy);transform:scale(1.35);filter:blur(8px);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .6s ease}
-.ilke-perde.acik .ilke-icerik{transform:none;filter:none}
-.ilke-bas{background:radial-gradient(circle at var(--ox) var(--oy),color-mix(in srgb,var(--c) 85%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 70%,#000));color:#fff;padding:36px 32px 28px}
-.ilke-bas small{font:700 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
-.ilke-bas h2{color:#fff;margin:8px 0 6px;font-size:clamp(30px,5vw,42px)}.ilke-bas p{margin:0;font-size:18px;opacity:.95}
-.ilke-govde{padding:26px 32px 32px}.ilke-govde p{font-size:17px;line-height:1.7}
-.ilke-govde ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-.ilke-govde li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--card)}
-.ilke-govde li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--c)}
-.ilke-kapat{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:#0003;color:#fff;font-size:22px;cursor:pointer}
-.mercek{position:fixed;z-index:61;pointer-events:none;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:6px solid var(--c);box-shadow:0 0 0 3px #fff8,inset 0 0 30px #fff6;opacity:1;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s ease}
-.mercek::after{content:"";position:absolute;left:78%;top:78%;width:40%;height:10px;border-radius:6px;background:var(--c);transform:rotate(45deg);transform-origin:0 50%}
-.mercek.buyu{transform:scale(7);opacity:0}
-@media(max-width:760px){.sahne{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.ilke{padding:14px;overflow-wrap:anywhere}.sahne svg.sema{grid-column:1/-1;grid-row:1;max-height:300px}.ilke{grid-row:auto!important;grid-column:auto!important}}
+.sahne{position:relative;height:clamp(420px,46vw,540px);margin-top:12px;isolation:isolate}
+.sahne::before{content:"";position:absolute;inset:8% 20%;z-index:-1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--field) 22%,transparent),transparent 65%);filter:blur(20px);transition:left .9s,right .9s}
+.sahne.acik::before{left:2%;right:52%}
+.sema{position:absolute;left:50%;top:50%;width:min(440px,86%);height:auto;transform:translate(-50%,-50%);transition:left .95s cubic-bezier(.2,.8,.2,1),transform .95s cubic-bezier(.2,.8,.2,1);overflow:visible}
+.sahne.acik .sema{left:25%}
+#sahne.acik .sema{transform:translate(-50%,-50%) rotate(90deg) scale(.86)}
+.sema .govde-q{animation:suz 6s ease-in-out infinite;transform-box:view-box;transform-origin:center}
+.sahne.acik .sema .govde-q{animation-play-state:paused}
+@keyframes suz{50%{transform:translateY(-8px)}}
+.sema .halka{fill:none;stroke:url(#q-halka);stroke-width:30}.sema .sap{stroke:url(#q-sap);stroke-width:34;stroke-linecap:round}
+.sema{filter:drop-shadow(0 26px 30px rgb(10 20 80 / .35))}
+.dugum{cursor:pointer;outline:none}
+.dugum .hale{fill:var(--c);rx:16;opacity:.28;transform-box:fill-box;transform-origin:center;animation:nabiz-d 2.4s ease-in-out infinite}
+.dugum .cekirdek{filter:drop-shadow(0 6px 8px rgb(0 0 0 / .3));transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.dugum:hover .cekirdek,.dugum:focus-visible .cekirdek{transform:scale(1.25)}
+.dugum:focus-visible .hale{opacity:.6}
+.dugum.secili .cekirdek{transform:scale(1.3);filter:drop-shadow(0 0 14px var(--c))}
+.dugum .simge{transform-box:fill-box;transform-origin:center;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#sahne.acik .dugum .simge{transform:rotate(-90deg)}
+#dumen-sahne .dugum .simge{transform:rotate(calc(var(--donus,0deg) * -1))}
+.dugum.secili .hale{opacity:.5;animation-duration:1.2s}
+@keyframes nabiz-d{0%,100%{transform:scale(1)}50%{transform:scale(1.55)}}
+.isin{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:0;transition:opacity .4s}
+.sahne.acik .isin{opacity:1;transition-delay:.55s}
+.ipucu{position:absolute;z-index:3;pointer-events:none;transform:translate(-50%,calc(-100% - 22px));padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font:700 13px Manrope,sans-serif;white-space:nowrap;opacity:0;transition:opacity .2s}
+.ipucu.gorun{opacity:1}
+.ilke-pencere{position:absolute;right:0;top:50%;z-index:2;width:min(48%,520px);padding:30px 32px 28px;border-radius:28px;border:2px solid var(--c);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,var(--bg)),color-mix(in srgb,var(--c) 4%,var(--bg)));
+  box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 12%,transparent),0 0 60px color-mix(in srgb,var(--c) 40%,transparent),0 30px 60px #0004;
+  transform:translate(0,-50%) scale(.2);transform-origin:left center;opacity:0;visibility:hidden;transition:transform .6s cubic-bezier(.2,.9,.25,1.15),opacity .35s,visibility 0s .6s}
+.sahne.acik .ilke-pencere{transform:translate(0,-50%) scale(1);opacity:1;visibility:visible;transition-delay:.45s,.45s,0s}
+.ilke-pencere small{font:700 12px Manrope,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+.ilke-pencere h3{display:flex;align-items:center;gap:14px;font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px}
+.ilke-pencere h3 i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--c);box-shadow:0 0 16px var(--c)}
+.ilke-pencere .kisa{font-weight:700;margin:0 0 10px}
+.ilke-pencere .uzun{color:var(--mut);margin:0 0 14px}
+.ilke-pencere ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ilke-pencere li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.ilke-pencere li::before{content:"";flex:none;width:8px;height:8px;margin-top:8px;border-radius:50%;background:var(--c)}
+.ilke-pencere .ic>*{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.sahne.acik .ilke-pencere .ic>*{opacity:1;transform:none}
+.sahne.acik .ilke-pencere .ic>:nth-child(1){transition-delay:.75s}.sahne.acik .ilke-pencere .ic>:nth-child(2){transition-delay:.82s}.sahne.acik .ilke-pencere .ic>:nth-child(3){transition-delay:.89s}.sahne.acik .ilke-pencere .ic>:nth-child(4){transition-delay:.96s}.sahne.acik .ilke-pencere .ic>:nth-child(5){transition-delay:1.03s}
+.ilke-kapat{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.ilke-kapat:hover{border-color:var(--c)}
+@media(max-width:760px){.sahne{height:auto;min-height:340px}.sema{position:relative;left:auto;top:auto;display:block;margin:0 auto;width:min(320px,80%);transform:none}#sahne.acik .sema{left:auto;transform:rotate(90deg) scale(.7)}.sahne::before{inset:0 10%}.sahne.acik::before{left:10%;right:10%}
+  .isin{display:none}.ilke-pencere{position:relative;right:auto;top:auto;width:auto;margin:-20px 0 0;transform:scale(.2);transform-origin:top center;display:none}.sahne.acik .ilke-pencere{display:block;transform:none}}
 </style>
 <section class="band hero"><div class="in">
   <h1>We turn ideas into apps that work.</h1>
   <p class="giris">QuaTro Studios is a two-person independent app studio from Turkey. From education to games and from everyday tasks to security, we design and build apps for every field that are easy to use, secure and genuinely useful.</p>
   <div class="eylem"><a class="btn dolu" href="#oyunlar">See our apps</a><a class="btn" href="iletisim.html">Contact us</a></div>
-  <div class="sahne" id="sahne">
-    <button class="ilke" data-i="0" style="--c:var(--n1);grid-column:1;grid-row:1" aria-pressed="false"><b><i></i>Design</b><span>Easy, simple and easy on the eyes.</span></button>
-    <button class="ilke" data-i="1" style="--c:var(--n2);grid-column:3;grid-row:1" aria-pressed="false"><b><i></i>Trust</b><span>Respect for your data and privacy.</span></button>
-    <button class="ilke" data-i="2" style="--c:var(--n3);grid-column:1;grid-row:2" aria-pressed="false"><b><i></i>Learning</b><span>Better with every release.</span></button>
-    <button class="ilke" data-i="3" style="--c:var(--n4);grid-column:3;grid-row:2" aria-pressed="false"><b><i></i>Value</b><span>A solution to a real need.</span></button>
+  <div class="sahne buyutec" id="sahne">
     <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studios logo: a Q with four nodes, each node a principle">
-      <circle cx="188" cy="188" r="132" fill="none" stroke="var(--field)" stroke-width="30"/>
-      <line x1="245" y1="245" x2="340" y2="340" stroke="var(--field)" stroke-width="34" stroke-linecap="round"/>
-      <g fill="none" stroke="var(--mut)" stroke-width="4">
-        <path class="baglanti" d="M144 144H232V232H144Z"/><path class="baglanti" d="M144 144L232 232"/>
+      <defs>
+        <linearGradient id="q-halka" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d93ff"/><stop offset=".45" stop-color="#2a43ff"/><stop offset="1" stop-color="#0c1a8f"/></linearGradient>
+        <linearGradient id="q-sap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a63ff"/><stop offset="1" stop-color="#0a157a"/></linearGradient>
+        <radialGradient id="q-cam" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#9fb0ff" stop-opacity=".08"/><stop offset="1" stop-color="#1d36f0" stop-opacity=".16"/></radialGradient>
+        <linearGradient id="q-sap2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="400" y2="400"><stop offset="0" stop-color="#5a72ff"/><stop offset="1" stop-color="#0c1a8f"/></linearGradient>
+        <linearGradient id="parilti" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+      </defs>
+      <g class="govde-q">
+        <line x1="282" y1="282" x2="344" y2="344" stroke="#000" stroke-opacity=".25" stroke-width="40" stroke-linecap="round" transform="translate(6 10)"/>
+        <line class="sap" x1="278" y1="278" x2="340" y2="340"/>
+        <line x1="290" y1="284" x2="334" y2="328" stroke="#fff" stroke-opacity=".25" stroke-width="6" stroke-linecap="round"/>
+        <rect x="266" y="273" width="40" height="28" rx="8" transform="rotate(45 286 287)" fill="#0c1a8f"/>
+        <circle cx="188" cy="188" r="118" fill="url(#q-cam)"/>
+        <circle class="halka" cx="188" cy="188" r="132"/>
+        <circle cx="188" cy="188" r="147" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="2"/>
+        <path d="M86 120A120 120 0 0 1 150 72" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="7" stroke-linecap="round"/>
+        <path d="M108 108A96 96 0 0 1 134 88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
+        <g id="dugumler"></g>
       </g>
-      <g id="dugumler"></g>
     </svg>
+    <svg class="isin" id="isin" aria-hidden="true"><defs><linearGradient id="isin-g" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--isin)" stop-opacity=".45"/><stop offset="1" stop-color="var(--isin)" stop-opacity=".08"/></linearGradient></defs><polygon class="isin-p" fill="url(#isin-g)"/><line class="isin-a" stroke="var(--isin)" stroke-width="2"/><line class="isin-b" stroke="var(--isin)" stroke-width="2"/></svg>
+    <div class="ipucu" aria-hidden="true"></div>
+    <section class="ilke-pencere" aria-live="polite"><button class="ilke-kapat" aria-label="Close">×</button><div class="ic"></div></section>
   </div>
-  <p class="mut kucuk" style="margin-top:20px">Tap a box or a node on the Q to put one of our principles under the magnifying glass.</p>
+  <p class="mut kucuk" style="margin-top:20px">Tap one of the coloured icons in the Q to put one of our principles under the magnifying glass.</p>
 </div></section>
 
+
 <style>
-.oyunlar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
-.oyun-kart{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line);background:var(--card)}
-.oyun-kart .vitrin{display:flex;gap:12px;padding:24px 24px 0;overflow:hidden;height:300px;align-items:flex-end;background:var(--field)}
-.oyun-kart .vitrin img{width:150px;flex:none;border-radius:16px 16px 0 0;box-shadow:0 10px 30px #0006;transition:transform .3s}
-.oyun-kart .vitrin img:nth-child(2){transform:translateY(-24px)}
-.oyun-kart:hover .vitrin img{transform:translateY(-8px)}.oyun-kart:hover .vitrin img:nth-child(2){transform:translateY(-32px)}
-.oyun-kart .govde{padding:24px;display:flex;flex-direction:column;gap:12px;flex:1}
-.oyun-kart .rozetler{display:flex;gap:8px;flex-wrap:wrap}
-.codlab .vitrin{background:radial-gradient(circle at 30% 20%,#5ef2ff55,transparent 50%),linear-gradient(160deg,#1b1336,#7c5cff)}
-@media(max-width:860px){.oyunlar{grid-template-columns:1fr}}
+#dumen-sahne .sema{width:min(460px,88%)}
+#dumen-sahne .govde-d{transform-box:view-box;transform-origin:200px 200px;transform:rotate(var(--donus,0deg));transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+#dumen-sahne.acik .sema{transform:translate(-50%,-50%) scale(.86)}
+.dumen .jant{fill:none;stroke:url(#q-sap2);stroke-width:20}
+.dumen .ic-jant{fill:none;stroke:url(#q-sap2);stroke-width:12}
+.dumen .kol{stroke:url(#q-sap2);stroke-width:12;stroke-linecap:round}
+.dumen .tutamak{stroke:url(#q-sap2);stroke-width:20;stroke-linecap:round}
+.dumen .gobek{fill:url(#q-halka)}
+.dumen .gobek-ic{fill:var(--bg)}
+.ilke-pencere .rozetler{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.ilke-pencere .ekranlar{display:flex;gap:10px;margin:0 0 16px}
+.ilke-pencere .ekranlar img{width:31%;max-width:110px;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 20px #0003}
+.ilke-pencere .btn{margin-top:4px}
+@media(max-width:760px){#dumen-sahne.acik .sema{transform:scale(.75)}}
 </style>
 <section class="band" id="oyunlar" style="padding-top:24px"><div class="in">
   <h2>Our apps</h2>
-  <div class="oyunlar">
-    <article class="oyun-kart">
-      <div class="vitrin" aria-hidden="true"><img src="../img/ss/menu.webp" alt=""><img src="../img/ss/harita.webp" alt=""><img src="../img/ss/posta.webp" alt=""></div>
-      <div class="govde">
-        <div class="rozetler"><span class="etiket canli">Playable in the browser</span><span class="etiket yakin">Google Play: in testing</span><span class="etiket plan">Steam: planned</span></div>
-        <h3>QuaTro Cyber Simulator</h3>
-        <p class="mut">Cyber strategy in a fictional city. Pick your target on the network map and beat the trace counter; the decisions landing in your inbox shape the city and 13 different endings.</p>
-        <div><a class="btn dolu" href="quatro.html">Discover the game</a></div>
-      </div>
-    </article>
-    <article class="oyun-kart codlab">
-      <div class="vitrin" aria-hidden="true"><img src="../img/codlab/karsilama.webp" alt=""><img src="../img/codlab/menu.webp" alt=""><img src="../img/codlab/terminal.webp" alt=""></div>
-      <div class="govde">
-        <div class="rozetler"><span class="etiket yakin">Google Play: in preparation</span><span class="etiket plan">App Store: planned</span></div>
-        <h3>QuaTro CodLab</h3>
-        <p class="mut">Learn to code by playing: SQL, HTML, CSS, JavaScript, Python and C#. Five levels in every track, real code and virtual labs. Your guide is Quatro, a cube-headed robot.</p>
-      </div>
-    </article>
+  <p class="mut">Tap one of the coloured handles on the wheel to bring one of our apps forward.</p>
+  <div class="sahne buyutec" id="dumen-sahne">
+    <svg class="sema dumen" viewBox="0 0 400 400" role="img" aria-label="Ship&#x27;s wheel: each coloured handle is an app">
+      <g class="govde-q"><g class="govde-d"><circle class="jant" cx="200" cy="200" r="118"/><circle class="ic-jant" cx="200" cy="200" r="46"/><line class="kol" x1="246.0" y1="200.0" x2="328.0" y2="200.0"/><line class="tutamak" x1="328.0" y1="200.0" x2="360.0" y2="200.0"/><line class="kol" x1="232.5" y1="232.5" x2="290.5" y2="290.5"/><line class="tutamak" x1="290.5" y1="290.5" x2="313.1" y2="313.1"/><line class="kol" x1="200.0" y1="246.0" x2="200.0" y2="328.0"/><line class="tutamak" x1="200.0" y1="328.0" x2="200.0" y2="360.0"/><line class="kol" x1="167.5" y1="232.5" x2="109.5" y2="290.5"/><line class="tutamak" x1="109.5" y1="290.5" x2="86.9" y2="313.1"/><line class="kol" x1="154.0" y1="200.0" x2="72.0" y2="200.0"/><line class="tutamak" x1="72.0" y1="200.0" x2="40.0" y2="200.0"/><line class="kol" x1="167.5" y1="167.5" x2="109.5" y2="109.5"/><line class="tutamak" x1="109.5" y1="109.5" x2="86.9" y2="86.9"/><line class="kol" x1="200.0" y1="154.0" x2="200.0" y2="72.0"/><line class="tutamak" x1="200.0" y1="72.0" x2="200.0" y2="40.0"/><line class="kol" x1="232.5" y1="167.5" x2="290.5" y2="109.5"/><line class="tutamak" x1="290.5" y1="109.5" x2="313.1" y2="86.9"/><circle class="gobek" cx="200" cy="200" r="24"/><circle class="gobek-ic" cx="200" cy="200" r="9"/><g id="dumen-dugumler"></g></g></g>
+    </svg>
+    <svg class="isin" aria-hidden="true"><defs><linearGradient id="isin-g2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--isin)" stop-opacity=".45"/><stop offset="1" stop-color="var(--isin)" stop-opacity=".08"/></linearGradient></defs><polygon class="isin-p" fill="url(#isin-g2)"/><line class="isin-a" stroke="var(--isin)" stroke-width="2"/><line class="isin-b" stroke="var(--isin)" stroke-width="2"/></svg>
+    <div class="ipucu" aria-hidden="true"></div>
+    <section class="ilke-pencere" aria-live="polite"><button class="ilke-kapat" aria-label="Close">×</button><div class="ic"></div></section>
   </div>
 </div></section>
 
@@ -173,50 +195,72 @@
 {
   // İlkeler: Q'daki düğümden büyüteçle büyür gibi açılan pencere
   const ILKE = [
-    { ad: "Design", c: "var(--n1)", x: 144, y: 144, kisa: "Easy, simple and easy on the eyes.",
+    { ad: "Design", ikon: "M4 20l4-1L18 9l-3-3L5 16z M13 8l3 3", c: "var(--n1)", x: 144, y: 144, kisa: "Easy, simple and easy on the eyes.",
       metin: "We start every app with the person who will use it. You should know what to do the moment you open it and be able to use it for a long time without tiring your eyes.",
       maddeler: ["Simple screens you understand on first launch", "Light, dark and device themes", "Text that reads comfortably on phones and computers"] },
-    { ad: "Trust", c: "var(--n2)", x: 232, y: 144, kisa: "Respect for your data and privacy.",
+    { ad: "Trust", ikon: "M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z M9 12l2 2 4-4", c: "var(--n2)", x: 232, y: 144, kisa: "Respect for your data and privacy.",
       metin: "We never bolt security on afterwards; we build it in from the very start. We touch your data only as much as we need to.",
       maddeler: ["We collect no unnecessary data", "Whenever possible, your data stays only on your device", "A clear privacy notice in every app"] },
-    { ad: "Learning", c: "var(--n3)", x: 144, y: 232, kisa: "Better with every release.",
+    { ad: "Learning", ikon: "M2 9l10-5 10 5-10 5z M6 11v5c3 2 9 2 12 0v-5", c: "var(--n3)", x: 144, y: 232, kisa: "Better with every release.",
       metin: "In every project we listen to users, measure and learn. The work does not end when an app is released; it gets a little better with every version.",
       maddeler: ["We listen to feedback", "We test every release end to end", "We are not afraid to remove something when needed"] },
-    { ad: "Value", c: "var(--n4)", x: 232, y: 232, kisa: "A solution to a real need.",
+    { ad: "Value", ikon: "M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z", c: "var(--n4)", x: 232, y: 232, kisa: "A solution to a real need.",
       metin: "We build for real needs, not for show. Education, games, business or everyday life; the field does not matter.",
       maddeler: ["We start from a real problem", "For every field, from education to games", "It grows with its users' feedback"] },
   ];
-  const sahne = document.getElementById("sahne"), g = document.getElementById("dugumler");
-  g.innerHTML = ILKE.map((k, i) => `<circle class="dugum" data-i="${i}" cx="${k.x}" cy="${k.y}" r="20" fill="${k.c}" tabindex="0" role="button" aria-label="${k.ad}"/>`).join("");
-  let ilkePerde = null, ilkeOdak = null;
-  const ilkeKapat = () => {
-    const p = ilkePerde; if (!p) return; ilkePerde = null;
-    p.classList.remove("acik"); p.classList.add("kapaniyor");
-    setTimeout(() => { p.remove(); document.documentElement.classList.remove("kilitli"); }, 480);
-    ilkeOdak && ilkeOdak.focus();
+  const buyutec = (sahne, g, OGE, icerik, donus) => {
+    const pen = sahne.querySelector(".ilke-pencere"), ic = pen.querySelector(".ic"), ipucu = sahne.querySelector(".ipucu");
+    g.innerHTML = OGE.map((k, i) => `<g class="dugum" data-i="${i}" style="--c:${k.c}" tabindex="0" role="button" aria-label="${k.ad}"><g class="simge"><rect class="hale" x="${k.x - 27}" y="${k.y - 27}" width="54" height="54" rx="16"/><g class="cekirdek"><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="var(--c)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="url(#parilti)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="${k.ikon}" transform="translate(${k.x - 12} ${k.y - 12})" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`).join("");
+    const dugumler = [...g.querySelectorAll(".dugum")];
+    let secili = -1, iz = 0;
+    const merkez = el => { const r = el.querySelector(".cekirdek").getBoundingClientRect(), s = sahne.getBoundingClientRect(); return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top]; };
+    const isinCiz = () => {
+      if (secili < 0) return;
+      const [x, y] = merkez(dugumler[secili]), s = sahne.getBoundingClientRect(), p = pen.getBoundingClientRect();
+      const px = p.left - s.left + 2, pt = p.top - s.top + 26, pb = p.bottom - s.top - 26;
+      sahne.querySelector(".isin-p").setAttribute("points", `${x},${y} ${px},${pt} ${px},${pb}`);
+      [[".isin-a", pt], [".isin-b", pb]].forEach(([q, yy]) => { const l = sahne.querySelector(q); l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", px); l.setAttribute("y2", yy); });
+    };
+    const izle = () => { const bas = performance.now(); cancelAnimationFrame(iz); const adim = t => { isinCiz(); if (t - bas < 1700) iz = requestAnimationFrame(adim); }; iz = requestAnimationFrame(adim); };
+    const ac = i => {
+      const k = OGE[i]; secili = i;
+      dugumler.forEach((d, j) => d.classList.toggle("secili", j === i));
+      sahne.style.setProperty("--isin", k.c); pen.style.setProperty("--c", k.c);
+      if (donus) sahne.style.setProperty("--donus", donus(k) + "deg");
+      ic.innerHTML = icerik(k);
+      sahne.classList.add("acik"); izle();
+    };
+    const kapat = () => { if (secili < 0) return; secili = -1; sahne.classList.remove("acik"); dugumler.forEach(d => d.classList.remove("secili")); if (donus) sahne.style.setProperty("--donus", "0deg"); };
+    g.addEventListener("click", e => { const d = e.target.closest(".dugum"); if (!d) return; e.stopPropagation(); ipucu.classList.remove("gorun"); +d.dataset.i === secili ? kapat() : ac(+d.dataset.i); });
+    g.addEventListener("keydown", e => { const d = e.target.closest(".dugum"); if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ac(+d.dataset.i); } });
+    pen.querySelector(".ilke-kapat").addEventListener("click", kapat);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") kapat(); });
+    sahne.addEventListener("click", e => { if (!e.target.closest(".ilke-pencere,.dugum")) kapat(); });
+    addEventListener("resize", isinCiz);
+    const goster = d => { const [x, y] = merkez(d); ipucu.textContent = OGE[+d.dataset.i].ad; ipucu.style.left = x + "px"; ipucu.style.top = y + "px"; ipucu.classList.add("gorun"); };
+    g.addEventListener("pointerover", e => { const d = e.target.closest(".dugum"); if (d && secili < 0) goster(d); });
+    g.addEventListener("pointerout", () => ipucu.classList.remove("gorun"));
+    g.addEventListener("focusin", e => { const d = e.target.closest(".dugum"); if (d) goster(d); });
+    g.addEventListener("focusout", () => ipucu.classList.remove("gorun"));
   };
-  const ilkeAc = i => {
-    const k = ILKE[i], dugum = g.querySelector(`[data-i="${i}"]`), r = dugum.getBoundingClientRect();
-    const nx = r.left + r.width / 2, ny = r.top + r.height / 2;
-    ilkeOdak = document.activeElement;
-    const p = document.createElement("div");
-    p.className = "ilke-perde"; p.style.setProperty("--c", k.c);
-    p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-label", k.ad);
-    p.innerHTML = `<div class="ilke-pano" tabindex="-1"><button class="ilke-kapat" aria-label="Close">×</button><div class="ilke-icerik">
-      <div class="ilke-bas"><small>Our principle</small><h2>${k.ad}</h2><p>${k.kisa}</p></div>
-      <div class="ilke-govde"><p>${k.metin}</p><ul>${k.maddeler.map(m => `<li>${m}</li>`).join("")}</ul></div></div></div>`;
-    document.body.append(p); document.documentElement.classList.add("kilitli");
-    const pano = p.querySelector(".ilke-pano"), pr = pano.getBoundingClientRect();
-    p.style.setProperty("--ox", (nx - pr.left) + "px"); p.style.setProperty("--oy", (ny - pr.top) + "px");
-    const m = document.createElement("div"); m.className = "mercek"; m.style.setProperty("--c", k.c); m.style.left = nx + "px"; m.style.top = ny + "px"; document.body.append(m);
-    requestAnimationFrame(() => requestAnimationFrame(() => { p.classList.add("acik"); m.classList.add("buyu"); }));
-    setTimeout(() => m.remove(), 800);
-    pano.focus(); ilkePerde = p;
-    p.addEventListener("click", e => { if (e.target === p || e.target.closest(".ilke-kapat")) ilkeKapat(); });
-  };
-  sahne.addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (t) ilkeAc(+t.dataset.i); });
-  g.addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.dataset.i) { e.preventDefault(); ilkeAc(+e.target.dataset.i); } });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") ilkeKapat(); });
+  buyutec(document.getElementById("sahne"), document.getElementById("dugumler"), ILKE,
+    k => `<small>Our principle</small><h3><i></i>${k.ad}</h3><p class="kisa">${k.kisa}</p><p class="uzun">${k.metin}</p><ul>${k.maddeler.map(m => `<li>${m}</li>`).join("")}</ul>`);
+
+  // Uygulamalar: gemi dümeni; seçilen tutamak pencereye dönecek şekilde dümen döner
+  const UYG = [
+    { ad: "QuaTro Cyber Simulator", ikon: "M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M7 11.5v3 M5.5 13h3 M16 12.5h.01 M18 14.5h.01", c: "var(--n2)", aci: -90, tur: "Game", rozet: ["Playable in the browser", "Google Play: in testing", "Steam: planned"],
+      metin: "Cyber strategy in a fictional city. Pick your target on the network map and beat the trace counter; the decisions landing in your inbox shape the city and 13 different endings.",
+      ekran: ["img/ss/menu.webp", "img/ss/harita.webp", "img/ss/posta.webp"], dugme: ["Discover the game", "quatro.html"] },
+    { ad: "QuaTro CodLab", ikon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14", c: "var(--n1)", aci: 135, tur: "Education", rozet: ["Google Play: in preparation", "App Store: planned"],
+      metin: "Learn to code by playing: SQL, HTML, CSS, JavaScript, Python and C#. Five levels in every track, real code and virtual labs. Your guide is Quatro, a cube-headed robot.",
+      ekran: ["img/codlab/karsilama.webp", "img/codlab/menu.webp", "img/codlab/terminal.webp"], dugme: ["Details", "oyunlar.html#codlab"] },
+    { ad: "The next app", ikon: "M12 5v14 M5 12h14", c: "var(--n4)", aci: 45, tur: "Your idea", rozet: [],
+      metin: "Do you have an app idea for your work, your school, your shop or your everyday life? The field does not matter; tell us and let's think it through together.",
+      ekran: [], dugme: ["Write to us", "iletisim.html"] },
+  ].map(u => Object.assign(u, { x: +(200 + 160 * Math.cos(u.aci * Math.PI / 180)).toFixed(1), y: +(200 + 160 * Math.sin(u.aci * Math.PI / 180)).toFixed(1) }));
+  buyutec(document.getElementById("dumen-sahne"), document.getElementById("dumen-dugumler"), UYG,
+    k => `<small>${k.tur}</small><h3><i></i>${k.ad}</h3>${k.rozet.length ? `<div class="rozetler">${k.rozet.map(r => `<span class="etiket">${r}</span>`).join("")}</div>` : ""}<p class="uzun">${k.metin}</p>${k.ekran.length ? `<div class="ekranlar">${k.ekran.map(e => `<img src="${e}" alt="">`).join("")}</div>` : ""}<a class="btn dolu" href="${k.dugme[1]}">${k.dugme[0]}</a>`,
+    k => -k.aci);
 
   // Yol haritası: zaman çizelgesi, ürüne göre süzme, kaydırınca beliren kartlar
   const RENK = { tamam: "var(--n1)", sirada: "var(--n3)", plan: "var(--n2)" }, DURUM = { tamam: "Done", sirada: "Next", plan: "Planned" };
