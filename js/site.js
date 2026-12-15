@@ -1,4 +1,4 @@
-// QuaTro Studio — ortak betik: üst menü, alt bilgi, tema (sistem/açık/koyu), kopyalama
+// QuaTro Studios — ortak betik: üst menü, alt bilgi, tema (sistem/açık/koyu), kopyalama
 {
   const SAYFALAR = [["index.html", "Anasayfa"], ["oyunlar.html", "Oyunlar"], ["quatro.html", "QuaTro"], ["hakkimizda.html", "Hakkımızda"], ["gunluk.html", "Günlük"], ["basin.html", "Basın"], ["iletisim.html", "İletişim"]];
   const OYUN_ADRESI = "https://geylanikaragenc.github.io/quatro-web/";
@@ -21,14 +21,14 @@
 
   const ust = document.createElement("header");
   ust.className = "ust";
-  ust.innerHTML = `<div class="in"><a class="logo" href="index.html" aria-label="QuaTro Studio anasayfa">${Q}<span>QuaTro Studio</span></a>
+  ust.innerHTML = `<div class="in"><a class="logo" href="index.html" aria-label="QuaTro Studios anasayfa">${Q}<span>QuaTro Studios</span></a>
     <button class="menu-ac" aria-expanded="false" aria-controls="nav">Menü</button>
     <nav class="nav" id="nav" aria-label="Ana menü">${SAYFALAR.map(([h, a]) => `<a href="${h}"${h === burasi ? ' aria-current="page"' : ""}>${a}</a>`).join("")}</nav>
     <div class="tema" role="group" aria-label="Tema">${[["sistem", "Cihaz teması"], ["acik", "Açık tema"], ["koyu", "Koyu tema"]].map(([t, a]) => `<button data-t="${t}" aria-label="${a}" title="${a}">${IKON[t]}</button>`).join("")}</div></div>`;
   document.body.prepend(ust);
   const taslak = document.createElement("div");
   taslak.className = "taslak";
-  taslak.textContent = "Taslak: quatrostudio.com henüz yayında değil. İçerik ve görünüm değişebilir.";
+  taslak.textContent = "Taslak: quatrostudios.com henüz yayında değil. İçerik ve görünüm değişebilir.";
   document.body.prepend(taslak);
   temaUygula(temaAl());
   ust.querySelectorAll(".tema button").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("qs-tema", b.dataset.t); } catch (e) {} temaUygula(b.dataset.t); }));
@@ -38,11 +38,11 @@
   const alt = document.createElement("footer");
   alt.className = "alt";
   alt.innerHTML = `<div class="in">
-    <div><a class="logo" href="index.html">${Q}<span>QuaTro Studio</span></a><p class="mut kucuk" style="margin-top:12px">Türkiye'den iki kişilik bağımsız oyun stüdyosu. Kararlarınla değişen, oynarken bir şey öğreten oyunlar.</p></div>
-    <div><h4>Oyunlar</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="oyunlar.html">Tüm oyunlar</a></li><li><a href="${OYUN_ADRESI}" rel="noopener">Tarayıcıda oyna</a></li></ul></div>
+    <div><a class="logo" href="index.html">${Q}<span>QuaTro Studios</span></a><p class="mut kucuk" style="margin-top:12px">Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.</p></div>
+    <div><h4>Uygulamalar</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="index.html#oyunlar">QuaTro CodLab</a></li><li><a href="oyunlar.html">Tüm oyunlar</a></li><li><a href="${OYUN_ADRESI}" rel="noopener">Tarayıcıda oyna</a></li></ul></div>
     <div><h4>Stüdyo</h4><ul><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="gunluk.html">Günlük</a></li><li><a href="basin.html">Basın kiti</a></li><li><a href="iletisim.html">İletişim</a></li></ul></div>
     <div><h4>Yasal</h4><ul><li><a href="gizlilik.html">Gizlilik</a></li><li><a href="kosullar.html">Kullanım koşulları</a></li><li><a href="kosullar.html#kunye">Künye</a></li></ul></div></div>
-    <div class="telif"><span>© 2026 QuaTro Studio. Tüm hakları saklıdır.</span><span>Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye</span></div>`;
+    <div class="telif"><span>© 2026 QuaTro Studios. Tüm hakları saklıdır.</span><span>Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye</span></div>`;
   document.body.append(alt);
 
   // Kopyala düğmeleri: data-kopyala="#hedef" ya da data-metin="..."
@@ -55,6 +55,36 @@
     const metin = b.dataset.metin || (document.querySelector(b.dataset.kopyala) || {}).innerText || "";
     try { await navigator.clipboard.writeText(metin.trim()); qsBildir("Kopyalandı"); } catch (err) { qsBildir("Kopyalanamadı, metni elle seç"); }
   });
+
+  // Günlük yazısı penceresi: arka plan kararır, yazı tıklanan karttan ekranın ortasına büyüyerek gelir
+  const kacis = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  let acikPencere = null, oncekiOdak = null;
+  window.qsYaziAc = (id, kaynak) => {
+    const y = (window.QSV && QSV.GUNLUK || []).find(x => x.id === id); if (!y) return;
+    oncekiOdak = document.activeElement;
+    const p = document.createElement("div");
+    p.className = "yazi-perde"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "yazi-baslik");
+    p.innerHTML = `<article class="yazi-kutu" tabindex="-1"><button class="yazi-kapat" aria-label="Kapat">×</button>
+      <div class="yazi-ust"><time>${kacis(y.tarih)}${y.saat ? " · " + kacis(y.saat) : ""}</time><span class="etiket">${kacis(y.etiket)}</span></div>
+      <h2 id="yazi-baslik">${kacis(y.baslik)}</h2>${y.metin.map(m => `<p>${kacis(m)}</p>`).join("")}
+      <p class="yazi-imza">Maestro ve Quax</p></article>`;
+    const kutu = p.querySelector(".yazi-kutu");
+    if (kaynak) { const r = kaynak.getBoundingClientRect(); kutu.style.setProperty("--x", (r.left + r.width / 2 - innerWidth / 2) + "px"); kutu.style.setProperty("--y", (r.top + r.height / 2 - innerHeight / 2) + "px"); }
+    document.body.append(p); document.documentElement.classList.add("kilitli");
+    requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("acik")));
+    kutu.focus(); acikPencere = p;
+    if (history.replaceState) history.replaceState(null, "", "#" + id);
+    p.addEventListener("click", e => { if (e.target === p || e.target.closest(".yazi-kapat")) qsYaziKapat(); });
+  };
+  window.qsYaziKapat = () => {
+    const p = acikPencere; if (!p) return; acikPencere = null;
+    p.classList.remove("acik"); p.classList.add("kapaniyor");
+    setTimeout(() => { p.remove(); document.documentElement.classList.remove("kilitli"); }, 320);
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+    oncekiOdak && oncekiOdak.focus && oncekiOdak.focus();
+  };
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && acikPencere) qsYaziKapat(); });
+  document.addEventListener("click", e => { const a = e.target.closest("[data-yazi]"); if (!a || !window.QSV) return; e.preventDefault(); qsYaziAc(a.dataset.yazi, a); });
   window.QS = { OYUN_ADRESI, Q };
   document.querySelectorAll("[data-oyun]").forEach(a => a.href = OYUN_ADRESI);
 }
