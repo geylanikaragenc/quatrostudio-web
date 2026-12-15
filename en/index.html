@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-nE+tOCBPlR13NbvMR+0w1rKdh7hIHX4LN0SMGkMWrZY='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-n86OGeP8oAfHk8/LoFtxKebw6eH3mx7VvgjOf7IcyV4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://geylanikaragenc.github.io/quatrostudio-web/en/">
@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="QuaTro Studios logo and screens from its apps">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="apple-touch-icon" href="../img/logo-512.png">
+
 
 
 
@@ -185,10 +186,7 @@
   <ol class="zaman" id="zaman"></ol>
 </div></section>
 
-<section class="band"><div class="in">
-  <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap"><h2>From the journal</h2><a class="btn" href="gunluk.html">All entries</a></div>
-  <div class="izgara" id="son-haberler" style="margin-top:12px"></div>
-</div></section>
+
 
 <script src="../js/site.js"></script>
 <script src="../js/veri.en.js"></script>
@@ -275,8 +273,6 @@
     zaman.querySelectorAll("li").forEach(li => { li.hidden = b.dataset.f !== "hepsi" && li.dataset.urun !== b.dataset.f; if (!li.hidden) li.classList.add("gorundu"); });
   });
 
-  // Son günlük yazıları: tıklanınca ekranın ortasında açılır
-  document.getElementById("son-haberler").innerHTML = QSV.GUNLUK.slice(0, 3).map(y => `<a class="gunluk-kart" href="gunluk.html#${y.id}" data-yazi="${y.id}"><time>${y.tarih}</time><h3>${y.baslik}</h3><p>${y.ozet}</p><span class="devam">Open entry</span></a>`).join("");
 }
 </script>
 </body>
