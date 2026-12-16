@@ -16,7 +16,7 @@
       telif: "© 2026 QuaTro Studios. Alle Rechte vorbehalten.", kisiler: "Geylani Karagenç und Yusuf Muammer Yıldız · Türkei", kopyalandi: "Kopiert", kopyalanamadi: "Kopieren fehlgeschlagen, bitte Text manuell auswählen", kapat: "Schließen", imza: "Maestro und Quax" },
   }[DIL];
   const SAYFALAR = ["index.html", "oyunlar.html", "hakkimizda.html", "gunluk.html", "basin.html", "iletisim.html"].map((h, i) => [h, METIN.sayfalar[i]]);
-  const OYUN_ADRESI = "https://geylanikaragenc.github.io/quatro-web/";
+  const OYUN_ADRESI = "https://geylanikaragenc.com/quatro-web/";
   const Q = '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg>';
   const IKON = {
     sistem: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
