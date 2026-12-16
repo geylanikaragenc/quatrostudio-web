@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://geylanikaragenc.github.io/quatrostudio-web/sitemap.xml
+Sitemap: https://quatrostudios.com/sitemap.xml
