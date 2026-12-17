@@ -113,7 +113,8 @@
   let acikPencere = null, oncekiOdak = null;
   window.qsYaziAc = (id, kaynak) => {
     const y = (window.QSV && QSV.GUNLUK || []).find(x => x.id === id); if (!y) return;
-    oncekiOdak = document.activeElement;
+    if (acikPencere) return;
+    oncekiOdak = kaynak || document.activeElement;
     const p = document.createElement("div");
     p.className = "yazi-perde"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "yazi-baslik");
     p.innerHTML = `<article class="yazi-kutu" tabindex="-1"><button class="yazi-kapat" aria-label="${METIN.kapat}">×</button>
@@ -125,18 +126,42 @@
     document.body.append(p); document.documentElement.classList.add("kilitli");
     requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("acik")));
     kutu.focus(); acikPencere = p;
-    if (history.replaceState) history.replaceState(null, "", "#" + id);
     p.addEventListener("click", e => { if (e.target === p || e.target.closest(".yazi-kapat")) qsYaziKapat(); });
   };
-  window.qsYaziKapat = () => {
+  function pencereyiGizle() {
     const p = acikPencere; if (!p) return; acikPencere = null;
+    p.inert = true;
+    p.removeAttribute("role");
+    p.querySelector("h2").removeAttribute("id");
     p.classList.remove("acik"); p.classList.add("kapaniyor");
-    setTimeout(() => { p.remove(); document.documentElement.classList.remove("kilitli"); }, 320);
-    if (history.replaceState) history.replaceState(null, "", location.pathname);
-    oncekiOdak && oncekiOdak.focus && oncekiOdak.focus();
+    document.documentElement.classList.remove("kilitli");
+    setTimeout(() => p.remove(), 320);
+    if (oncekiOdak?.isConnected) oncekiOdak.focus({ preventScroll:true });
+  }
+  window.qsYaziKapat = () => {
+    if (!acikPencere) return;
+    if (history.state?.qsYazi) { history.back(); return; }
+    // Doğrudan paylaşılan bağlantının önceki sayfasına dönmeden listeyi göster.
+    history.replaceState(history.state, "", location.pathname + location.search);
+    pencereyiGizle();
   };
+  window.addEventListener("popstate", e => {
+    pencereyiGizle();
+    const id = e.state?.qsYazi;
+    if (!id) return;
+    const kaynak = Array.from(document.querySelectorAll("[data-yazi]")).find(a => a.dataset.yazi === id);
+    qsYaziAc(id, kaynak);
+  });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && acikPencere) qsYaziKapat(); });
-  document.addEventListener("click", e => { const a = e.target.closest("[data-yazi]"); if (!a || !window.QSV) return; e.preventDefault(); qsYaziAc(a.dataset.yazi, a); });
+  document.addEventListener("click", e => {
+    const a = e.target.closest("[data-yazi]");
+    if (!a || !window.QSV || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (acikPencere) return;
+    const id = a.dataset.yazi;
+    qsYaziAc(id, a);
+    if (acikPencere) history.pushState({qsYazi:id}, "", "#" + encodeURIComponent(id));
+  });
   window.QS = { OYUN_ADRESI, Q, DIL, METIN };
   document.querySelectorAll("[data-oyun]").forEach(a => a.href = OYUN_ADRESI);
 }
