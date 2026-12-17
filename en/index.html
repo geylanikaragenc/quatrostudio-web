@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-n86OGeP8oAfHk8/LoFtxKebw6eH3mx7VvgjOf7IcyV4='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-NQDEkTazOHpNJZzfUXQama03pm4MV2vRcTENf/qK8y8='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://quatrostudios.com/en/">
@@ -26,11 +26,11 @@
 <link rel="alternate" hreflang="tr" href="https://quatrostudios.com/"><link rel="alternate" hreflang="en" href="https://quatrostudios.com/en/"><link rel="alternate" hreflang="de" href="https://quatrostudios.com/de/"><link rel="alternate" hreflang="x-default" href="https://quatrostudios.com/">
 <!--son:bitis-->
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QuaTro Studios</title>
+<title>QuaTro Studios · Cyber Simulator ve CodLab</title>
 <meta name="description" content="QuaTro Studios: a two-person independent app studio from Turkey. Easy, secure and useful apps for every field, from education to games.">
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/fontlar.css">
-<link rel="stylesheet" href="../css/site.css?v=7e076a5">
+<link rel="stylesheet" href="../css/site.css?v=261218">
 <script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
 </head>
 <body>
@@ -88,9 +88,10 @@
   .isin{display:none}.ilke-pencere{position:relative;right:auto;top:auto;width:auto;margin:-20px 0 0;transform:scale(.2);transform-origin:top center;display:none}.sahne.acik .ilke-pencere{display:block;transform:none}}
 </style>
 <section class="band hero"><div class="in">
-  <h1>We turn ideas into apps that work.</h1>
+<div class="qs-intro"><div>  <h1>We turn ideas into apps that work.</h1>
   <p class="giris">QuaTro Studios is a two-person independent app studio from Turkey. From education to games and from everyday tasks to security, we design and build apps for every field that are easy to use, secure and genuinely useful.</p>
   <div class="eylem"><a class="btn dolu" href="#oyunlar">See our apps</a><a class="btn" href="iletisim.html">Contact us</a></div>
+</div><div class="qs-products"><a href="https://geylanikaragenc.com/quatro-web/"><img width="200" height="350" src="../img/ss/harita.webp" alt=""><strong>Cyber Simulator</strong><span>Play for free ↗</span></a><a href="https://geylanikaragenc.com/codlab/"><img width="200" height="350" src="../img/codlab/ogren.webp" alt=""><strong>CodLab</strong><span>Try in browser ↗</span></a></div></div>
   <div class="sahne buyutec" id="sahne">
     <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studios logo: a Q with four nodes, each node a principle">
       <defs>
@@ -188,8 +189,8 @@
 
 
 
-<script src="../js/site.js?v=20261216"></script>
-<script src="../js/veri.en.js"></script>
+<script src="../js/site.js?v=261218"></script>
+<script src="../js/veri.en.js?v=261218"></script>
 <script>
 {
   // İlkeler: Q'daki düğümden büyüteçle büyür gibi açılan pencere
@@ -249,10 +250,10 @@
   const UYG = [
     { ad: "QuaTro Cyber Simulator", ikon: "M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M7 11.5v3 M5.5 13h3 M16 12.5h.01 M18 14.5h.01", c: "var(--n2)", aci: -90, tur: "Game", rozet: ["Playable in the browser", "Google Play: in testing", "Steam: planned"],
       metin: "Cyber strategy in a fictional city. Pick your target on the network map and beat the trace counter; the decisions landing in your inbox shape the city and 13 different endings.",
-      ekran: ["img/ss/menu.webp", "img/ss/harita.webp", "img/ss/posta.webp"], dugme: ["Discover the game", "quatro.html"] },
-    { ad: "QuaTro CodLab", ikon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14", c: "var(--n1)", aci: 150, tur: "Education", rozet: ["Google Play: in preparation", "App Store: planned"],
+      ekran: ["../img/ss/menu.webp", "../img/ss/harita.webp", "../img/ss/posta.webp"], dugme: ["Discover the game", "quatro.html"] },
+    { ad: "QuaTro CodLab", ikon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14", c: "var(--n1)", aci: 150, tur: "Education", rozet: ["Live on the web", "Google Play: in preparation", "App Store: planned"],
       metin: "Learn to code by playing: SQL, HTML, CSS, JavaScript, Python and C#. Five levels in every track, real code and virtual labs. Your guide is Quatro, a cube-headed robot.",
-      ekran: ["img/codlab/karsilama.webp", "img/codlab/menu.webp", "img/codlab/terminal.webp"], dugme: ["Details", "oyunlar.html#codlab"] },
+      ekran: ["../img/codlab/karsilama.webp", "../img/codlab/menu.webp", "../img/codlab/terminal.webp"], dugme: ["Details", "codlab.html"] },
     { ad: "The next app", ikon: "M12 5v14 M5 12h14", c: "var(--n4)", aci: 30, tur: "Your idea", rozet: [],
       metin: "Do you have an app idea for your work, your school, your shop or your everyday life? The field does not matter; tell us and let's think it through together.",
       ekran: [], dugme: ["Write to us", "iletisim.html"] },

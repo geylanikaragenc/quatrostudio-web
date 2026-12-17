@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<!--son:bas-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://quatrostudios.com/codlab.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuaTro Studios">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="QuaTro CodLab · QuaTro Studios">
+<meta property="og:description" content="İlk üç dersi misafir olarak dene. SQL’den robotiğe, gerçek kodla beş seviyede ilerle.">
+<meta property="og:url" content="https://quatrostudios.com/codlab.html">
+<meta property="og:image" content="https://quatrostudios.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuaTro Studios logosu ve uygulamalarından ekranlar">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/logo-512.png">
+
+
+
+
+<link rel="alternate" hreflang="tr" href="https://quatrostudios.com/codlab.html"><link rel="alternate" hreflang="en" href="https://quatrostudios.com/en/codlab.html"><link rel="alternate" hreflang="de" href="https://quatrostudios.com/de/codlab.html"><link rel="alternate" hreflang="x-default" href="https://quatrostudios.com/codlab.html">
+<!--son:bitis-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro CodLab · QuaTro Studios</title>
+<meta name="description" content="İlk üç dersi misafir olarak dene. SQL’den robotiğe, gerçek kodla beş seviyede ilerle.">
+<link rel="icon" href="img/favicon.png">
+<link rel="stylesheet" href="css/fontlar.css">
+<link rel="stylesheet" href="css/site.css?v=261218">
+<script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
+</head>
+<body><main class="band qs-page"><div class="in"><a href="oyunlar.html">← Uygulamalar</a><h1>QuaTro CodLab</h1><p>İlk üç dersi misafir olarak dene. SQL’den robotiğe, gerçek kodla beş seviyede ilerle.</p><p class="mut">SQL · HTML · CSS · JavaScript · Python · C# · Robotik</p>
+ <a class="btn dolu" href="https://geylanikaragenc.com/codlab/">Tarayıcıda dene ↗</a> <a class="btn" href="#sql">SQL ↓</a>
+ <p>Web’de yayında · Google Play hazırlanıyor · App Store planlanıyor</p><div class="qs-gallery"><a href="img/codlab/karsilama.webp"><img loading="lazy" src="img/codlab/karsilama.webp" alt="CodLab · Karşılama"><span>Karşılama ↗</span></a><a href="img/codlab/menu.webp"><img loading="lazy" src="img/codlab/menu.webp" alt="CodLab · Dersler"><span>Dersler ↗</span></a><a href="img/codlab/ogren.webp"><img loading="lazy" src="img/codlab/ogren.webp" alt="CodLab · Öğren"><span>Öğren ↗</span></a><a href="img/codlab/terminal.webp"><img loading="lazy" src="img/codlab/terminal.webp" alt="CodLab · Terminal"><span>Terminal ↗</span></a></div>
+ <section id="sql"><h2>İlk sorgun</h2>
+ <label for="limit">En az kaç puan alanları listeleyelim?</label>
+ <input type="range" id="limit" min="0" max="100" value="70" step="5">
+ <pre>select name, score
+from students
+where score &gt;= <b id="number">70</b>
+order by score desc</pre><output id="results" aria-live="polite"></output></section>
+ <h2>Sık sorulanlar</h2><details><summary>Hesap gerekiyor mu?</summary>Misafir olarak her alandaki ilk üç dersi deneyebilirsin.</details><details><summary>Hangi diller var?</summary>Türkçe, İngilizce ve Almanca.</details>
+ <a class="btn" href="destek.html">Destek ve sürümler</a></div></main><script src="js/site.js?v=261218"></script><script src="js/veri.js?v=261218"></script><script src="js/urun.js?v=1"></script></body></html>

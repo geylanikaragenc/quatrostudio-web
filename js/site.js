@@ -3,15 +3,15 @@
   const DIL = ["en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "tr";
   const METIN = {
     tr: { sayfalar: ["Anasayfa", "Uygulamalar", "Hakkımızda", "Günlük", "Basın", "İletişim"], anasayfa: "QuaTro Studios anasayfa", menu: "Menü", anaMenu: "Ana menü", tema: "Tema", temalar: ["Cihaz teması", "Açık tema", "Koyu tema"], dil: "Dil",
-      duyuruEtiket: "Duyurular", blogRozet: "Günlükte yeni", duyurular: [["quatro.html", "Yeni oyun", "QuaTro Cyber Simulator çıktı, tarayıcıda ücretsiz oyna.", "n1"], ["oyunlar.html#codlab", "Yakında", "QuaTro CodLab Google Play için hazırlanıyor: kod yazmayı oynayarak öğren.", "n3"], ["quatro.html", "Yakında", "Cyber Simulator Android sürümü Google Play testinde.", "n3"]], tanim: "Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.",
+      duyuruEtiket: "Duyurular", blogRozet: "Günlükte yeni", duyurular: [["quatro.html", "Yeni oyun", "QuaTro Cyber Simulator çıktı, tarayıcıda ücretsiz oyna.", "n1"], ["codlab.html", "Web’de yayında", "QuaTro CodLab · Tarayıcıda dene", "n2"], ["quatro.html", "Yakında", "Cyber Simulator Android sürümü Google Play testinde.", "n3"]], tanim: "Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.",
       uygulamalar: "Uygulamalar", tumu: "Tüm uygulamalar", studyo: "Stüdyo", hakkimizda: "Hakkımızda", gunluk: "Günlük", basin: "Basın kiti", iletisim: "İletişim", yasal: "Yasal", gizlilik: "Gizlilik", kosullar: "Kullanım koşulları", kunye: "Künye",
       telif: "© 2026 QuaTro Studios. Tüm hakları saklıdır.", kisiler: "Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye", kopyalandi: "Kopyalandı", kopyalanamadi: "Kopyalanamadı, metni elle seç", kapat: "Kapat", imza: "Maestro ve Quax" },
     en: { sayfalar: ["Home", "Apps", "About", "Journal", "Press", "Contact"], anasayfa: "QuaTro Studios home", menu: "Menu", anaMenu: "Main menu", tema: "Theme", temalar: ["Device theme", "Light theme", "Dark theme"], dil: "Language",
-      duyuruEtiket: "News", blogRozet: "New in the Journal", duyurular: [["quatro.html", "New game", "QuaTro Cyber Simulator is out, play it free in your browser.", "n1"], ["oyunlar.html#codlab", "Coming soon", "QuaTro CodLab is getting ready for Google Play: learn to code by playing.", "n3"], ["quatro.html", "Coming soon", "The Cyber Simulator Android version is in Google Play testing.", "n3"]], tanim: "A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.",
+      duyuruEtiket: "News", blogRozet: "New in the Journal", duyurular: [["quatro.html", "New game", "QuaTro Cyber Simulator is out, play it free in your browser.", "n1"], ["codlab.html", "Live on the web", "QuaTro CodLab · Try in browser", "n2"], ["quatro.html", "Coming soon", "The Cyber Simulator Android version is in Google Play testing.", "n3"]], tanim: "A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.",
       uygulamalar: "Apps", tumu: "All apps", studyo: "Studio", hakkimizda: "About us", gunluk: "Journal", basin: "Press kit", iletisim: "Contact", yasal: "Legal", gizlilik: "Privacy", kosullar: "Terms of use", kunye: "Legal notice",
       telif: "© 2026 QuaTro Studios. All rights reserved.", kisiler: "Geylani Karagenç and Yusuf Muammer Yıldız · Turkey", kopyalandi: "Copied", kopyalanamadi: "Could not copy, please select the text manually", kapat: "Close", imza: "Maestro and Quax" },
     de: { sayfalar: ["Start", "Apps", "Über uns", "Tagebuch", "Presse", "Kontakt"], anasayfa: "QuaTro Studios Startseite", menu: "Menü", anaMenu: "Hauptmenü", tema: "Design", temalar: ["Gerätedesign", "Helles Design", "Dunkles Design"], dil: "Sprache",
-      duyuruEtiket: "Neuigkeiten", blogRozet: "Neu im Tagebuch", duyurular: [["quatro.html", "Neues Spiel", "QuaTro Cyber Simulator ist da, spiel es kostenlos im Browser.", "n1"], ["oyunlar.html#codlab", "Bald", "QuaTro CodLab wird für Google Play vorbereitet: Programmieren spielend lernen.", "n3"], ["quatro.html", "Bald", "Die Android-Version von Cyber Simulator ist im Google-Play-Test.", "n3"]], tanim: "Ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich.",
+      duyuruEtiket: "Neuigkeiten", blogRozet: "Neu im Tagebuch", duyurular: [["quatro.html", "Neues Spiel", "QuaTro Cyber Simulator ist da, spiel es kostenlos im Browser.", "n1"], ["codlab.html", "Im Web verfügbar", "QuaTro CodLab · Im Browser testen", "n2"], ["quatro.html", "Bald", "Die Android-Version von Cyber Simulator ist im Google-Play-Test.", "n3"]], tanim: "Ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich.",
       uygulamalar: "Apps", tumu: "Alle Apps", studyo: "Studio", hakkimizda: "Über uns", gunluk: "Tagebuch", basin: "Pressekit", iletisim: "Kontakt", yasal: "Rechtliches", gizlilik: "Datenschutz", kosullar: "Nutzungsbedingungen", kunye: "Impressum",
       telif: "© 2026 QuaTro Studios. Alle Rechte vorbehalten.", kisiler: "Geylani Karagenç und Yusuf Muammer Yıldız · Türkei", kopyalandi: "Kopiert", kopyalanamadi: "Kopieren fehlgeschlagen, bitte Text manuell auswählen", kapat: "Schließen", imza: "Maestro und Quax" },
   }[DIL];
@@ -71,11 +71,31 @@
   alt.className = "alt";
   alt.innerHTML = `<div class="in">
     <div><a class="logo" href="index.html">${Q}<span>QuaTro Studios</span></a><p class="mut kucuk" style="margin-top:12px">${METIN.tanim}</p></div>
-    <div><h4>${METIN.uygulamalar}</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="oyunlar.html#codlab">QuaTro CodLab</a></li><li><a href="oyunlar.html">${METIN.tumu}</a></li></ul></div>
+    <div><h4>${METIN.uygulamalar}</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="codlab.html">QuaTro CodLab</a></li><li><a href="oyunlar.html">${METIN.tumu}</a></li></ul></div>
     <div><h4>${METIN.studyo}</h4><ul><li><a href="hakkimizda.html">${METIN.hakkimizda}</a></li><li><a href="gunluk.html">${METIN.gunluk}</a></li><li><a href="basin.html">${METIN.basin}</a></li><li><a href="iletisim.html">${METIN.iletisim}</a></li></ul></div>
     <div><h4>${METIN.yasal}</h4><ul><li><a href="gizlilik.html">${METIN.gizlilik}</a></li><li><a href="kosullar.html">${METIN.kosullar}</a></li><li><a href="kosullar.html#kunye">${METIN.kunye}</a></li></ul></div></div>
     <div class="telif"><span>${METIN.telif}</span><span>${METIN.kisiler}</span></div>`;
   document.body.append(alt);
+  const support = document.createElement("a");
+  support.href = "destek.html";
+  support.textContent = {tr:"Destek ve sürümler",en:"Support & releases",de:"Hilfe und Versionen"}[DIL];
+  alt.querySelector("ul").appendChild(document.createElement("li")).append(support);
+  ac.setAttribute("aria-label", METIN.menu);
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && nav.classList.contains("acik")) { ac.click(); ac.focus(); }
+  });
+  document.addEventListener("click", event => {
+    if(nav.classList.contains("acik") && !ust.contains(event.target)) ac.click();
+  });
+  const heading=document.querySelector('h1');
+  if(heading){
+    const skip=document.createElement("a");
+    skip.className="qs-skip";
+    heading.id=heading.id||"qs-content"; heading.tabIndex=-1;
+    skip.href="#"+heading.id;
+    skip.textContent={tr:"İçeriğe geç",en:"Skip to content",de:"Zum Inhalt"}[DIL];
+    document.body.prepend(skip);
+  }
 
   // Kopyala düğmeleri: data-kopyala="#hedef" ya da data-metin="..."
   const bildirim = document.createElement("div");

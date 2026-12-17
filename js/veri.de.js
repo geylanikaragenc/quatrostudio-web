@@ -230,13 +230,7 @@ window.QSV = {
    "baslik": "Steam und Englisch",
    "metin": "Eine werbefreie Vollversion für den PC und englische Sprache."
   },
-  {
-   "durum": "plan",
-   "tarih": "Geplant",
-   "urun": "Studio",
-   "baslik": "quatrostudios.com",
-   "metin": "Eine eigene Domain und eigene E-Mail-Adressen für das Studio."
-  }
+  {"durum": "tamam", "tarih": "Dezember 2026", "urun": "Studio", "baslik": "quatrostudios.com", "metin": "Unsere Domain ist online."}
  ],
  "QUATRO": {
   "sayilar": [
@@ -249,8 +243,7 @@ window.QSV = {
     "Sicherheitsthemen"
    ],
    [
-    "24",
-    "Orte"
+    "8", "offen · 16 geplant"
    ],
    [
     "6",

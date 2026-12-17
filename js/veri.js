@@ -190,15 +190,9 @@ window.QSV = {
     "baslik": "Steam ve İngilizce",
     "metin": "Reklamsız tam sürüm bilgisayar oyunu ve İngilizce dil desteği."
    },
-   {
-    "durum": "plan",
-    "tarih": "Planlanıyor",
-    "urun": "Stüdyo",
-    "baslik": "quatrostudios.com",
-    "metin": "Stüdyonun kendi alan adı ve e-posta adresleri."
-   }
+   {"durum": "tamam", "tarih": "Aralık 2026", "urun": "Stüdyo", "baslik": "quatrostudios.com", "metin": "Stüdyonun alan adı yayında."}
   ],
   QUATRO: {
-    sayilar: [["13", "farklı son"], ["19", "güvenlik konusu"], ["24", "mekân"], ["6", "mini oyun"], ["34", "başarım"], ["15", "3B karakter"]],
+    sayilar: [["13", "farklı son"], ["19", "güvenlik konusu"], ["8", "mekân açık · 16 planlanıyor"], ["6", "mini oyun"], ["34", "başarım"], ["15", "3B karakter"]],
   },
 };
