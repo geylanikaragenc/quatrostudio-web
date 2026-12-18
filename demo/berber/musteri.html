@@ -272,7 +272,7 @@ footer b{color:#d4af37;font-family:"Playfair Display",Georgia,serif;font-weight:
 .plx{will-change:transform;transition:transform .25s ease-out}.hero .art svg g[clip-path]{transition:transform .3s ease-out}
 html.js .rv{opacity:0;transform:translateY(48px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
 html.js .rv.l{transform:translateX(-60px)}html.js .rv.r{transform:translateX(60px)}html.js .rv.z{transform:scale(.92)}
-html.js .rv.in{opacity:1;transform:none}
+html.js .rv.vis{opacity:1;transform:none}
 .swap{animation:swap .35s cubic-bezier(.2,.8,.2,1)}
 .swap .time:not(:disabled),.swap .svc,.swap .br,.swap .day{animation:pop .35s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*25ms)}
 .btn{transition:transform .15s,box-shadow .15s}.btn:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
@@ -777,9 +777,9 @@ addEventListener('claude:export',e=>e.detail?.setRows?.('#wiz',S.map(s=>({Hizmet
 
 function motion(){
  document.querySelectorAll('#infog>div').forEach((e,i)=>{e.classList.add('rv');e.style.setProperty('--d',i*.12+'s')});
- const els=[...document.querySelectorAll('.rv:not(.in)')];
- if('IntersectionObserver'in window){const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');rio.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>rio.observe(e))}else els.forEach(e=>e.classList.add('in'));
- setTimeout(()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')}),2600);
+ const els=[...document.querySelectorAll('.rv:not(.vis)')];
+ if('IntersectionObserver'in window){const rio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');rio.unobserve(x.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});els.forEach(e=>rio.observe(e))}else els.forEach(e=>e.classList.add('vis'));
+ setTimeout(()=>document.querySelectorAll('.rv:not(.vis)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('vis')}),2600);
  const intro=$('intro');setTimeout(()=>{if(intro)intro.remove()},2400);
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,plx=[...document.querySelectorAll('.plx')],prog=$('prog'),art=document.querySelector('.hero .art');
  let tk=false,px=0,py=0;const win=document.querySelector('.hero .art svg g[clip-path]');
