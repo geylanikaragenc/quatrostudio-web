@@ -6,7 +6,7 @@
 <title>QuaTro Berber · randevu sitesi (demo)</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="QuaTro Studios demo projesi: berber dükkanı için online randevu, giriş, randevu kodu ve demo ödeme.">
-<script src="ortak.js?v=20261218b"></script>
+<script src="ortak.js?v=20261218c"></script>
 <meta name="claude:search" content="QuaTro Berber müşteri sitesi: hizmet, usta, gün ve saat seçip online randevu alma; telefon ve 6 haneli kodla giriş; her randevuya tekil kod; kodla sorgulama ve iptal; demo online ödeme; takvime ekleme; aydınlık ve karanlık mod (beyaz-altın, siyah-altın). Sahip paneli ayrı sayfada (panel.html).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -174,7 +174,8 @@ footer b{color:#d4af37;font-family:"Playfair Display",Georgia,serif;font-weight:
 .day .ld{display:block;width:44px;height:4px;border-radius:2px;background:var(--line);margin-top:6px;overflow:hidden}.day .ld i{display:block;height:100%;background:var(--ok)}.day .ld i.hi{background:var(--acc)}
 .time{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;min-height:54px;transition:border-color .15s,transform .15s}
 .time small{font-size:12px;font-weight:500;color:var(--ok)}
-.time.x{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,transparent 6px 12px);text-decoration:none;opacity:.6}.time.x small{color:var(--mut)}
+.time.x{background:repeating-linear-gradient(45deg,var(--soft) 0 6px,transparent 6px 12px);text-decoration:none;opacity:.45;color:var(--mut)}
+.time:not(:disabled):not([aria-pressed=true]){border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 7%,var(--card))}.time.x small{color:var(--mut)}
 .time[aria-pressed=true] small{color:inherit}
 .time:not(:disabled):hover{border-color:var(--acc);transform:translateY(-1px)}
 .legend{display:flex;gap:16px;font-size:13px;color:var(--mut);margin:14px 0 0;flex-wrap:wrap}.legend span{display:flex;gap:6px;align-items:center}
@@ -240,7 +241,7 @@ footer b{color:#d4af37;font-family:"Playfair Display",Georgia,serif;font-weight:
 .ap button{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
 .ap button.del{border-color:var(--bad);color:var(--bad)}
 .ap button:disabled{opacity:.45;cursor:not-allowed}
-.ap.now{background:color-mix(in srgb,var(--ok) 14%,var(--soft));outline:2px solid var(--ok)}
+.ap.now{background:color-mix(in srgb,var(--acc) 10%,var(--card));outline:1.5px solid var(--acc)}
 .ap.past{opacity:.8}
 .empty{padding:16px;border-radius:16px;border:2px dashed var(--line);color:var(--mut);font-size:15px}
 @media(max-width:560px){.ap{grid-template-columns:64px minmax(0,1fr)}.ap .act{grid-column:1/-1;justify-content:flex-start}}
@@ -539,8 +540,8 @@ const mineList=()=>user?saved.filter(s=>!s.walk&&ntel(s.tel)===ntel(user.tel)):[
 function seedPast(){
  if(!user||mineList().some(s=>s.sample))return;
  const base=new Date();base.setHours(0,0,0,0);
- [[-12,690,['fade','sakal'],'deniz'],[-41,1080,['kesim'],'kemal'],[-77,960,['ikili'],'arda']].forEach(([o,t,sv,b])=>{const d=new Date(base);d.setDate(d.getDate()+o);if(d.getDay()===0)d.setDate(d.getDate()-1);
-  const pr=sv.reduce((a,id)=>a+S.find(s=>s.id===id).p,0);saved.push({code:newCode(),pay:{state:'odendi',method:'nakit',amount:pr,at:d.getTime()},svc:sv,barber:b,date:dk(d),time:t,dur:sv.reduce((a,id)=>a+S.find(s=>s.id===id).m,0),price:sv.reduce((a,id)=>a+S.find(s=>s.id===id).p,0),name:user.name,tel:user.tel,note:'',rem:'whatsapp',status:'geldi',sample:1,at:Date.now()})});
+ [[-12,690,['fade','sakal'],'deniz'],[-41,1080,['kesim'],'kemal'],[-77,960,['ikili'],'arda']].forEach(([o,t,sv,b])=>{const d=new Date(base);d.setDate(d.getDate()+o);for(let i=0;i<7&&(d.getDay()===0||isOff(b,dk(d)));i++)d.setDate(d.getDate()-1);
+  const pr=sv.reduce((a,id)=>a+S.find(s=>s.id===id).p,0);saved.push({code:newCode(),pay:{state:'odendi',method:'nakit',amount:pr,at:d.getTime()+(t+sv.reduce((a,id)=>a+S.find(s=>s.id===id).m,0))*60000},svc:sv,barber:b,date:dk(d),time:t,dur:sv.reduce((a,id)=>a+S.find(s=>s.id===id).m,0),price:sv.reduce((a,id)=>a+S.find(s=>s.id===id).p,0),name:user.name,tel:user.tel,note:'',rem:'whatsapp',status:'geldi',sample:1,at:Date.now()})});
  store();
 }
 function setUser(u){user=u;try{u?localStorage.setItem(UKEY,JSON.stringify(u)):localStorage.removeItem(UKEY)}catch(e){}
@@ -665,7 +666,7 @@ function renderWiz(){
   const av=ts.map(t=>[t,who(st.barber,st.date,t,D,st.edit).length>0,isToday&&t<nm+30]);
   const grp=[['Sabah',0,720],['Öğleden sonra',720,1020],['Akşam',1020,1440]];
   const any=av.some(a=>a[1]);
-  body=`<h3>Ne zaman?</h3><div class="days" id="wdays">${ds.map(k=>{const dd=pd(k),closed=closedD(k),full=!closed&&ff(k)==null;const ld=closed?100:dayLoad(st.barber,k);return`<button class="day${full?' full':''}" data-date="${k}" aria-pressed="${k===st.date}" ${closed||full?'disabled':''} aria-label="${fmtD(k)}${closed?', kapalı':full?', dolu':', yüzde '+ld+' dolu'}"><small>${dd.toLocaleDateString('tr-TR',{weekday:'short'})}</small><b>${dd.getDate()}</b><small>${closed?'Kapalı':full?'Dolu':dd.toLocaleDateString('tr-TR',{month:'short'})}</small><i class="ld"><i style="width:${ld}%" class="${ld>75?'hi':''}"></i></i></button>`}).join('')}</div>
+  body=`<h3>Ne zaman?</h3><div class="days" id="wdays">${ds.map(k=>{const dd=pd(k),closed=closedD(k),full=!closed&&ff(k)==null;const ld=closed?0:dayLoad(st.barber,k);return`<button class="day${full?' full':''}" data-date="${k}" aria-pressed="${k===st.date}" ${closed||full?'disabled':''} aria-label="${fmtD(k)}${closed?', kapalı':full?', dolu':', yüzde '+ld+' dolu'}"><small>${dd.toLocaleDateString('tr-TR',{weekday:'short'})}</small><b>${dd.getDate()}</b><small>${closed?'Kapalı':full?'Dolu':dd.toLocaleDateString('tr-TR',{month:'short'})}</small><i class="ld"><i style="width:${ld}%" class="${ld>75?'hi':''}"></i></i></button>`}).join('')}</div>
   <p style="margin:14px 0 0;font-weight:600">${fmtD(st.date)}</p>
   ${any?grp.map(([l,a,b])=>{const g=av.filter(([t])=>t>=a&&t<b);return g.length?`<p class="grp">${l}</p><div class="times">${g.map(([t,ok,past])=>`<button class="time${ok?'':past?' x past':' x'}" data-time="${t}" aria-pressed="${st.time===t}" ${ok?'':'disabled aria-label="'+hm(t)+(past?' geçti':' dolu')+'"'}>${hm(t)}<small>${ok?'Boş':past?'Geçti':'Dolu'}</small></button>`).join('')}</div>`:''}).join(''):'<p class="err">Bu gün için boş saat kalmadı.</p>'}
   <p class="legend"><span><i class="lg f"></i>Boş</span><span><i class="lg x"></i>Dolu</span><span><i class="lg s"></i>Seçili</span></p>`;
@@ -713,7 +714,7 @@ function submit(){
  st={...blank(),done:{...rec,edited}};adate=rec.date;confetti();
  renderAll();save();$('randevu').scrollIntoView({block:'start'});
 }
-function go(n){if(n<1||n>4||!canGo(n))return;st.step=n;renderWiz();renderSum();save()}
+function go(n){if(n<1||n>4||!canGo(n))return;st.step=n;renderWiz();renderSum();save();const w=$('wiz');if(w){const r=w.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)scrollBy({top:r.top-84,behavior:reduceMotion()?'auto':'smooth'})}}
 
 /* hours */
 function renderHours(){

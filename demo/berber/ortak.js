@@ -103,7 +103,8 @@ function days(n,from){const out=[],d=from?pd(from):new Date();d.setHours(0,0,0,0
 const workDays=(n,from)=>{const out=[];let k=from||todayK();for(let i=0;out.length<n&&i<30;i++){const d=pd(k);d.setDate(d.getDate()+(i?1:0));k=dk(d);if(d.getDay()!==0)out.push(k)}return out};
 
 /* aynı gün aynı isimde başka aktif randevu var mı: varsa yalnız kodla eşleştirilir */
-const twins=s=>saved.filter(x=>x!==s&&live(x)&&x.date===s.date&&nname(x.name)===nname(s.name));
+/* aynı gün aynı isim ama farklı telefon = farklı kişi; aynı telefonla iki randevu aynı kişidir */
+const twins=s=>saved.filter(x=>x!==s&&live(x)&&x.date===s.date&&nname(x.name)===nname(s.name)&&(!ntel(s.tel)||ntel(x.tel)!==ntel(s.tel)));
 
 /* takvim dosyası */
 function icsFor(r){
@@ -118,13 +119,13 @@ function downloadICS(r){const a=document.createElement('a');a.href=URL.createObj
 
 /* örnek müşteriler: panel boş görünmesin diye bir kez eklenir.
    Bugün iki ayrı "Ahmet Yılmaz" var; panel onları kodla ayırır. */
-const SEEDK='quatro-berber-seed-v3';
+const SEEDK='quatro-berber-seed-v4';
 function seedDemo(){
  let done=null;try{done=localStorage.getItem(SEEDK)}catch(e){}
  if(done)return false;
  saved=saved.filter(s=>!s.demo);
  const ws=workDays(3),plan=[
-  [0,'kemal',600,['ikili'],'Ahmet Yılmaz','05321112233','odendi','online','geldi'],
+  [0,'kemal',600,['ikili'],'Ahmet Yılmaz','05321118844','odendi','online','geldi'],
   [0,'deniz',660,['fade'],'Ahmet Yılmaz','05447654321','bekliyor',null,null],
   [0,'arda',720,['makas'],'Murat Kaya','05055550101','bekliyor',null,null],
   [0,'selin',900,['cilt'],'Elif Demir','05339990011','odendi','online',null],
@@ -134,7 +135,7 @@ function seedDemo(){
   [1,'kemal',780,['damat'],'Emre Koç','05312223344','odendi','online',null],
   [1,'selin',1020,['boya'],'Ayşe Polat','05543332211','bekliyor',null,null],
   [2,'deniz',690,['ikili'],'Can Öztürk','05309998877','bekliyor',null,null],
-  [2,'arda',960,['kesim'],'Ahmet Yılmaz','05321112233','bekliyor',null,null]
+  [2,'arda',960,['kesim'],'Ahmet Yılmaz','05321118844','bekliyor',null,null]
  ];
  plan.forEach(([di,bid,want,sv,name,tel,pst,pm,status])=>{
   const k=ws[di];if(!k)return;

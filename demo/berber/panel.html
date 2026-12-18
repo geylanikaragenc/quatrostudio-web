@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="description" content="QuaTro Studios demo projesi: berber sahibinin randevu, kodla eşleştirme, iptal ve ödeme paneli.">
 <meta name="claude:search" content="QuaTro Berber sahip paneli: bugünün özeti, randevu koduyla müşteri eşleştirme, aynı isimli randevuları kodla ayırma, usta bazlı günlük takvim, kapıdan müşteri ekleme, iptal ve iade, nakit/kart tahsilat, ödeme raporu ve CSV. Müşteri sitesiyle aynı tarayıcı verisini paylaşır.">
-<script src="ortak.js?v=20261218b"></script>
+<script src="ortak.js?v=20261218c"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -34,7 +34,7 @@ a{color:inherit}
 input,select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;width:100%}
 input:focus,select:focus{border-color:var(--acc);outline:none}
 label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
-.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);font-weight:700;white-space:nowrap}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);font-weight:700;white-space:nowrap;font-family:Figtree,system-ui,sans-serif;vertical-align:middle}
 .badge.gold{background:var(--acc);color:var(--accink)}.badge.warn{background:transparent;border:1.5px solid var(--acc);color:var(--acct)}.badge.x{text-decoration:line-through;color:var(--mut)}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 /* login */
@@ -105,8 +105,8 @@ tr.rw{cursor:pointer}tr.rw:hover td{background:var(--soft)}
 .tw{overflow-x:auto}
 td.num,th.num{text-align:right}
 /* detay */
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);z-index:40;padding:22px;overflow-y:auto;transform:translateX(105%);transition:transform .25s ease}
-.drawer.open{transform:none}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);z-index:40;padding:22px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s ease}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;opacity:0;pointer-events:none;transition:opacity .2s}.scrim.open{opacity:1;pointer-events:auto}
 .dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .bigcode{font-family:ui-monospace,monospace;font-size:24px;font-weight:800;letter-spacing:.06em;color:var(--acct)}
@@ -258,7 +258,7 @@ function renderToday(){
  const ord=td.slice().sort((a,b)=>(live(b)-live(a))||a.time-b.time);
  $('today').innerHTML=ord.length?ord.map(s=>row(s,s.time+s.dur<=nm&&live(s)&&!s.status?' <span class="badge">süresi geçti</span>':'')).join(''):'<div class="empty">Bugün için randevu yok.</div>';
  // aynı isim uyarıları
- const g={};L.forEach(s=>{const n=nname(s.name);(g[n]=g[n]||[]).push(s)});const dup=Object.values(g).filter(a=>a.length>1);
+ const g={};L.forEach(s=>{const n=nname(s.name);(g[n]=g[n]||[]).push(s)});const dup=Object.values(g).filter(a=>a.some(s=>twins(s).length));
  $('twinsCard').innerHTML=`<h2>Aynı isimli randevular</h2>`+(dup.length?`<p class="small" style="margin-top:0">Bu müşterileri karıştırmamak için “Geldi” işaretlemeden önce randevu kodunu sor.</p>`+dup.map(a=>`<div class="box warn"><b>${esc(a[0].name)}</b> · ${a.length} randevu<div class="list" style="margin-top:6px">${a.map(s=>`<button class="it" data-open="${s.code}" style="grid-template-columns:56px 1fr auto"><span class="t" style="font-size:16px">${hm(s.time)}</span><span><span class="code">${s.code}</span><br><span class="small">${esc(brN(s.barber))} · tel. sonu ${ntel(s.tel).slice(-4)||'—'}</span></span><span>${stBadge(s)}</span></button>`).join('')}</div></div>`).join(''):'<p class="small" style="margin:0">Bugün aynı isimde birden fazla randevu yok.</p>');
 }
 function row(s,extra){
@@ -292,7 +292,7 @@ function renderWalk(keep){
  const pb=keep?kb.value:'',ps=keep?ks.value:'';
  kb.innerHTML=work.length?work.map(b=>`<option value="${b.id}" ${b.id===pb?'selected':''}>${b.n}</option>`).join(''):'<option value="">Bu gün kimse çalışmıyor</option>';
  ks.innerHTML=S.map(s=>`<option value="${s.id}" ${s.id===ps?'selected':''}>${s.n} · ${s.m} dk · ${tl(s.p)}</option>`).join('');
- const s=S.find(x=>x.id===ks.value),opts=[];if(kb.value)for(let t=OPEN;t+s.m<=CLOSE;t+=15)if(free(kb.value,k,t,s.m))opts.push(t);
+ const s=S.find(x=>x.id===ks.value),opts=[];const mn=k===todayK()?nowMin()-15:0;if(kb.value)for(let t=OPEN;t+s.m<=CLOSE;t+=15)if(t>=mn&&free(kb.value,k,t,s.m))opts.push(t);
  kt.innerHTML=opts.length?opts.map(t=>`<option value="${t}">${hm(t)}</option>`).join(''):'<option value="">Boş saat yok</option>';
 }
 function addWalk(){
