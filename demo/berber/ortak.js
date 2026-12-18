@@ -118,10 +118,11 @@ function downloadICS(r){const a=document.createElement('a');a.href=URL.createObj
 
 /* örnek müşteriler: panel boş görünmesin diye bir kez eklenir.
    Bugün iki ayrı "Ahmet Yılmaz" var; panel onları kodla ayırır. */
-const SEEDK='quatro-berber-seed-v2';
+const SEEDK='quatro-berber-seed-v3';
 function seedDemo(){
  let done=null;try{done=localStorage.getItem(SEEDK)}catch(e){}
  if(done)return false;
+ saved=saved.filter(s=>!s.demo);
  const ws=workDays(3),plan=[
   [0,'kemal',600,['ikili'],'Ahmet Yılmaz','05321112233','odendi','online','geldi'],
   [0,'deniz',660,['fade'],'Ahmet Yılmaz','05447654321','bekliyor',null,null],
@@ -141,13 +142,14 @@ function seedDemo(){
   let bb=bid;if(isOff(bb,k))bb=B.find(b=>!isOff(b.id,k)).id;
   let t=null;for(let d=0;d<=600&&t==null;d+=15){for(const c of[want+d,want-d])if(c>=OPEN&&c+dur<=CLOSE&&!clash(bb,k,c,dur)){t=c;break}}
   if(t==null)return;
+  if(status==='geldi'&&(k>todayK()||(k===todayK()&&t+dur>nowMin())))status=null;
   saved.push({code:newCode(),svc:sv,barber:bb,date:k,time:t,dur,price,name,tel,note:'',rem:'whatsapp',status,demo:1,
    pay:{state:pst,method:pm,amount:price,at:pst==='bekliyor'?null:Date.now()},cancelBy:status==='iptal'?'musteri':null,at:Date.now()-3600e3*(di+2)});
  });
  store();try{localStorage.setItem(SEEDK,'1')}catch(e){}
  return true;
 }
-function resetDemo(){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY);localStorage.removeItem(SEEDK);localStorage.removeItem('kircil-user-v1');localStorage.removeItem('quatro-user-v1')}catch(e){}saved=[];seedDemo()}
+function resetDemo(){try{localStorage.removeItem(KEY);localStorage.removeItem(OLDKEY);localStorage.removeItem(SEEDK);localStorage.removeItem('quatro-berber-seed-v2');localStorage.removeItem('kircil-user-v1');localStorage.removeItem('quatro-user-v1')}catch(e){}saved=[];seedDemo()}
 
 /* başka sekmede (ör. panel) yapılan değişiklikleri al */
 function onSync(cb){addEventListener('storage',e=>{if(e.key===KEY||e.key===null){loadSaved();cb(e)}})}
