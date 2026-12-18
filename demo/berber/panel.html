@@ -231,7 +231,7 @@ const twinBadge=s=>live(s)&&twins(s).length?`<span class="badge warn" title="Ayn
 const when=s=>(s.date===todayK()?'Bugün':fmtD(s.date,{day:'numeric',month:'short',weekday:'short'}))+' '+hm(s.time);
 
 /* giriş */
-function gate(){let ok=false;try{ok=sessionStorage.getItem(SKEY)==='1'}catch(e){}$('gate').hidden=ok;$('app').hidden=!ok;if(ok)boot();else setTimeout(()=>$('pin').querySelector('input').focus(),50)}
+function gate(){let ok=false;try{ok=sessionStorage.getItem(SKEY)==='1'}catch(e){}$('gate').hidden=ok;$('app').hidden=!ok;$('gate').style.display=ok?'none':'';$('app').style.display=ok?'':'none';if(ok)boot();else setTimeout(()=>$('pin').querySelector('input').focus(),50)}
 $('pin').addEventListener('input',e=>{const ins=[...$('pin').querySelectorAll('input')],i=ins.indexOf(e.target);const v=e.target.value.replace(/\D/g,'');
  if(v.length>1){v.split('').slice(0,4-i).forEach((c,k)=>ins[i+k].value=c)}else e.target.value=v;
  const nx=ins.find(x=>!x.value);if(nx)nx.focus();
