@@ -12,12 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
-/* renk dili: aydınlık mod beyaz + altın, karanlık mod siyah + altın. Gövde nötr (%90), altın yalnız vurgu ve çağrılarda (%10). */
---bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#121212,#f3eee2);--mut:light-dark(#5e5a52,#a9a294);
---ox:light-dark(#121212,#1d1b17);--ox2:light-dark(#2a2722,#26231d);--soft:light-dark(#f8f6f1,#151412);--line:light-dark(#e8e3d7,#2b2824);
---acc:light-dark(#c9a227,#d4af37);--accink:#121212;--acct:light-dark(#8a6d12,#e3c25a);--ok:light-dark(#8a6d12,#e3c25a);--card:light-dark(#fff,#171614);--bad:var(--bad)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#121212;--mut:#5e5a52;--ox:#121212;--ox2:#2a2722;--soft:#f8f6f1;--line:#e8e3d7;--acc:#c9a227;--accink:#121212;--acct:#8a6d12;--ok:#8a6d12;--card:#fff;--bad:#b3261e}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--ink:#f3eee2;--mut:#a9a294;--ox:#1d1b17;--ox2:#26231d;--soft:#151412;--line:#2b2824;--acc:#d4af37;--acct:#e3c25a;--ok:#e3c25a;--card:#171614;--bad:#ff9c94}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0b;--ink:#f3eee2;--mut:#a9a294;--ox:#1d1b17;--ox2:#26231d;--soft:#151412;--line:#2b2824;--acc:#d4af37;--acct:#e3c25a;--ok:#e3c25a;--card:#171614;--bad:#ff9c94}}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 html{font-variant-numeric:lining-nums}

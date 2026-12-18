@@ -12,10 +12,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f8f6f1,#0b0b0b);--card:light-dark(#ffffff,#161513);--soft:light-dark(#f1ede3,#1d1b18);--ink:light-dark(#121212,#f3eee2);--mut:light-dark(#5e5a52,#a9a294);
---line:light-dark(#e6e0d2,#2c2925);--acc:light-dark(#c9a227,#d4af37);--accink:#121212;--acct:light-dark(#8a6d12,#e3c25a);--bad:light-dark(#b3261e,#ff9c94);--side:light-dark(#121212,#111010)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f8f6f1;--card:#ffffff;--soft:#f1ede3;--ink:#121212;--mut:#5e5a52;--line:#e6e0d2;--acc:#c9a227;--accink:#121212;--acct:#8a6d12;--bad:#b3261e;--side:#121212}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--card:#161513;--soft:#1d1b18;--ink:#f3eee2;--mut:#a9a294;--line:#2c2925;--acc:#d4af37;--acct:#e3c25a;--bad:#ff9c94;--side:#111010}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0b;--card:#161513;--soft:#1d1b18;--ink:#f3eee2;--mut:#a9a294;--line:#2c2925;--acc:#d4af37;--acct:#e3c25a;--bad:#ff9c94;--side:#111010}}
 [hidden]{display:none!important}
 *{box-sizing:border-box;min-width:0}
 html{font-variant-numeric:lining-nums}
