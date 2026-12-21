@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-NiY6sxeznmE4r/8CQudQjKdhlbyBr5t6Kh4o7Ft2P6M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-EcSXxtxy/AuAfxATZn26XoMQt9+02m+A/anrjD1Mc8M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://quatrostudios.com/">
@@ -136,13 +136,22 @@
 .ilke-pencere .ekranlar{display:flex;gap:10px;margin:0 0 16px}
 .ilke-pencere .ekranlar img{width:31%;max-width:110px;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 20px #0003}
 .ilke-pencere .btn{margin-top:4px}
+#oyunlar .dumen-kategoriler:not([hidden]),#dumen-sahne .dumen-baglantilar{display:flex;flex-wrap:wrap;gap:8px}
+#oyunlar .dumen-kategoriler button{min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+#oyunlar .dumen-kategoriler button[aria-pressed=true]{border-color:var(--n2);box-shadow:inset 0 0 0 1px var(--n2)}
+#dumen-sahne h3{overflow-wrap:anywhere}
+#dumen-sahne .ekranlar img{aspect-ratio:4/3;height:auto;object-fit:cover}
+@media(max-width:760px){#dumen-sahne .sema{max-width:100%}.dumen-kategoriler{margin-bottom:8px}}
+
 @media(max-width:760px){#dumen-sahne.acik .sema{transform:scale(.75)}}
 </style>
 <section class="band" id="oyunlar" style="padding-top:24px"><div class="in">
   <h2>Uygulamalarımız</h2>
   <p class="mut">Dümendeki renkli tutamaklardan birine dokun: uygulamalarımızdan biri öne çıksın.</p>
+  <div class="dumen-kategoriler" id="dumen-kategoriler" role="group" aria-label="Dümen kategorileri" hidden><button type="button" data-wheel-group="0" aria-pressed="true" aria-controls="dumen-sahne">Uygulamalar</button><button type="button" data-wheel-group="1" aria-pressed="false" aria-controls="dumen-sahne">İş ve web demoları</button><button type="button" data-wheel-group="2" aria-pressed="false" aria-controls="dumen-sahne">Diğer demolar</button></div>
+  <noscript><p>Uygulama bağlantıları</p><ul><li><a href="demo/berber/">Projeyi incele · QuaTro Berber</a></li><li><a href="https://geylanikaragenc.com/demos/crm/">Müşteri yönetimi (CRM)</a></li><li><a href="https://geylanikaragenc.com/demos/call-billing/">Arama kaydından fatura</a></li><li><a href="https://geylanikaragenc.com/demos/consulting-site/">Danışmanlık sitesi</a></li><li><a href="https://geylanikaragenc.com/demos/one-page-site/">Tek sayfalık üretici sitesi</a></li><li><a href="https://geylanikaragenc.com/demos/football-predictor/">Futbol tahmin oyunu</a></li><li><a href="https://geylanikaragenc.com/demos/game-forum/">Oyun topluluğu forumu</a></li><li><a href="https://geylanikaragenc.com/demos/logo-concepts/">Logo taslakları</a></li><li><a href="https://geylanikaragenc.com/demos/db-audit/">PostgreSQL denetim raporu</a></li></ul></noscript>
   <div class="sahne buyutec" id="dumen-sahne">
-    <svg class="sema dumen" viewBox="0 0 400 400" role="img" aria-label="Gemi dümeni: her renkli tutamak bir uygulama">
+    <svg class="sema dumen" viewBox="0 0 400 400" role="group" aria-label="Gemi dümeni: her renkli tutamak bir uygulama">
       <g class="govde-q"><g class="govde-d"><circle class="jant" cx="200" cy="200" r="118"/><circle class="ic-jant" cx="200" cy="200" r="46"/><line class="kol" x1="200.0" y1="154.0" x2="200.0" y2="72.0"/><line class="tutamak" x1="200.0" y1="72.0" x2="200.0" y2="40.0"/><line class="kol" x1="239.8" y1="177.0" x2="310.9" y2="136.0"/><line class="tutamak" x1="310.9" y1="136.0" x2="338.6" y2="120.0"/><line class="kol" x1="239.8" y1="223.0" x2="310.9" y2="264.0"/><line class="tutamak" x1="310.9" y1="264.0" x2="338.6" y2="280.0"/><line class="kol" x1="200.0" y1="246.0" x2="200.0" y2="328.0"/><line class="tutamak" x1="200.0" y1="328.0" x2="200.0" y2="360.0"/><line class="kol" x1="160.2" y1="223.0" x2="89.1" y2="264.0"/><line class="tutamak" x1="89.1" y1="264.0" x2="61.4" y2="280.0"/><line class="kol" x1="160.2" y1="177.0" x2="89.1" y2="136.0"/><line class="tutamak" x1="89.1" y1="136.0" x2="61.4" y2="120.0"/><circle class="gobek" cx="200" cy="200" r="24"/><circle class="gobek-ic" cx="200" cy="200" r="9"/><g id="dumen-dugumler"></g></g></g>
     </svg>
     <svg class="isin" aria-hidden="true"><defs><linearGradient id="isin-g2" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--isin)" stop-opacity=".45"/><stop offset="1" stop-color="var(--isin)" stop-opacity=".08"/></linearGradient></defs><polygon class="isin-p" fill="url(#isin-g2)"/><line class="isin-a" stroke="var(--isin)" stroke-width="2"/><line class="isin-b" stroke="var(--isin)" stroke-width="2"/></svg>
@@ -150,18 +159,7 @@
     <section class="ilke-pencere" aria-live="polite"><button class="ilke-kapat" aria-label="Kapat">×</button><div class="ic"></div></section>
   </div>
 </div></section>
-<section class="band" id="demolar" style="padding-top:8px"><div class="in">
-  <h2>Demo projeler</h2>
-  <div class="kart" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));padding:0;overflow:hidden">
-   <img src="demo/berber/img/kesim-yakin.jpg" alt="QuaTro Berber kesim anı" loading="lazy" width="600" height="900" style="width:100%;height:100%;max-height:340px;object-fit:cover;display:block">
-   <div style="padding:24px">
-    <span class="etiket">Web · randevu sistemi</span>
-    <h3 style="margin:12px 0 6px">QuaTro Berber</h3>
-    <p class="mut">Berber dükkanları için iki parçalı bir demo: müşterinin online randevu aldığı site ve dükkan sahibinin randevuları, iptalleri ve ödemeleri yönettiği panel. Her randevu tekil bir kodla eşleşir, aynı isimdeki müşteriler karışmaz.</p>
-    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px"><a class="btn dolu" href="demo/berber/">Projeyi incele</a><a class="btn" href="demo/berber/musteri.html">Müşteri sitesi</a><a class="btn" href="demo/berber/panel.html">İşletme paneli</a></div>
-   </div>
-  </div>
-</div></section>
+
 
 
 
@@ -222,8 +220,10 @@
   ];
   const buyutec = (sahne, g, OGE, icerik, donus) => {
     const pen = sahne.querySelector(".ilke-pencere"), ic = pen.querySelector(".ic"), ipucu = sahne.querySelector(".ipucu");
-    g.innerHTML = OGE.map((k, i) => `<g class="dugum" data-i="${i}" style="--c:${k.c}" tabindex="0" role="button" aria-label="${k.ad}"><g class="simge"><rect class="hale" x="${k.x - 27}" y="${k.y - 27}" width="54" height="54" rx="16"/><g class="cekirdek"><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="var(--c)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="url(#parilti)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="${k.ikon}" transform="translate(${k.x - 12} ${k.y - 12})" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`).join("");
-    const dugumler = [...g.querySelectorAll(".dugum")];
+    const dugumCiz = () => { g.innerHTML = OGE.map((k, i) => `<g class="dugum" data-i="${i}" style="--c:${k.c}" tabindex="0" role="button" aria-label="${k.ad}"><g class="simge"><rect class="hale" x="${k.x - 27}" y="${k.y - 27}" width="54" height="54" rx="16"/><g class="cekirdek"><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="var(--c)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="url(#parilti)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="${k.ikon}" transform="translate(${k.x - 12} ${k.y - 12})" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`).join("");
+      return [...g.querySelectorAll(".dugum")];
+    };
+    let dugumler = dugumCiz();
     let secili = -1, iz = 0;
     const merkez = el => { const r = el.querySelector(".cekirdek").getBoundingClientRect(), s = sahne.getBoundingClientRect(); return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top]; };
     const isinCiz = () => {
@@ -254,12 +254,18 @@
     g.addEventListener("pointerout", () => ipucu.classList.remove("gorun"));
     g.addEventListener("focusin", e => { const d = e.target.closest(".dugum"); if (d) goster(d); });
     g.addEventListener("focusout", () => ipucu.classList.remove("gorun"));
+    return (liste) => {
+      kapat(); cancelAnimationFrame(iz); ipucu.classList.remove("gorun");
+      OGE = liste; dugumler = dugumCiz();
+    };
   };
   buyutec(document.getElementById("sahne"), document.getElementById("dugumler"), ILKE,
     k => `<small>İlkemiz</small><h3><i></i>${k.ad}</h3><p class="kisa">${k.kisa}</p><p class="uzun">${k.metin}</p><ul>${k.maddeler.map(m => `<li>${m}</li>`).join("")}</ul>`);
 
   // Uygulamalar: gemi dümeni; seçilen tutamak pencereye dönecek şekilde dümen döner
-  const UYG = [
+  const konumlandir = liste => liste.map(u => Object.assign(u, { x: +(200 + 160 * Math.cos(u.aci * Math.PI / 180)).toFixed(1), y: +(200 + 160 * Math.sin(u.aci * Math.PI / 180)).toFixed(1) }));
+  const UYG = konumlandir([
+    {"ad":"QuaTro Berber","ikon":"M7 7a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M7 14a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M9 10l10 7 M9 15l10-8","c":"var(--n3)","aci":-30,"tur":"Demo · Randevu sistemi","rozet":[],"metin":"Müşteri sitesi ve işletme panelinden oluşan örnek bir berber randevu sistemi.","ekran":["demo/berber/img/kesim-yakin.jpg"],"dugme":["Projeyi incele","demo/berber/"],"ekler":[["Müşteri sitesi","demo/berber/musteri.html"],["İşletme paneli","demo/berber/panel.html"]]},
     { ad: "QuaTro Cyber Simulator", ikon: "M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M7 11.5v3 M5.5 13h3 M16 12.5h.01 M18 14.5h.01", c: "var(--n2)", aci: -90, tur: "Oyun", rozet: ["Tarayıcıda oynanabilir", "Google Play: test aşamasında", "Steam: planlanıyor"],
       metin: "Kurgusal bir şehirde siber strateji. Ağ haritasında hedefini seç, iz sayacını yen; gelen kutuna düşen kararlar şehri ve 13 farklı sonu belirler.",
       ekran: ["img/ss/menu.webp", "img/ss/harita.webp", "img/ss/posta.webp"], dugme: ["Oyunu tanı", "quatro.html"] },
@@ -269,10 +275,20 @@
     { ad: "Sıradaki uygulama", ikon: "M12 5v14 M5 12h14", c: "var(--n4)", aci: 30, tur: "Senin fikrin", rozet: [],
       metin: "İşin, okulun, dükkânın ya da günlük hayatın için bir uygulama fikrin mi var? Alanı fark etmez; anlat, birlikte düşünelim.",
       ekran: [], dugme: ["Bize yaz", "iletisim.html"] },
-  ].map(u => Object.assign(u, { x: +(200 + 160 * Math.cos(u.aci * Math.PI / 180)).toFixed(1), y: +(200 + 160 * Math.sin(u.aci * Math.PI / 180)).toFixed(1) }));
-  buyutec(document.getElementById("dumen-sahne"), document.getElementById("dumen-dugumler"), UYG,
-    k => `<small>${k.tur}</small><h3><i></i>${k.ad}</h3>${k.rozet.length ? `<div class="rozetler">${k.rozet.map(r => `<span class="etiket">${r}</span>`).join("")}</div>` : ""}<p class="uzun">${k.metin}</p>${k.ekran.length ? `<div class="ekranlar">${k.ekran.map(e => `<img src="${e}" alt="">`).join("")}</div>` : ""}<a class="btn dolu" href="${k.dugme[1]}">${k.dugme[0]}</a>`,
+  ]);
+  const demoGruplari = [[{"ad":"Müşteri yönetimi (CRM)","ikon":"M8 12h8 M8 16h8 M6 3h12v18H6z","c":"var(--n1)","aci":-90,"tur":"Portföy demosu","rozet":[],"metin":"Örnek müşteri kayıtlarını ve rolleri dene.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/crm/"]},{"ad":"Arama kaydından fatura","ikon":"M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5","c":"var(--n2)","aci":-30,"tur":"Portföy demosu","rozet":[],"metin":"Örnek arama kayıtlarıyla maliyet hesapla ve CSV indir.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/call-billing/"]},{"ad":"Danışmanlık sitesi","ikon":"M3 6h18v12H3z M3 10h18 M8 14h8","c":"var(--n3)","aci":30,"tur":"Portföy demosu","rozet":[],"metin":"Örnek danışmanlık sitesini ve mesaj göndermeyen formu incele.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/consulting-site/"]},{"ad":"Tek sayfalık üretici sitesi","ikon":"M4 4h16v16H4z M7 8h10 M7 12h6 M7 16h10","c":"var(--n4)","aci":150,"tur":"Portföy demosu","rozet":[],"metin":"Üretici tanıtım sayfasını ve hikâye şablonlarını incele.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/one-page-site/"]}],[{"ad":"Futbol tahmin oyunu","ikon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 8l4 3-2 5h-4l-2-5z","c":"var(--n1)","aci":-90,"tur":"Portföy demosu","rozet":[],"metin":"Örnek ligde skor tahmini yap ve puan tablosuna bak.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/football-predictor/"]},{"ad":"Oyun topluluğu forumu","ikon":"M4 5h16v12H10l-4 3v-3H4z M8 9h8 M8 13h5","c":"var(--n2)","aci":-30,"tur":"Portföy demosu","rozet":[],"metin":"Hesap açmadan örnek forum konularını ve kategorilerini gez.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/game-forum/"]},{"ad":"Logo taslakları","ikon":"M12 3l8 9-8 9-8-9z M12 8v8 M8 12h8","c":"var(--n3)","aci":30,"tur":"Portföy demosu","rozet":[],"metin":"Örnek marka için farklı logo yönlerini karşılaştır.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/logo-concepts/"]},{"ad":"PostgreSQL denetim raporu","ikon":"M5 5h14v14H5z M8 12l3 3 5-6","c":"var(--n4)","aci":150,"tur":"Portföy demosu","rozet":[],"metin":"Statik örnek raporu incele. Canlı veritabanına bağlanmaz.","ekran":[],"dugme":["Demoyu aç","https://geylanikaragenc.com/demos/db-audit/"]}]];
+  const gruplar = [UYG, ...demoGruplari.map(konumlandir)];
+  const dumenDegistir = buyutec(document.getElementById("dumen-sahne"), document.getElementById("dumen-dugumler"), UYG,
+    k => `<small>${k.tur}</small><h3><i></i>${k.ad}</h3>${k.rozet.length ? `<div class="rozetler">${k.rozet.map(r => `<span class="etiket">${r}</span>`).join("")}</div>` : ""}<p class="uzun">${k.metin}</p>${k.ekran.length ? `<div class="ekranlar">${k.ekran.map(e => `<img src="${e}" alt="">`).join("")}</div>` : ""}<div class="dumen-baglantilar"><a class="btn dolu" href="${k.dugme[1]}">${k.dugme[0]}</a>${(k.ekler||[]).map(a=> `<a class="btn" href="${a[1]}">${a[0]}</a>`).join("")}</div>`,
     k => -k.aci);
+  const kategoriler=document.getElementById("dumen-kategoriler");
+  kategoriler.hidden=false;
+  kategoriler.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-wheel-group]");
+    if(!b||b.getAttribute("aria-pressed")==="true")return;
+    kategoriler.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+    dumenDegistir(gruplar[Number(b.dataset.wheelGroup)]);
+  });
 
   // Yol haritası: zaman çizelgesi, ürüne göre süzme, kaydırınca beliren kartlar
   const RENK = { tamam: "var(--n1)", sirada: "var(--n3)", plan: "var(--n2)" }, DURUM = { tamam: "Tamamlandı", sirada: "Sırada", plan: "Planlanıyor" };
