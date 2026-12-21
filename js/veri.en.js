@@ -154,85 +154,110 @@ window.QSV = {
  ],
  "YOL": [
   {
-   "durum": "tamam",
-   "tarih": "4 Dec 2026",
-   "urun": "Cyber Simulator",
-   "baslik": "Live in the browser",
-   "metin": "The whole game can be played free, offline and without an account."
+    "statusKey": "cyber-web",
+    "durum": "tamam",
+    "tarih": "Dec 4, 2026",
+    "urun": "Cyber Simulator",
+    "baslik": "Live on the web",
+    "metin": "Messages, a social feed, a gallery and a security-awareness topic using example messages.",
+    "href": "quatro-surumler.html"
   },
   {
-   "durum": "tamam",
-   "tarih": "4 Dec 2026",
-   "urun": "Cyber Simulator",
-   "baslik": "Version 1.1: an explorable city",
-   "metin": "8 locations, branching conversations, character voices and an in-game clock."
+    "durum": "tamam",
+    "tarih": "4 Dec 2026",
+    "urun": "Cyber Simulator",
+    "baslik": "Version 1.1: an explorable city",
+    "metin": "8 locations, branching conversations, character voices and an in-game clock."
   },
   {
-   "durum": "tamam",
-   "tarih": "4 Dec 2026",
-   "urun": "Cyber Simulator",
-   "baslik": "15 characters in full-length 3D",
-   "metin": "Characters remodelled in Blender now stand in the scenes."
+    "durum": "tamam",
+    "tarih": "4 Dec 2026",
+    "urun": "Cyber Simulator",
+    "baslik": "15 characters in full-length 3D",
+    "metin": "Characters remodelled in Blender now stand in the scenes."
   },
   {
-   "durum": "tamam",
-   "tarih": "4 Dec 2026",
-   "urun": "Cyber Simulator",
-   "baslik": "Version 1.2: an in-game phone",
-   "metin": "Messages, a social feed, a gallery and a phishing lesson with fake texts."
+    "durum": "tamam",
+    "tarih": "4 Dec 2026",
+    "urun": "Cyber Simulator",
+    "baslik": "Version 1.2: an in-game phone",
+    "metin": "Messages, a social feed, a gallery and a phishing lesson with fake texts."
   },
   {
-   "durum": "tamam",
-   "tarih": "6 Dec 2026",
-   "urun": "CodLab",
-   "baslik": "QuaTro CodLab is born",
-   "metin": "SQL, HTML, CSS, Python, JavaScript and C#; five levels in every track and real code."
+    "statusKey": "codlab-web",
+    "durum": "tamam",
+    "tarih": "Dec 6, 2026",
+    "urun": "CodLab",
+    "baslik": "Live on the web",
+    "metin": "Five levels of lessons and coding exercises in SQL, HTML, CSS, JavaScript, Python and C#.",
+    "href": "codlab-surumler.html"
   },
   {
-   "durum": "tamam",
-   "tarih": "6 Dec 2026",
-   "urun": "CodLab",
-   "baslik": "Google sign-in and 3 languages",
-   "metin": "Turkish, English and German interface; the first 3 lessons are free as a guest."
+    "durum": "tamam",
+    "tarih": "6 Dec 2026",
+    "urun": "CodLab",
+    "baslik": "Google sign-in and 3 languages",
+    "metin": "Turkish, English and German interface; the first 3 lessons are free as a guest."
   },
   {
-   "durum": "tamam",
-   "tarih": "15 Dec 2026",
-   "urun": "Studio",
-   "baslik": "QuaTro Studios",
-   "metin": "Our new name and new website as a studio building apps for every field."
+    "durum": "tamam",
+    "tarih": "15 Dec 2026",
+    "urun": "Studio",
+    "baslik": "QuaTro Studios",
+    "metin": "Our new name and new website as a studio building apps for every field."
   },
   {
-   "durum": "sirada",
-   "tarih": "Next",
-   "urun": "Cyber Simulator",
-   "baslik": "Google Play closed test",
-   "metin": "The Android version enters closed testing, followed by a public release."
+    "statusKey": "cyber-Google Play",
+    "durum": "sirada",
+    "tarih": "Next",
+    "urun": "Cyber Simulator",
+    "baslik": "Google Play: Closed testing stage",
+    "metin": "There is no public test application link.",
+    "href": "quatro-surumler.html"
   },
   {
-   "durum": "sirada",
-   "tarih": "Next",
-   "urun": "CodLab",
-   "baslik": "CodLab on Google Play",
-   "metin": "Launching in the store as a mobile app."
+    "statusKey": "cyber-Steam",
+    "durum": "plan",
+    "tarih": "Planned",
+    "urun": "Cyber Simulator",
+    "baslik": "Steam: Planned",
+    "metin": "The ad-free desktop edition and English support are on the roadmap.",
+    "href": "quatro-surumler.html"
   },
   {
-   "durum": "plan",
-   "tarih": "Planned",
-   "urun": "Cyber Simulator",
-   "baslik": "The city's remaining 16 locations",
-   "metin": "The rest of the map and new missions."
+    "statusKey": "codlab-Google Play",
+    "durum": "sirada",
+    "tarih": "Next",
+    "urun": "CodLab",
+    "baslik": "Google Play: In preparation",
+    "metin": "There is no public store link.",
+    "href": "codlab-surumler.html"
   },
   {
-   "durum": "plan",
-   "tarih": "Planned",
-   "urun": "Cyber Simulator",
-   "baslik": "Steam and English",
-   "metin": "An ad-free full PC version and English language support."
+    "statusKey": "codlab-App Store",
+    "durum": "plan",
+    "tarih": "Planned",
+    "urun": "CodLab",
+    "baslik": "App Store: Planned",
+    "metin": "There is no public store link.",
+    "href": "codlab-surumler.html"
   },
-  {"durum": "tamam", "tarih": "December 2026", "urun": "Studio", "baslik": "quatrostudios.com", "metin": "Our domain is live."}
- ],
- "QUATRO": {
+  {
+    "durum": "plan",
+    "tarih": "Planned",
+    "urun": "Cyber Simulator",
+    "baslik": "The city's remaining 16 locations",
+    "metin": "The rest of the map and new missions."
+  },
+  {
+    "durum": "tamam",
+    "tarih": "December 2026",
+    "urun": "Studio",
+    "baslik": "quatrostudios.com",
+    "metin": "Our domain is live."
+  }
+],
+  "QUATRO": {
   "sayilar": [
    [
     "13",

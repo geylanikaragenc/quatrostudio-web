@@ -1,0 +1,33 @@
+{
+  "products": {
+    "cyber": {
+      "name": "QuaTro Cyber Simulator", "short": "Cyber Simulator", "page": "quatro.html", "web": "https://geylanikaragenc.com/quatro-web/", "webSince": "2026-12-04", "accent": "n1",
+      "channels": [
+        {"platform":"Google Play","state":"test","url":null,"testUrl":null},
+        {"platform":"Steam","state":"planned","url":null,"testUrl":null,"detail":{"tr":"Reklamsız masaüstü sürümü ve İngilizce dil desteği yol haritasında.","en":"The ad-free desktop edition and English support are on the roadmap.","de":"Eine werbefreie Desktopversion und englische Sprachunterstützung stehen auf der Roadmap."}}
+      ],
+      "notes": {
+        "tr":[["Sürüm 1.2 · Oyun içi telefon","Mesajlar, sosyal akış, galeri ve örnek mesajlarla güvenlik farkındalığı."],["Sürüm 1.1 · Gezilebilir şehir","Sekiz mekân, seçenekli konuşmalar, karakter sesleri ve oyun içi saat."]],
+        "en":[["Version 1.2 · In-game phone","Messages, a social feed, a gallery and a security-awareness topic using example messages."],["Version 1.1 · Explorable city","Eight locations, branching conversations, character voices and an in-game clock."]],
+        "de":[["Version 1.2 · Handy im Spiel","Nachrichten, ein sozialer Feed, eine Galerie und ein Sicherheitsthema mit Beispielnachrichten."],["Version 1.1 · Begehbare Stadt","Acht Orte, verzweigte Gespräche, Stimmen der Figuren und eine Uhr im Spiel."]]
+      }
+    },
+    "codlab": {
+      "name": "QuaTro CodLab", "short": "CodLab", "page": "codlab.html", "web": "https://geylanikaragenc.com/codlab/", "webSince": "2026-12-06", "accent": "n2",
+      "channels": [
+        {"platform":"Google Play","state":"preparing","url":null,"testUrl":null},
+        {"platform":"App Store","state":"planned","url":null,"testUrl":null}
+      ],
+      "notes": {
+        "tr":[["Web sürümü · İlk yayın","SQL, HTML, CSS, JavaScript, Python ve C# için beş seviyeli dersler ve kod alıştırmaları."],["Dil ve misafir erişimi","Türkçe, İngilizce ve Almanca arayüz. Hesap açmadan ilk üç ders denenebilir."]],
+        "en":[["Web edition · Initial release","Five levels of lessons and coding exercises in SQL, HTML, CSS, JavaScript, Python and C#."],["Languages and guest access","Turkish, English and German interface. Try the first three lessons without creating an account."]],
+        "de":[["Webversion · Erste Veröffentlichung","Lektionen und Programmierübungen in fünf Stufen für SQL, HTML, CSS, JavaScript, Python und C#."],["Sprachen und Gastzugang","Oberfläche auf Türkisch, Englisch und Deutsch. Die ersten drei Lektionen lassen sich ohne Konto ausprobieren."]]
+      }
+    }
+  },
+  "i18n": {
+    "tr": {"release":"Sürümler ve erişim","back":"Ürün sayfasına dön","web":"Web’de yayında","test":"Kapalı test aşaması","preparing":"Hazırlanıyor","planned":"Planlanıyor","live":"Yayında","next":"Sırada","done":"Tamamlandı","notes":"Sürüm notları","status":"Platform durumu","open":"Web sürümünü aç","store":"Mağaza sayfasını aç","join":"Kapalı teste başvur","noStore":"Herkese açık mağaza bağlantısı yok.","noTest":"Herkese açık test başvuru bağlantısı yok.","contact":"Stüdyoya erişimi sor","about":"Web sürümü, mağaza durumu, varsa test başvurusu ve yayımlanan sürüm notları."},
+    "en": {"release":"Releases and access","back":"Back to the product","web":"Live on the web","test":"Closed testing stage","preparing":"In preparation","planned":"Planned","live":"Available","next":"Next","done":"Complete","notes":"Release notes","status":"Platform status","open":"Open web version","store":"Open store listing","join":"Apply for closed testing","noStore":"There is no public store link.","noTest":"There is no public test application link.","contact":"Ask the studio about access","about":"Web version, store status, any available test application and published release notes."},
+    "de": {"release":"Versionen und Zugang","back":"Zurück zur Produktseite","web":"Im Web verfügbar","test":"Geschlossene Testphase","preparing":"In Vorbereitung","planned":"Geplant","live":"Verfügbar","next":"Als Nächstes","done":"Abgeschlossen","notes":"Versionshinweise","status":"Plattformstatus","open":"Webversion öffnen","store":"Store-Eintrag öffnen","join":"Für den geschlossenen Test bewerben","noStore":"Es gibt keinen öffentlichen Store-Link.","noTest":"Es gibt keinen öffentlichen Bewerbungslink für den Test.","contact":"Studio zum Zugang fragen","about":"Webversion, Store-Status, gegebenenfalls Testanmeldung und veröffentlichte Versionshinweise."}
+  }
+}

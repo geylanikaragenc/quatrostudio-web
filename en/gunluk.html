@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-RrMGBq9ac8XBk5t0rjJNxJMEXcRzUj/BN7wyNf/GWgo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-hOlAfGqCzrJcVTXFQ4YRjRdaRsM8Poa1wQ5rTj/BZYM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://quatrostudios.com/en/gunluk.html">
@@ -31,13 +31,25 @@
 <meta name="description" content="QuaTro Studios development journal and announcements.">
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/fontlar.css">
-<link rel="stylesheet" href="../css/site.css?v=261218">
+<link rel="stylesheet" href="../css/site.css?v=261221a">
 <script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
 </head>
 <body>
+<!-- qs-header:start -->
+<a class="qs-skip" href="#qs-content">Skip to content</a>
+<header class="ust"><div class="in"><a class="logo" href="/en/" aria-label="QuaTro Studios home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg><span>QuaTro Studios</span></a>
+    <button class="menu-ac" type="button" hidden aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main menu"><a href="/en/">Home</a><a href="/en/oyunlar.html">Apps</a><a href="/en/hakkimizda.html">About</a><a href="/en/gunluk.html" aria-current="page">Journal</a><a href="/en/basin.html">Press</a><a href="/en/iletisim.html">Contact</a></nav>
+    <div class="dil" role="group" aria-label="Language"><a href="/gunluk.html" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/en/gunluk.html" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/de/gunluk.html" hreflang="de" lang="de" title="Deutsch">DE</a></div>
+    <div class="tema" hidden role="group" aria-label="Theme"><button data-t="sistem" aria-label="Device theme" title="Device theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button data-t="acik" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button data-t="koyu" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></div>
+    <div class="serit" hidden role="region" aria-label="News"><span class="serit-etiket"><i aria-hidden="true"></i><span>News</span></span><button class="serit-dur" type="button" aria-controls="qs-announcement-viewport">Pause</button><div class="serit-gorus" id="qs-announcement-viewport" tabindex="0"><div class="serit-yol"></div></div></div></header>
+<!-- qs-header:end -->
+<main id="qs-content" tabindex="-1">
+
 
 <style>
 .arac{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:24px}
+.arac[hidden]{display:none}
 .arac input{font:16px Manrope,sans-serif;min-height:46px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);flex:1 1 240px}
 .arac button{font:600 15px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 .arac button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -57,11 +69,32 @@
 </style>
 <section class="sayfa-bas"><div class="in"><h1>Journal</h1><p>The studio's notebook: what we built, what we changed and why, and what we let go. Tap an entry to open it.</p></div></section>
 <section class="band" style="padding-top:0"><div class="in" style="max-width:1000px">
-  <div class="arac"><input type="search" id="ara" placeholder="Search entries" aria-label="Search entries"><div id="etiketler" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+  <div class="arac" hidden><input type="search" id="ara" placeholder="Search entries" aria-label="Search entries"><div id="etiketler" style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+<!-- qs-journal:start -->
+<noscript>
+<article class="yazi" id="adimiz-studios"><h2>Midnight decision: QuaTro Studios</h2><p class="mut">15 December 2026 · Studio</p><p>It is past four and we are writing this with sleepy eyes. Tonight we read our website from start to finish. Every page had the same sentence: &quot;a two-person independent game studio&quot;. The more we read, the less it felt right, because half of what we built in the last two weeks was not even a game.</p><p>QuaTro Cyber Simulator is a game, yes. But CodLab is an app that teaches coding, and there are more ideas for other fields in the queue. So we redefined ourselves: we are a studio that designs and builds apps for every field.</p><p>We also added a small s to our name. We are QuaTro Studios now. On paper it is one letter, but for us it means &quot;many kinds of work&quot; instead of &quot;one game&quot;.</p><p>We reworked the new version of the site together tonight: we rewrote our principles, updated the roadmap and decided to keep this journal like a real journal. From now on we will write here, as it is, what we did and what we dropped and why.</p></article>
+<article class="yazi" id="codlab-dogdu"><h2>From SQL notes to CodLab</h2><p class="mut">6 December 2026 · CodLab</p><p>It all started with the notes from an SQL course. We wanted a place where repeating queries was not boring, and we gave it a plain name: QuaTro SQL Lab.</p><p>Within two days it grew. First we added fictional databases for a school, a hospital, a bank, a hotel and a real estate agency. Then came HTML, CSS and Python, followed by JavaScript and C#. The name felt too narrow, so the app became QuaTro CodLab.</p><p>The app&#39;s mascot is a small cube-headed robot: Quatro. It blinks, waves and cheers when you get an answer right. We deliberately made the interface unlike anyone else&#39;s: the learning path runs like a circuit diagram, with a battery instead of lives and a chip instead of points.</p><p>Today our favourite moment was seeing the code you write actually run and get checked. Every track has five levels, from Beginner to Expert. Next up is Google Play.</p></article>
+<article class="yazi" id="cebimizde-telefon"><h2>We put a phone in the game</h2><p class="mut">4 December 2026 · Cyber Simulator</p><p>The question on our minds that evening was this: could someone living in this city get through a day without looking at their phone? They could not. So the player should not either.</p><p>With version 1.2 we added a phone to the bottom left of the screen. In Messages the characters write to you based on your decisions, and your replies change your relationships. In Feed the city&#39;s social media reacts to your choices. In Gallery the photos you take in scenes pile up, and sending the right one to the right person changes the story.</p><p>Our favourite part turned out to be the fake delivery and bank messages. This is where we get fooled most in real life. Learning not to fall for them in a game sticks far better than a lesson.</p></article>
+<article class="yazi" id="sehir-gezilebilir"><h2>From tabs to streets</h2><p class="mut">4 December 2026 · Cyber Simulator</p><p>When we opened the game, something was missing: the city was described but you could not walk through it. Everything was hidden behind tabs. We decided to rebuild the structure from scratch.</p><p>Now you can leave your home and go to the Blue Cup café, the hospital, the bank, the university, the newsroom, the police station and the Basement. What used to be tabs are now objects in the room: the network map sits on your home computer, and the day ends when you go to bed.</p><p>Characters now speak with a murmur of their own. We also added a clock: heading out takes half an hour, a conversation ten minutes. That small detail suddenly made every decision weigh more.</p><p>We also let something go: we removed the Password Cracker mini-game completely. Sometimes taking something out improves a game more than adding something.</p></article>
+<article class="yazi" id="3b-karakterler"><h2>The characters stood up</h2><p class="mut">4 December 2026 · Cyber Simulator</p><p>In the first versions our characters were flat drawings. Then we modelled them all in 3D in Blender; this evening we went a step further and rebuilt all fifteen full-length.</p><p>Now they stand in front of the counter, breathe, move their heads slightly and blink. Seeing Elif at the hospital door and Murat behind the café counter made the city feel crowded all of a sudden.</p></article>
+<article class="yazi" id="yeni-ad"><h2>Goodbye, OmniVerse</h2><p class="mut">4 December 2026 · Studio</p><p>During development we called the game OmniVerse. One day we realised that the name was a registered trademark of another company, and we changed it without thinking twice.</p><p>The new name came from our own names: Quax and Maestro. Put together, they became QuaTro. It is now the name of both the game and the studio.</p></article>
+<article class="yazi" id="karartma"><h2>Blackout night</h2><p class="mut">4 December 2026 · Cyber Simulator</p><p>Blackout is QuaTro&#39;s biggest story chapter. The city&#39;s infrastructure is attacked piece by piece and you decide what to protect. You cannot save everything, and you choose knowing that.</p><p>The chapter brings 12 new locations, two new characters (rival hacker Vex and Inspector Nazlı Kaya) and three new endings.</p></article>
+<article class="yazi" id="web-yayini"><h2>We are the first players</h2><p class="mut">4 December 2026 · Cyber Simulator</p><p>We released the game, and once again its first players were us. No account is needed, the whole game is free and after the first launch it also plays offline.</p><p>We are starting the Google Play testing process for the Android version. We are also planning a Steam version for PC.</p></article>
+</noscript>
+<!-- qs-journal:end -->
   <div id="yazilar" class="gunluk-uyg"></div><p id="bos" class="mut" hidden>No entries match your search.</p>
 </div></section>
-<script src="../js/site.js?v=261218b"></script>
-<script src="../js/veri.en.js?v=261218"></script>
+</main>
+<!-- qs-footer:start -->
+<footer class="alt"><div class="in">
+    <div><a class="logo" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg><span>QuaTro Studios</span></a><p class="mut kucuk qs-footer-intro">A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.</p></div>
+    <div><h4>Apps</h4><ul><li><a href="/en/quatro.html">QuaTro Cyber Simulator</a></li><li><a href="/en/codlab.html">QuaTro CodLab</a></li><li><a href="/en/oyunlar.html">All apps</a></li><li><a href="/en/destek.html">Support & releases</a></li></ul></div>
+    <div><h4>Studio</h4><ul><li><a href="/en/hakkimizda.html">About us</a></li><li><a href="/en/gunluk.html">Journal</a></li><li><a href="/en/basin.html">Press kit</a></li><li><a href="/en/iletisim.html">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/en/gizlilik.html">Privacy</a></li><li><a href="/en/kosullar.html">Terms of use</a></li><li><a href="/en/kosullar.html#kunye">Legal notice</a></li></ul></div></div>
+    <div class="telif"><span>© 2026 QuaTro Studios. All rights reserved.</span><span>Geylani Karagenç and Yusuf Muammer Yıldız · Turkey</span></div></footer>
+<!-- qs-footer:end -->
+<script src="../js/site.js?v=261221a"></script>
+<script src="../js/veri.en.js?v=261221a"></script>
 <script>
 {
   const kac = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -70,6 +103,7 @@
   let etiket = "All";
   const ETK = ["All", ...new Set(QSV.GUNLUK.map(y => y.etiket))];
   const eb = document.getElementById("etiketler"), ara = document.getElementById("ara");
+  document.querySelector(".arac").hidden = false;
   eb.innerHTML = ETK.map(e => `<button aria-pressed="${e === etiket}">${kac(e)}</button>`).join("");
   const ciz = () => {
     const q = ara.value.trim().toLocaleLowerCase("en");

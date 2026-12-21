@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-xl9BXPivXSiN9GVzOS2fFfWNKci6XGs04irGiUTaTWU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-HTPMrqqFULFTuq/GjHKc6MChgDuZI7Ukcs5lRRP9VhI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://quatrostudios.com/en/">
@@ -30,10 +30,21 @@
 <meta name="description" content="QuaTro Studios: a two-person independent app studio from Turkey. Easy, secure and useful apps for every field, from education to games.">
 <link rel="icon" href="../img/favicon.png">
 <link rel="stylesheet" href="../css/fontlar.css">
-<link rel="stylesheet" href="../css/site.css?v=261218">
+<link rel="stylesheet" href="../css/site.css?v=261221a">
 <script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
 </head>
 <body>
+<!-- qs-header:start -->
+<a class="qs-skip" href="#qs-content">Skip to content</a>
+<header class="ust"><div class="in"><a class="logo" href="/en/" aria-label="QuaTro Studios home"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg><span>QuaTro Studios</span></a>
+    <button class="menu-ac" type="button" hidden aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main menu"><a href="/en/" aria-current="page">Home</a><a href="/en/oyunlar.html">Apps</a><a href="/en/hakkimizda.html">About</a><a href="/en/gunluk.html">Journal</a><a href="/en/basin.html">Press</a><a href="/en/iletisim.html">Contact</a></nav>
+    <div class="dil" role="group" aria-label="Language"><a href="/" hreflang="tr" lang="tr" title="Türkçe">TR</a><a href="/en/" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="/de/" hreflang="de" lang="de" title="Deutsch">DE</a></div>
+    <div class="tema" hidden role="group" aria-label="Theme"><button data-t="sistem" aria-label="Device theme" title="Device theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></button><button data-t="acik" aria-label="Light theme" title="Light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><button data-t="koyu" aria-label="Dark theme" title="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button></div></div>
+    <div class="serit" hidden role="region" aria-label="News"><span class="serit-etiket"><i aria-hidden="true"></i><span>News</span></span><button class="serit-dur" type="button" aria-controls="qs-announcement-viewport">Pause</button><div class="serit-gorus" id="qs-announcement-viewport" tabindex="0"><div class="serit-yol"></div></div></div></header>
+<!-- qs-header:end -->
+<main id="qs-content" tabindex="-1">
+
 
 <style>
 .hero{padding-top:clamp(36px,5vw,64px)}
@@ -149,7 +160,8 @@
   <h2>Our apps</h2>
   <p class="mut">Tap one of the coloured handles on the wheel to bring one of our apps forward.</p>
   <div class="dumen-kategoriler" id="dumen-kategoriler" role="group" aria-label="Wheel categories" hidden><button type="button" data-wheel-group="0" aria-pressed="true" aria-controls="dumen-sahne">Apps</button><button type="button" data-wheel-group="1" aria-pressed="false" aria-controls="dumen-sahne">Business and web demos</button><button type="button" data-wheel-group="2" aria-pressed="false" aria-controls="dumen-sahne">More demos</button></div>
-  <noscript><p>Project links</p><ul><li><a href="../demo/berber/">View the project · QuaTro Berber</a></li><li><a href="https://geylanikaragenc.com/demos/crm/">Client management (CRM)</a></li><li><a href="https://geylanikaragenc.com/demos/call-billing/">Call billing</a></li><li><a href="https://geylanikaragenc.com/demos/consulting-site/">Consulting website</a></li><li><a href="https://geylanikaragenc.com/demos/one-page-site/">One-page manufacturer site</a></li><li><a href="https://geylanikaragenc.com/demos/football-predictor/">Football prediction game</a></li><li><a href="https://geylanikaragenc.com/demos/game-forum/">Gaming community forum</a></li><li><a href="https://geylanikaragenc.com/demos/logo-concepts/">Logo concepts</a></li><li><a href="https://geylanikaragenc.com/demos/db-audit/">PostgreSQL audit report</a></li></ul></noscript>
+  <div class="qs-wheel-shortcuts" id="qs-wheel-shortcuts" role="group" aria-label="Pick an app" hidden></div>
+  <noscript><p>Project links</p><ul><li><a href="../demo/berber/">View the project · QuaTro Berber</a></li><li><a href="https://geylanikaragenc.com/demos/crm/">Client management (CRM) <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/call-billing/">Call billing <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/consulting-site/">Consulting website <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/one-page-site/">One-page manufacturer site <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/football-predictor/">Football prediction game <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/game-forum/">Gaming community forum <small>(TR demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/logo-concepts/">Logo concepts <small>(EN demo · external site)</small></a></li><li><a href="https://geylanikaragenc.com/demos/db-audit/">PostgreSQL audit report <small>(EN demo · external site)</small></a></li></ul></noscript>
   <div class="sahne buyutec" id="dumen-sahne">
     <svg class="sema dumen" viewBox="0 0 400 400" role="group" aria-label="Ship&#x27;s wheel: each coloured handle is an app">
       <g class="govde-q"><g class="govde-d"><circle class="jant" cx="200" cy="200" r="118"/><circle class="ic-jant" cx="200" cy="200" r="46"/><line class="kol" x1="200.0" y1="154.0" x2="200.0" y2="72.0"/><line class="tutamak" x1="200.0" y1="72.0" x2="200.0" y2="40.0"/><line class="kol" x1="239.8" y1="177.0" x2="310.9" y2="136.0"/><line class="tutamak" x1="310.9" y1="136.0" x2="338.6" y2="120.0"/><line class="kol" x1="239.8" y1="223.0" x2="310.9" y2="264.0"/><line class="tutamak" x1="310.9" y1="264.0" x2="338.6" y2="280.0"/><line class="kol" x1="200.0" y1="246.0" x2="200.0" y2="328.0"/><line class="tutamak" x1="200.0" y1="328.0" x2="200.0" y2="360.0"/><line class="kol" x1="160.2" y1="223.0" x2="89.1" y2="264.0"/><line class="tutamak" x1="89.1" y1="264.0" x2="61.4" y2="280.0"/><line class="kol" x1="160.2" y1="177.0" x2="89.1" y2="136.0"/><line class="tutamak" x1="89.1" y1="136.0" x2="61.4" y2="120.0"/><circle class="gobek" cx="200" cy="200" r="24"/><circle class="gobek-ic" cx="200" cy="200" r="9"/><g id="dumen-dugumler"></g></g></g>
@@ -174,8 +186,9 @@
 .yol-filtre button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .zaman{position:relative;list-style:none;margin:0;padding:0}
 .zaman::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:linear-gradient(var(--n1),var(--n2) 60%,var(--line))}
-.zaman li{position:relative;width:50%;padding:0 40px 28px 0;opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+.zaman li{position:relative;width:50%;padding:0 40px 28px 0;transition:opacity .5s ease,transform .5s ease}
 .zaman li:nth-child(even){margin-left:50%;padding:0 0 28px 40px}
+.zaman.qs-reveal li:not(.gorundu){opacity:0;transform:translateY(24px)}
 .zaman li.gorundu{opacity:1;transform:none}
 .zaman li[hidden]{display:none}
 .zaman li::before{content:"";position:absolute;top:22px;right:-11px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c);z-index:1}
@@ -193,14 +206,37 @@
 </style>
 <section class="band" style="background:var(--card)"><div class="in">
   <div class="yol-bas"><div><h2 style="margin-bottom:6px">Roadmap</h2><p class="mut" style="margin:0">What we have done, what is next and what we are planning.</p></div>
-  <div class="yol-filtre" id="yol-filtre" role="group" aria-label="Filter the roadmap"><button aria-pressed="true" data-f="hepsi">All</button><button aria-pressed="false" data-f="Cyber Simulator">Cyber Simulator</button><button aria-pressed="false" data-f="CodLab">CodLab</button><button aria-pressed="false" data-f="Studio">Studio</button></div></div>
-  <ol class="zaman" id="zaman"></ol>
+  <div class="yol-filtre" id="yol-filtre" hidden role="group" aria-label="Filter the roadmap"><button aria-pressed="true" data-f="hepsi">All</button><button aria-pressed="false" data-f="Cyber Simulator">Cyber Simulator</button><button aria-pressed="false" data-f="CodLab">CodLab</button><button aria-pressed="false" data-f="Studio">Studio</button></div></div>
+  <ol class="zaman" id="zaman">
+    <li class="tamam" style="--c:var(--n1)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>Dec 4, 2026</time><span>Cyber Simulator</span><b class="z-durum">Done</b></div><h3><a href="quatro-surumler.html">Live on the web</a></h3><p>Messages, a social feed, a gallery and a security-awareness topic using example messages.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>4 Dec 2026</time><span>Cyber Simulator</span><b class="z-durum">Done</b></div><h3>Version 1.1: an explorable city</h3><p>8 locations, branching conversations, character voices and an in-game clock.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>4 Dec 2026</time><span>Cyber Simulator</span><b class="z-durum">Done</b></div><h3>15 characters in full-length 3D</h3><p>Characters remodelled in Blender now stand in the scenes.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>4 Dec 2026</time><span>Cyber Simulator</span><b class="z-durum">Done</b></div><h3>Version 1.2: an in-game phone</h3><p>Messages, a social feed, a gallery and a phishing lesson with fake texts.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="CodLab"><div class="z-kart"><div class="z-ust"><time>Dec 6, 2026</time><span>CodLab</span><b class="z-durum">Done</b></div><h3><a href="codlab-surumler.html">Live on the web</a></h3><p>Five levels of lessons and coding exercises in SQL, HTML, CSS, JavaScript, Python and C#.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="CodLab"><div class="z-kart"><div class="z-ust"><time>6 Dec 2026</time><span>CodLab</span><b class="z-durum">Done</b></div><h3>Google sign-in and 3 languages</h3><p>Turkish, English and German interface; the first 3 lessons are free as a guest.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="Studio"><div class="z-kart"><div class="z-ust"><time>15 Dec 2026</time><span>Studio</span><b class="z-durum">Done</b></div><h3>QuaTro Studios</h3><p>Our new name and new website as a studio building apps for every field.</p></div></li>
+    <li class="sirada" style="--c:var(--n3)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>Next</time><span>Cyber Simulator</span><b class="z-durum">Next</b></div><h3><a href="quatro-surumler.html">Google Play: Closed testing stage</a></h3><p>There is no public test application link.</p></div></li>
+    <li class="plan" style="--c:var(--n2)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>Planned</time><span>Cyber Simulator</span><b class="z-durum">Planned</b></div><h3><a href="quatro-surumler.html">Steam: Planned</a></h3><p>The ad-free desktop edition and English support are on the roadmap.</p></div></li>
+    <li class="sirada" style="--c:var(--n3)" data-urun="CodLab"><div class="z-kart"><div class="z-ust"><time>Next</time><span>CodLab</span><b class="z-durum">Next</b></div><h3><a href="codlab-surumler.html">Google Play: In preparation</a></h3><p>There is no public store link.</p></div></li>
+    <li class="plan" style="--c:var(--n2)" data-urun="CodLab"><div class="z-kart"><div class="z-ust"><time>Planned</time><span>CodLab</span><b class="z-durum">Planned</b></div><h3><a href="codlab-surumler.html">App Store: Planned</a></h3><p>There is no public store link.</p></div></li>
+    <li class="plan" style="--c:var(--n2)" data-urun="Cyber Simulator"><div class="z-kart"><div class="z-ust"><time>Planned</time><span>Cyber Simulator</span><b class="z-durum">Planned</b></div><h3>The city&#39;s remaining 16 locations</h3><p>The rest of the map and new missions.</p></div></li>
+    <li class="tamam" style="--c:var(--n1)" data-urun="Studio"><div class="z-kart"><div class="z-ust"><time>December 2026</time><span>Studio</span><b class="z-durum">Done</b></div><h3>quatrostudios.com</h3><p>Our domain is live.</p></div></li>
+  </ol>
 </div></section>
 
 
 
-<script src="../js/site.js?v=261218"></script>
-<script src="../js/veri.en.js?v=261218"></script>
+</main>
+<!-- qs-footer:start -->
+<footer class="alt"><div class="in">
+    <div><a class="logo" href="/en/"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="47" cy="47" r="33" fill="none" stroke="var(--field)" stroke-width="9"/><line x1="61" y1="61" x2="86" y2="86" stroke="var(--field)" stroke-width="10" stroke-linecap="round"/><path d="M36 36H58V58H36Z" fill="none" stroke="var(--mut)" stroke-width="3"/><circle cx="36" cy="36" r="7" fill="var(--n1)"/><circle cx="58" cy="36" r="7" fill="var(--n2)"/><circle cx="36" cy="58" r="7" fill="var(--n3)"/><circle cx="58" cy="58" r="7" fill="var(--n4)"/></svg><span>QuaTro Studios</span></a><p class="mut kucuk qs-footer-intro">A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.</p></div>
+    <div><h4>Apps</h4><ul><li><a href="/en/quatro.html">QuaTro Cyber Simulator</a></li><li><a href="/en/codlab.html">QuaTro CodLab</a></li><li><a href="/en/oyunlar.html">All apps</a></li><li><a href="/en/destek.html">Support & releases</a></li></ul></div>
+    <div><h4>Studio</h4><ul><li><a href="/en/hakkimizda.html">About us</a></li><li><a href="/en/gunluk.html">Journal</a></li><li><a href="/en/basin.html">Press kit</a></li><li><a href="/en/iletisim.html">Contact</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="/en/gizlilik.html">Privacy</a></li><li><a href="/en/kosullar.html">Terms of use</a></li><li><a href="/en/kosullar.html#kunye">Legal notice</a></li></ul></div></div>
+    <div class="telif"><span>© 2026 QuaTro Studios. All rights reserved.</span><span>Geylani Karagenç and Yusuf Muammer Yıldız · Turkey</span></div></footer>
+<!-- qs-footer:end -->
+<script src="../js/site.js?v=261221a"></script>
+<script src="../js/veri.en.js?v=261221a"></script>
 <script>
 {
   // İlkeler: Q'daki düğümden büyüteçle büyür gibi açılan pencere
@@ -218,13 +254,19 @@
       metin: "We build for real needs, not for show. Education, games, business or everyday life; the field does not matter.",
       maddeler: ["We start from a real problem", "For every field, from education to games", "It grows with its users' feedback"] },
   ];
+  let etkinBuyutec = null;
   const buyutec = (sahne, g, OGE, icerik, donus) => {
     const pen = sahne.querySelector(".ilke-pencere"), ic = pen.querySelector(".ic"), ipucu = sahne.querySelector(".ipucu");
     const dugumCiz = () => { g.innerHTML = OGE.map((k, i) => `<g class="dugum" data-i="${i}" style="--c:${k.c}" tabindex="0" role="button" aria-label="${k.ad}"><g class="simge"><rect class="hale" x="${k.x - 27}" y="${k.y - 27}" width="54" height="54" rx="16"/><g class="cekirdek"><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="var(--c)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="url(#parilti)"/><rect x="${k.x - 23}" y="${k.y - 23}" width="46" height="46" rx="13" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.2"/><path d="${k.ikon}" transform="translate(${k.x - 12} ${k.y - 12})" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>`).join("");
       return [...g.querySelectorAll(".dugum")];
     };
     let dugumler = dugumCiz();
-    let secili = -1, iz = 0;
+    let secili = -1, iz = 0, donulecek = null, fokusIzi = 0;
+    pen.inert = true;
+    pen.removeAttribute("aria-live");
+    const panelId = sahne.id + "-detay";
+    pen.id = panelId;
+    dugumler.forEach(d => { d.setAttribute("aria-controls", panelId); d.setAttribute("aria-expanded", "false"); });
     const merkez = el => { const r = el.querySelector(".cekirdek").getBoundingClientRect(), s = sahne.getBoundingClientRect(); return [r.left + r.width / 2 - s.left, r.top + r.height / 2 - s.top]; };
     const isinCiz = () => {
       if (secili < 0) return;
@@ -234,15 +276,38 @@
       [[".isin-a", pt], [".isin-b", pb]].forEach(([q, yy]) => { const l = sahne.querySelector(q); l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", px); l.setAttribute("y2", yy); });
     };
     const izle = () => { const bas = performance.now(); cancelAnimationFrame(iz); const adim = t => { isinCiz(); if (t - bas < 1700) iz = requestAnimationFrame(adim); }; iz = requestAnimationFrame(adim); };
-    const ac = i => {
+    const ac = (i, kaynak = dugumler[i]) => {
+      if (etkinBuyutec && etkinBuyutec !== kapat) etkinBuyutec(false);
+      etkinBuyutec = kapat;
       const k = OGE[i]; secili = i;
-      dugumler.forEach((d, j) => d.classList.toggle("secili", j === i));
+      cancelAnimationFrame(fokusIzi);
+      donulecek = kaynak;
+      dugumler.forEach((d, j) => { d.classList.toggle("secili", j === i); d.setAttribute("aria-expanded", String(j === i)); });
+      sahne.dispatchEvent(new CustomEvent("qs-wheel-selection", {detail:i}));
       sahne.style.setProperty("--isin", k.c); pen.style.setProperty("--c", k.c);
       if (donus) sahne.style.setProperty("--donus", donus(k) + "deg");
       ic.innerHTML = icerik(k);
+      pen.inert = false;
+      const baslik = ic.querySelector("h3");
+      baslik.tabIndex = -1;
+      baslik.id = panelId + "-baslik";
+      pen.setAttribute("aria-labelledby", baslik.id);
       sahne.classList.add("acik"); izle();
+      fokusIzi = requestAnimationFrame(() => { if (secili === i) baslik.focus(); });
     };
-    const kapat = () => { if (secili < 0) return; secili = -1; sahne.classList.remove("acik"); dugumler.forEach(d => d.classList.remove("secili")); if (donus) sahne.style.setProperty("--donus", "0deg"); };
+    const kapat = (fokus = true) => {
+      if (secili < 0) return;
+      cancelAnimationFrame(fokusIzi);
+      secili = -1;
+      if (etkinBuyutec === kapat) etkinBuyutec = null;
+      if (fokus && donulecek?.isConnected) donulecek.focus({preventScroll:true});
+      pen.inert = true;
+      pen.removeAttribute("aria-labelledby");
+      sahne.classList.remove("acik");
+      dugumler.forEach(d => { d.classList.remove("secili"); d.setAttribute("aria-expanded", "false"); });
+      if (donus) sahne.style.setProperty("--donus", "0deg");
+      sahne.dispatchEvent(new CustomEvent("qs-wheel-selection", {detail:-1}));
+    };
     g.addEventListener("click", e => { const d = e.target.closest(".dugum"); if (!d) return; e.stopPropagation(); ipucu.classList.remove("gorun"); +d.dataset.i === secili ? kapat() : ac(+d.dataset.i); });
     g.addEventListener("keydown", e => { const d = e.target.closest(".dugum"); if (d && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ac(+d.dataset.i); } });
     pen.querySelector(".ilke-kapat").addEventListener("click", kapat);
@@ -254,10 +319,13 @@
     g.addEventListener("pointerout", () => ipucu.classList.remove("gorun"));
     g.addEventListener("focusin", e => { const d = e.target.closest(".dugum"); if (d) goster(d); });
     g.addEventListener("focusout", () => ipucu.classList.remove("gorun"));
-    return (liste) => {
-      kapat(); cancelAnimationFrame(iz); ipucu.classList.remove("gorun");
+    const degistir = (liste) => {
+      kapat(false); cancelAnimationFrame(iz); ipucu.classList.remove("gorun");
       OGE = liste; dugumler = dugumCiz();
+      dugumler.forEach(d => { d.setAttribute("aria-controls", panelId); d.setAttribute("aria-expanded", "false"); });
     };
+    degistir.ac = ac;
+    return degistir;
   };
   buyutec(document.getElementById("sahne"), document.getElementById("dugumler"), ILKE,
     k => `<small>Our principle</small><h3><i></i>${k.ad}</h3><p class="kisa">${k.kisa}</p><p class="uzun">${k.metin}</p><ul>${k.maddeler.map(m => `<li>${m}</li>`).join("")}</ul>`);
@@ -266,10 +334,10 @@
   const konumlandir = liste => liste.map(u => Object.assign(u, { x: +(200 + 160 * Math.cos(u.aci * Math.PI / 180)).toFixed(1), y: +(200 + 160 * Math.sin(u.aci * Math.PI / 180)).toFixed(1) }));
   const UYG = konumlandir([
     {"ad":"QuaTro Berber","ikon":"M7 7a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M7 14a2 2 0 1 0 0 4a2 2 0 0 0 0-4z M9 10l10 7 M9 15l10-8","c":"var(--n3)","aci":-30,"tur":"Demo · Booking system","rozet":[],"metin":"A sample barbershop booking system with a customer website and a business dashboard.","ekran":["../demo/berber/img/kesim-yakin.jpg"],"dugme":["View the project","../demo/berber/"],"ekler":[["Customer website","../demo/berber/musteri.html"],["Business dashboard","../demo/berber/panel.html"]]},
-    { ad: "QuaTro Cyber Simulator", ikon: "M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M7 11.5v3 M5.5 13h3 M16 12.5h.01 M18 14.5h.01", c: "var(--n2)", aci: -90, tur: "Game", rozet: ["Playable in the browser", "Google Play: in testing", "Steam: planned"],
+    { ad: "QuaTro Cyber Simulator", ikon: "M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-2-2H9l-2 2a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M7 11.5v3 M5.5 13h3 M16 12.5h.01 M18 14.5h.01", c: "var(--n2)", aci: -90, tur: "Game", rozet: ["Live on the web","Google Play: Closed testing stage","Steam: Planned"],
       metin: "Cyber strategy in a fictional city. Pick your target on the network map and beat the trace counter; the decisions landing in your inbox shape the city and 13 different endings.",
       ekran: ["../img/ss/menu.webp", "../img/ss/harita.webp", "../img/ss/posta.webp"], dugme: ["Discover the game", "quatro.html"] },
-    { ad: "QuaTro CodLab", ikon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14", c: "var(--n1)", aci: 150, tur: "Education", rozet: ["Live on the web", "Google Play: in preparation", "App Store: planned"],
+    { ad: "QuaTro CodLab", ikon: "M8 7l-5 5 5 5 M16 7l5 5-5 5 M13.5 5l-3 14", c: "var(--n1)", aci: 150, tur: "Education", rozet: ["Live on the web","Google Play: In preparation","App Store: Planned"],
       metin: "Learn to code by playing: SQL, HTML, CSS, JavaScript, Python and C#. Five levels in every track, real code and virtual labs. Your guide is Quatro, a cube-headed robot.",
       ekran: ["../img/codlab/karsilama.webp", "../img/codlab/menu.webp", "../img/codlab/terminal.webp"], dugme: ["Details", "codlab.html"] },
     { ad: "The next app", ikon: "M12 5v14 M5 12h14", c: "var(--n4)", aci: 30, tur: "Your idea", rozet: [],
@@ -277,24 +345,52 @@
       ekran: [], dugme: ["Write to us", "iletisim.html"] },
   ]);
   const demoGruplari = [[{"ad":"Client management (CRM)","ikon":"M8 12h8 M8 16h8 M6 3h12v18H6z","c":"var(--n1)","aci":-90,"tur":"Portfolio demo","rozet":[],"metin":"Explore sample customer records and roles.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/crm/"]},{"ad":"Call billing","ikon":"M5 4h14v16H5z M8 9h8 M8 13h8 M8 17h5","c":"var(--n2)","aci":-30,"tur":"Portfolio demo","rozet":[],"metin":"Calculate costs from sample call records and export CSV.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/call-billing/"]},{"ad":"Consulting website","ikon":"M3 6h18v12H3z M3 10h18 M8 14h8","c":"var(--n3)","aci":30,"tur":"Portfolio demo","rozet":[],"metin":"Explore a sample consulting site and its non-sending form.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/consulting-site/"]},{"ad":"One-page manufacturer site","ikon":"M4 4h16v16H4z M7 8h10 M7 12h6 M7 16h10","c":"var(--n4)","aci":150,"tur":"Portfolio demo","rozet":[],"metin":"Explore a manufacturer landing page and story templates.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/one-page-site/"]}],[{"ad":"Football prediction game","ikon":"M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z M12 8l4 3-2 5h-4l-2-5z","c":"var(--n1)","aci":-90,"tur":"Portfolio demo","rozet":[],"metin":"Predict scores in a sample league and explore the standings.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/football-predictor/"]},{"ad":"Gaming community forum","ikon":"M4 5h16v12H10l-4 3v-3H4z M8 9h8 M8 13h5","c":"var(--n2)","aci":-30,"tur":"Portfolio demo","rozet":[],"metin":"Browse sample forum threads and categories without an account.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/game-forum/"]},{"ad":"Logo concepts","ikon":"M12 3l8 9-8 9-8-9z M12 8v8 M8 12h8","c":"var(--n3)","aci":30,"tur":"Portfolio demo","rozet":[],"metin":"Compare different logo directions for a sample brand.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/logo-concepts/"]},{"ad":"PostgreSQL audit report","ikon":"M5 5h14v14H5z M8 12l3 3 5-6","c":"var(--n4)","aci":150,"tur":"Portfolio demo","rozet":[],"metin":"Read a static sample report. It does not connect to a live database.","ekran":[],"dugme":["Open demo","https://geylanikaragenc.com/demos/db-audit/"]}]];
+  const wheelLabels = ["Pick an app", "Project type", "What is it for?", "What can you try?", "TR demo · external site", "TR demo", "Booking and appointment management", "Manages sample customer records.", "Calculates charges from call records.", "Introduces a consulting service.", "Presents a maker’s products in one page.", "Turns match predictions into a points game.", "Organizes a gaming community’s conversations.", "Shows different visual directions for a brand.", "Summarizes database findings in a sample report.", "Open in your email app", "Copy subject"];
+  const [shortcutLabel, typeLabel, useLabel, tryLabel, externalLabel, localDemoLabel] = wheelLabels;
+  demoGruplari.flat().forEach((demo, i) => { demo.ozet = wheelLabels[7 + i]; demo.dil = demo.dugme[1].includes("/game-forum/") ? "TR" : "EN"; });
+  const berber = UYG.find(k => k.ad === "QuaTro Berber");
+  berber.ozet = "Brings the customer and business sides of appointment booking together.";
+  berber.metin = "Explore the customer site and business panel with sample data.";
   const gruplar = [UYG, ...demoGruplari.map(konumlandir)];
   const dumenDegistir = buyutec(document.getElementById("dumen-sahne"), document.getElementById("dumen-dugumler"), UYG,
-    k => `<small>${k.tur}</small><h3><i></i>${k.ad}</h3>${k.rozet.length ? `<div class="rozetler">${k.rozet.map(r => `<span class="etiket">${r}</span>`).join("")}</div>` : ""}<p class="uzun">${k.metin}</p>${k.ekran.length ? `<div class="ekranlar">${k.ekran.map(e => `<img src="${e}" alt="">`).join("")}</div>` : ""}<div class="dumen-baglantilar"><a class="btn dolu" href="${k.dugme[1]}">${k.dugme[0]}</a>${(k.ekler||[]).map(a=> `<a class="btn" href="${a[1]}">${a[0]}</a>`).join("")}</div>`,
+    k => `<small>${k.tur}</small><h3><i></i>${k.ad}</h3>${k.rozet.length ? `<div class="rozetler">${k.rozet.map(r => `<span class="etiket">${r}</span>`).join("")}</div>` : ""}${k.ozet ? `<dl class="qs-demo-summary"><div><dt>${typeLabel}</dt><dd>${k.tur}</dd></div><div><dt>${useLabel}</dt><dd>${k.ozet}</dd></div><div><dt>${tryLabel}</dt><dd>${k.metin}</dd></div></dl>` : `<p class="uzun">${k.metin}</p>`}${k.ekran.length ? `<div class="ekranlar">${k.ekran.map(e => `<img src="${e}" alt="">`).join("")}</div>` : ""}<div class="dumen-baglantilar"><a class="btn dolu" href="${k.dugme[1]}">${k.dugme[0]}${k.ozet ? ` <span class="qs-demo-lang">${k.dil ? externalLabel.replace("TR", k.dil) : localDemoLabel}</span>` : ""}</a>${(k.ekler||[]).map(a=> `<a class="btn" href="${a[1]}">${a[0]}</a>`).join("")}</div>`,
     k => -k.aci);
   const kategoriler=document.getElementById("dumen-kategoriler");
   kategoriler.hidden=false;
+  const shortcuts = document.getElementById("qs-wheel-shortcuts");
+  const wheelScene = document.getElementById("dumen-sahne");
+  const shortcutsCiz = items => {
+    shortcuts.replaceChildren(...items.map((k,i) => {
+      const b=document.createElement("button");
+      b.type="button"; b.textContent=k.ad; b.dataset.i=i;
+      b.setAttribute("aria-controls","dumen-sahne-detay");
+      b.setAttribute("aria-expanded","false");
+      return b;
+    }));
+    shortcuts.hidden=false;
+  };
+  shortcutsCiz(gruplar[0]);
+  shortcuts.addEventListener("click", e => {
+    const b = e.target.closest("button[data-i]");
+    if (b) dumenDegistir.ac(Number(b.dataset.i), b);
+  });
+  wheelScene.addEventListener("qs-wheel-selection", e => {
+    Array.from(shortcuts.children).forEach((b,i)=>b.setAttribute("aria-expanded",String(i===e.detail)));
+  });
   kategoriler.addEventListener("click",e=>{
     const b=e.target.closest("button[data-wheel-group]");
     if(!b||b.getAttribute("aria-pressed")==="true")return;
     kategoriler.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    dumenDegistir(gruplar[Number(b.dataset.wheelGroup)]);
+    const group = gruplar[Number(b.dataset.wheelGroup)];
+    dumenDegistir(group);
+    shortcutsCiz(group);
   });
 
   // Yol haritası: zaman çizelgesi, ürüne göre süzme, kaydırınca beliren kartlar
-  const RENK = { tamam: "var(--n1)", sirada: "var(--n3)", plan: "var(--n2)" }, DURUM = { tamam: "Done", sirada: "Next", plan: "Planned" };
   const zaman = document.getElementById("zaman");
-  zaman.innerHTML = QSV.YOL.map(y => `<li class="${y.durum}" style="--c:${RENK[y.durum]}" data-urun="${y.urun}"><div class="z-kart"><div class="z-ust"><time>${y.tarih}</time><span>${y.urun}</span><b class="z-durum">${DURUM[y.durum]}</b></div><h3>${y.baslik}</h3><p>${y.metin}</p></div></li>`).join("");
+  document.getElementById("yol-filtre").hidden = false;
   const gozcu = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("gorundu"); gozcu.unobserve(e.target); } }), { threshold: .15 }) : null;
+  if (gozcu && !matchMedia("(prefers-reduced-motion: reduce)").matches) zaman.classList.add("qs-reveal");
   zaman.querySelectorAll("li").forEach((li, i) => { li.style.transitionDelay = (i % 4) * 70 + "ms"; gozcu ? gozcu.observe(li) : li.classList.add("gorundu"); });
   document.getElementById("yol-filtre").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;

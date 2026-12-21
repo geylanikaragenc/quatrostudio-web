@@ -120,14 +120,14 @@ K.hero=function(canvas){
  const up=()=>{drag=null;clearTimeout(up.t);up.t=setTimeout(()=>auto=true,4000)};canvas.addEventListener('pointerup',up);canvas.addEventListener('pointercancel',up);
  let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(canvas);
  const ro=new ResizeObserver(size);ro.observe(canvas);size();
- const tick=t=>{requestAnimationFrame(tick);if(!vis)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ let rafId=0;
+ const tick=t=>{rafId=requestAnimationFrame(tick);if(!vis||document.hidden)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;
   if(auto&&!RM)taz=.5+Math.sin(t*.00018)*.55;
   az+=(taz-az)*.06;el+=(tel-el)*.06;
   cam.position.set(tgt.x+R*Math.sin(az)*Math.cos(el),tgt.y+R*Math.sin(el)+.4,tgt.z+R*Math.cos(az)*Math.cos(el));cam.lookAt(tgt);
   if(!RM){p.userData.tex.offset.y-=dt*.35;p2.userData.tex.offset.y-=dt*.35}
   r.render(sc,cam)};
- requestAnimationFrame(tick);
- return {scene:sc};
+ return {scene:sc,setActive(on){if(on&&!rafId){last=0;rafId=requestAnimationFrame(tick)}else if(!on&&rafId){cancelAnimationFrame(rafId);rafId=0}}};
 };
 
 

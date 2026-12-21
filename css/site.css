@@ -140,3 +140,41 @@ html{scroll-padding-top:146px}.hero h1,.qs-page h1{overflow-wrap:anywhere;font-s
 @media(prefers-reduced-motion:reduce){.qs-products a:hover,.qs-gallery a:hover{transform:none}}
 
 .oyun[hidden],.zaman li[hidden]{display:none!important}.qs-page pre{white-space:pre-wrap;overflow-wrap:anywhere}.qs-page h1{overflow-wrap:anywhere}@media(max-width:365px){.ust .logo span{font-size:11px}.ust .in{padding-inline:10px}.ust .logo{gap:4px}}
+
+/* Markup-first site shell: scripts enhance the compact menu and ticker. */
+.ust [hidden],.qs-js-only[hidden]{display:none!important}
+@media(max-width:1140px){
+html:not(.qs-enhanced) .ust{position:relative}
+html:not(.qs-enhanced) .ust .nav{display:flex;position:static;flex:1 0 100%;margin:0;max-height:none;overflow:visible;flex-direction:row;gap:2px;padding:0;box-shadow:none;background:none}
+html:not(.qs-enhanced) .ust .nav a{padding:6px 8px}
+}
+@media(max-width:650px){
+html:not(.qs-enhanced) .ust .nav{grid-column:1/-1;grid-row:2}
+html:not(.qs-enhanced) .ust .dil{grid-column:2;grid-row:1}
+}
+.kunye{width:100%;table-layout:fixed;overflow-wrap:anywhere}
+.kunye th{width:36%}
+@media(max-width:420px){.kunye th,.kunye td{padding:.55rem .35rem}}
+.serit-dur{align-self:stretch;min-width:44px;padding:0 8px;border:0;border-right:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 12px Manrope,sans-serif;cursor:pointer}
+.serit-gorus{min-width:0}
+.serit.duraklatildi .serit-gorus{overflow-x:auto;mask-image:none}
+.serit.duraklatildi .serit-yol,.serit.duraklatildi .serit-etiket i{animation:none}
+.serit.duraklatildi .serit-set[aria-hidden],.serit.duraklatildi .serit-set>[aria-hidden]{display:none}
+.qs-wheel-shortcuts:not([hidden]){display:flex;flex-wrap:wrap;gap:.45rem;margin:.65rem 0}
+.qs-wheel-shortcuts button{min-height:44px;overflow-wrap:anywhere;padding:.4rem .75rem;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--card);font:600 .875rem Manrope,sans-serif;cursor:pointer}
+.qs-wheel-shortcuts button[aria-expanded=true]{border-color:var(--field);box-shadow:inset 0 0 0 1px var(--field)}
+.sahne.acik .ilke-pencere{visibility:visible}
+.sahne.acik .ilke-pencere h3:focus-visible{outline:2px solid var(--field);outline-offset:4px;border-radius:4px}
+.qs-demo-summary{display:grid;gap:.55rem;margin:.65rem 0;overflow-wrap:anywhere}
+.qs-demo-summary dt{color:var(--ink);font-weight:700;font-size:.86rem}
+.qs-demo-summary dd{margin:0;color:var(--mut);font-size:.9rem}
+.qs-demo-lang{display:block;font-size:.75em}
+.yol-filtre[hidden]{display:none!important}
+/* German compounds and translated legal labels must fit narrow screens. */
+main :is(h1,h2,h3){overflow-wrap:anywhere;hyphens:auto}
+@media(max-width:420px){.sayfa-bas h1{font-size:clamp(24px,8vw,32px)}}
+.serit-it[data-tone="n1"]{--k:var(--n1)}
+.serit-it[data-tone="n2"]{--k:var(--n2)}
+.serit-it[data-tone="n3"]{--k:var(--n3)}
+.serit-it[data-tone="n4"]{--k:var(--n4)}
+.qs-footer-intro{margin-top:12px}

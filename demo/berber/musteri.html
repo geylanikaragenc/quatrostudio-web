@@ -8,9 +8,8 @@
 <meta name="description" content="QuaTro Studios demo projesi: berber dükkanı için online randevu, giriş, randevu kodu ve demo ödeme.">
 <script src="ortak.js?v=20261218c"></script>
 <meta name="claude:search" content="QuaTro Berber müşteri sitesi: hizmet, usta, gün ve saat seçip online randevu alma; telefon ve 6 haneli kodla giriş; her randevuya tekil kod; kodla sorgulama ve iptal; demo online ödeme; takvime ekleme; aydınlık ve karanlık mod (beyaz-altın, siyah-altın). Sahip paneli ayrı sayfada (panel.html).">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts.css?v=1">
 <style>
 :root{color-scheme:light;--bg:#ffffff;--ink:#121212;--mut:#5e5a52;--ox:#121212;--ox2:#2a2722;--soft:#f8f6f1;--line:#e8e3d7;--acc:#c9a227;--accink:#121212;--acct:#8a6d12;--ok:#8a6d12;--card:#fff;--bad:#b3261e}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--ink:#f3eee2;--mut:#a9a294;--ox:#1d1b17;--ox2:#26231d;--soft:#151412;--line:#2b2824;--acc:#d4af37;--acct:#e3c25a;--ok:#e3c25a;--card:#171614;--bad:#ff9c94}
@@ -200,6 +199,7 @@ footer b{color:#d4af37;font-family:"Playfair Display",Georgia,serif;font-weight:
 .art{position:relative}
 .c3d{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .8s;touch-action:pan-y;cursor:grab;z-index:1}
 .c3d:active{cursor:grabbing}
+.load3d{position:absolute;z-index:3;right:12px;bottom:12px;min-height:44px;border:1px solid #d4af37;border-radius:999px;padding:0 14px;background:#121212;color:#f4d58d;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer}.load3d:disabled{cursor:default}
 .on3d>.c3d{opacity:1}.on3d>svg{visibility:hidden}
 .hint{position:absolute;z-index:2;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,0,0,.6);color:#fff;font-size:13px;padding:5px 12px;border-radius:999px;pointer-events:none;opacity:0;white-space:nowrap}
 .on3d>.hint{animation:hintIn .5s ease .4s forwards,hintOut .6s ease 5.5s forwards}
@@ -317,13 +317,15 @@ html.js .rv.vis{opacity:1;transform:none}
 .lb img{display:block;max-width:100%;max-height:84vh;border-radius:14px;margin:auto}
 .lb p{color:#fff;text-align:center;margin:10px 0 0}
 .lb button{position:fixed;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#121212;font-size:22px;cursor:pointer}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.intro{display:none}html.js .rv{opacity:1;transform:none}.prog{display:none}}
+@media(max-width:480px){html.js .rv.l,html.js .rv.r{transform:translateY(20px)}html.js .rv.vis{transform:none}.hd nav{flex-wrap:wrap;gap:0 4px}.hd nav a{padding:6px 7px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.intro{display:none}html.js .rv{opacity:1;transform:none!important}.prog{display:none}}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
 <div class="intro" id="intro" aria-hidden="true"><div class="ib"><div class="ip"><i></i></div><b>QuaTro Berber</b><small>Moda · Kadıköy</small></div></div>
 <script>try{if(sessionStorage.getItem('qb-intro'))document.getElementById('intro').remove();else sessionStorage.setItem('qb-intro','1')}catch(e){}</script>
+<a class="skip" href="#main">İçeriğe geç</a>
 <a class="skip" href="#randevu">Randevuya geç</a>
 <div class="prog" id="prog"></div>
 <header>
@@ -341,6 +343,7 @@ html.js .rv.vis{opacity:1;transform:none}
  </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="hero band" id="top">
  <div class="in">
   <div class="copy">
@@ -357,7 +360,7 @@ html.js .rv.vis{opacity:1;transform:none}
     <div><button class="qb" id="qbook"><b id="hnext">—</b><em>hemen al →</em></button><span id="hnextl">bugünkü ilk boş saat</span></div>
    </div>
   </div>
-  <div class="art"><canvas id="hero3d" class="c3d" aria-label="Döndürülebilir 3B berber salonu: deri koltuk, berber direkleri, ayna ve raflar"></canvas><span class="hint">Sürükleyip döndür</span>
+  <div class="art"><button class="load3d" id="load3d" type="button" hidden>3B salonu aç</button><canvas id="hero3d" aria-hidden="true" class="c3d" aria-label="Döndürülebilir 3B berber salonu: deri koltuk, berber direkleri, ayna ve raflar"></canvas><span class="hint">Sürükleyip döndür</span>
    <svg viewBox="0 0 600 520" role="img" aria-label="Akşam ışığında berber dükkanı vitrini, tabelası, çizgili tentesi ve dönen berber direği">
     <defs>
      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0b"/><stop offset="1" stop-color="#1c1a16"/></linearGradient>
@@ -494,9 +497,11 @@ html.js .rv.vis{opacity:1;transform:none}
  </div>
 </section>
 
+</main>
+
 <footer class="rv">
  <div class="in">
-  <div><b>QuaTro Berber</b><br>Kurgusal işletme · randevu sistemi demosu<div class="fl"><a href="panel.html">İşletme paneli</a><a href="index.html">Proje sayfası</a></div></div>
+  <div><b>QuaTro Berber</b><br>Kurgusal işletme · randevu sistemi demosu<div class="fl"><a href="panel.html">İşletme paneli</a><a href="./">Proje sayfası</a></div></div>
   <div>Pzt–Cmt 10:00–21:00 · Pazar kapalı<br>0 (216) 555 01 23</div>
   <div class="small" style="color:#cfc6c2">Demo tasarım · QuaTro Studios<br>Salon fotoğrafları: Unsplash</div>
  </div>
@@ -523,15 +528,28 @@ function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)re
 function quickBook(){const ds=days(7);for(const k of ds){const f=firstFree('any',k,40);if(f!=null){st={...blank(),svc:['kesim'],barber:'any',date:k,time:f,step:4};setView('book');renderAll();save();$('randevu').scrollIntoView({block:'start'});toast('Saç kesimi · '+fmtD(k,{weekday:'long'})+' '+hm(f)+' seçildi');return}}}
 /* 3B */
 const hx=c=>parseInt(c.slice(1),16);
-function load3D(){
- const add=(src,ok,bad)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=bad;document.body.appendChild(s)};
- const go=()=>add('scene.js?v=20261218b',init3D,()=>{});
- add('three.min.js',go,()=>add('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',go,()=>{}));
+const launch3D=$('load3d');
+const art3D=document.querySelector('.hero .art');
+let model=null;
+function set3D(on){
+ art3D.classList.toggle('on3d',on);
+ $('hero3d').setAttribute('aria-hidden',String(!on));
+ launch3D.setAttribute('aria-pressed',String(on));
+ model?.setActive(on);
+ launch3D.textContent=on?'3B salonu kapat':'3B salonu aç';
 }
-function init3D(){
- const K=window.K3D;if(!K)return;
- try{const tc=document.createElement('canvas');if(!(tc.getContext('webgl2')||tc.getContext('webgl')))return}catch(e){return}
- try{K.hero($('hero3d'));document.querySelector('.hero .art').classList.add('on3d')}catch(e){console.warn(e)}
+function load3D(){
+ if(model){set3D(!art3D.classList.contains('on3d'));return}
+ launch3D.disabled=true;launch3D.textContent='3B yükleniyor…';
+ const fail=()=>{launch3D.textContent='3B kullanılamıyor';launch3D.disabled=true};
+ try{
+  const test=document.createElement('canvas');
+  if(!(test.getContext('webgl2')||test.getContext('webgl'))){fail();return}
+ }catch(_){fail();return}
+ const add=(src,ok)=>{const script=document.createElement('script');script.src=src;script.onload=ok;script.onerror=fail;document.body.appendChild(script)};
+ add('three.min.js',()=>add('scene.js?v=20261221b',()=>{
+  try{model=window.K3D.hero($('hero3d'));launch3D.disabled=false;set3D(true)}catch(error){console.warn('3B salon açılamadı:',error);fail()}
+ }));
 }
 /* giriş */
 const UKEY='quatro-user-v1';
@@ -793,7 +811,7 @@ function motion(){
 const start=d=>{if(d&&d.st){st={...blank(),...d.st};cat=d.cat||cat;adate=d.adate||null;view=d.view||view}
  if(view!=='book'&&view!=='mine')view='book';if(st.done&&!st.done.pay)st=blank();
  if(user){st.name=st.name||user.name;st.tel=st.tel||user.tel;seedPast()}
- renderAll();setView(view);motion();setTimeout(load3D,300);
+ renderAll();setView(view);motion();launch3D.hidden=false;launch3D.setAttribute('aria-pressed','false');launch3D.addEventListener('click',load3D);
  if('IntersectionObserver'in window){const mio=new IntersectionObserver(es=>es.forEach(x=>$('mbar').classList.toggle('hide',x.isIntersecting)),{threshold:.15});mio.observe($('randevu'))}};
 H?.ready?H.ready(start):start(H?.data??{});
 setInterval(()=>{renderHours();if(view==='mine'&&user)renderAcct()},60000);

@@ -113,85 +113,110 @@ window.QSV = {
    }
   ],
   YOL: [
-   {
+  {
+    "statusKey": "cyber-web",
     "durum": "tamam",
     "tarih": "4 Ara 2026",
     "urun": "Cyber Simulator",
-    "baslik": "Tarayıcıda yayında",
-    "metin": "Oyunun tamamı ücretsiz, hesap gerektirmeden ve internetsiz oynanabiliyor."
-   },
-   {
+    "baslik": "Web’de yayında",
+    "metin": "Mesajlar, sosyal akış, galeri ve örnek mesajlarla güvenlik farkındalığı.",
+    "href": "quatro-surumler.html"
+  },
+  {
     "durum": "tamam",
     "tarih": "4 Ara 2026",
     "urun": "Cyber Simulator",
     "baslik": "Sürüm 1.1: gezilebilir şehir",
     "metin": "8 mekân, seçenekli konuşmalar, karakter sesleri ve oyun içi saat."
-   },
-   {
+  },
+  {
     "durum": "tamam",
     "tarih": "4 Ara 2026",
     "urun": "Cyber Simulator",
     "baslik": "15 karakter tam boy 3B",
     "metin": "Blender'da yeniden modellenen karakterler sahnelerde ayakta duruyor."
-   },
-   {
+  },
+  {
     "durum": "tamam",
     "tarih": "4 Ara 2026",
     "urun": "Cyber Simulator",
     "baslik": "Sürüm 1.2: oyun içi telefon",
     "metin": "Mesajlar, sosyal akış, galeri ve sahte SMS'lerle oltalama dersi."
-   },
-   {
+  },
+  {
+    "statusKey": "codlab-web",
     "durum": "tamam",
     "tarih": "6 Ara 2026",
     "urun": "CodLab",
-    "baslik": "QuaTro CodLab doğdu",
-    "metin": "SQL, HTML, CSS, Python, JavaScript ve C#; her alanda 5 seviye ve gerçek kod."
-   },
-   {
+    "baslik": "Web’de yayında",
+    "metin": "SQL, HTML, CSS, JavaScript, Python ve C# için beş seviyeli dersler ve kod alıştırmaları.",
+    "href": "codlab-surumler.html"
+  },
+  {
     "durum": "tamam",
     "tarih": "6 Ara 2026",
     "urun": "CodLab",
     "baslik": "Google ile giriş ve 3 dil",
     "metin": "Türkçe, İngilizce ve Almanca arayüz; misafir olarak ilk 3 ders ücretsiz."
-   },
-   {
+  },
+  {
     "durum": "tamam",
     "tarih": "15 Ara 2026",
     "urun": "Stüdyo",
     "baslik": "QuaTro Studios",
     "metin": "Her alana uygulama yapan stüdyo olarak yeni adımız ve yeni sitemiz."
-   },
-   {
+  },
+  {
+    "statusKey": "cyber-Google Play",
     "durum": "sirada",
     "tarih": "Sırada",
     "urun": "Cyber Simulator",
-    "baslik": "Google Play kapalı testi",
-    "metin": "Android sürümü kapalı teste giriyor, ardından herkese açık yayın."
-   },
-   {
+    "baslik": "Google Play: Kapalı test aşaması",
+    "metin": "Herkese açık test başvuru bağlantısı yok.",
+    "href": "quatro-surumler.html"
+  },
+  {
+    "statusKey": "cyber-Steam",
+    "durum": "plan",
+    "tarih": "Planlanıyor",
+    "urun": "Cyber Simulator",
+    "baslik": "Steam: Planlanıyor",
+    "metin": "Reklamsız masaüstü sürümü ve İngilizce dil desteği yol haritasında.",
+    "href": "quatro-surumler.html"
+  },
+  {
+    "statusKey": "codlab-Google Play",
     "durum": "sirada",
     "tarih": "Sırada",
     "urun": "CodLab",
-    "baslik": "CodLab Google Play'de",
-    "metin": "Mobil uygulama olarak mağazaya çıkış."
-   },
-   {
+    "baslik": "Google Play: Hazırlanıyor",
+    "metin": "Herkese açık mağaza bağlantısı yok.",
+    "href": "codlab-surumler.html"
+  },
+  {
+    "statusKey": "codlab-App Store",
+    "durum": "plan",
+    "tarih": "Planlanıyor",
+    "urun": "CodLab",
+    "baslik": "App Store: Planlanıyor",
+    "metin": "Herkese açık mağaza bağlantısı yok.",
+    "href": "codlab-surumler.html"
+  },
+  {
     "durum": "plan",
     "tarih": "Planlanıyor",
     "urun": "Cyber Simulator",
     "baslik": "Şehrin kalan 16 mekânı",
     "metin": "Haritanın geri kalanı ve yeni görevler."
-   },
-   {
-    "durum": "plan",
-    "tarih": "Planlanıyor",
-    "urun": "Cyber Simulator",
-    "baslik": "Steam ve İngilizce",
-    "metin": "Reklamsız tam sürüm bilgisayar oyunu ve İngilizce dil desteği."
-   },
-   {"durum": "tamam", "tarih": "Aralık 2026", "urun": "Stüdyo", "baslik": "quatrostudios.com", "metin": "Stüdyonun alan adı yayında."}
-  ],
+  },
+  {
+    "durum": "tamam",
+    "tarih": "Aralık 2026",
+    "urun": "Stüdyo",
+    "baslik": "quatrostudios.com",
+    "metin": "Stüdyonun alan adı yayında."
+  }
+],
   QUATRO: {
     sayilar: [["13", "farklı son"], ["19", "güvenlik konusu"], ["8", "mekân açık · 16 planlanıyor"], ["6", "mini oyun"], ["34", "başarım"], ["15", "3B karakter"]],
   },

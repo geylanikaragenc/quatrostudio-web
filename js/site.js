@@ -3,15 +3,15 @@
   const DIL = ["en", "de"].includes(document.documentElement.lang) ? document.documentElement.lang : "tr";
   const METIN = {
     tr: { sayfalar: ["Anasayfa", "Uygulamalar", "Hakkımızda", "Günlük", "Basın", "İletişim"], anasayfa: "QuaTro Studios anasayfa", menu: "Menü", anaMenu: "Ana menü", tema: "Tema", temalar: ["Cihaz teması", "Açık tema", "Koyu tema"], dil: "Dil",
-      duyuruEtiket: "Duyurular", blogRozet: "Günlükte yeni", duyurular: [["quatro.html", "Yeni oyun", "QuaTro Cyber Simulator çıktı, tarayıcıda ücretsiz oyna.", "n1"], ["codlab.html", "Web’de yayında", "QuaTro CodLab · Tarayıcıda dene", "n2"], ["quatro.html", "Yakında", "Cyber Simulator Android sürümü Google Play testinde.", "n3"]], tanim: "Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.",
+      duyuruEtiket: "Duyurular", blogRozet: "Günlükte yeni", duyurular: [["quatro-surumler.html","Web’de yayında","QuaTro Cyber Simulator","n1"],["codlab-surumler.html","Web’de yayında","QuaTro CodLab","n2"],["quatro-surumler.html","Google Play: Kapalı test aşaması","QuaTro Cyber Simulator","n3"]], tanim: "Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Her alan için kolay, güvenli ve işe yarayan uygulamalar.",
       uygulamalar: "Uygulamalar", tumu: "Tüm uygulamalar", studyo: "Stüdyo", hakkimizda: "Hakkımızda", gunluk: "Günlük", basin: "Basın kiti", iletisim: "İletişim", yasal: "Yasal", gizlilik: "Gizlilik", kosullar: "Kullanım koşulları", kunye: "Künye",
       telif: "© 2026 QuaTro Studios. Tüm hakları saklıdır.", kisiler: "Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye", kopyalandi: "Kopyalandı", kopyalanamadi: "Kopyalanamadı, metni elle seç", kapat: "Kapat", imza: "Maestro ve Quax" },
     en: { sayfalar: ["Home", "Apps", "About", "Journal", "Press", "Contact"], anasayfa: "QuaTro Studios home", menu: "Menu", anaMenu: "Main menu", tema: "Theme", temalar: ["Device theme", "Light theme", "Dark theme"], dil: "Language",
-      duyuruEtiket: "News", blogRozet: "New in the Journal", duyurular: [["quatro.html", "New game", "QuaTro Cyber Simulator is out, play it free in your browser.", "n1"], ["codlab.html", "Live on the web", "QuaTro CodLab · Try in browser", "n2"], ["quatro.html", "Coming soon", "The Cyber Simulator Android version is in Google Play testing.", "n3"]], tanim: "A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.",
+      duyuruEtiket: "News", blogRozet: "New in the Journal", duyurular: [["quatro-surumler.html","Live on the web","QuaTro Cyber Simulator","n1"],["codlab-surumler.html","Live on the web","QuaTro CodLab","n2"],["quatro-surumler.html","Google Play: Closed testing stage","QuaTro Cyber Simulator","n3"]], tanim: "A two-person independent app studio from Turkey. Easy, secure and useful apps for every field.",
       uygulamalar: "Apps", tumu: "All apps", studyo: "Studio", hakkimizda: "About us", gunluk: "Journal", basin: "Press kit", iletisim: "Contact", yasal: "Legal", gizlilik: "Privacy", kosullar: "Terms of use", kunye: "Legal notice",
       telif: "© 2026 QuaTro Studios. All rights reserved.", kisiler: "Geylani Karagenç and Yusuf Muammer Yıldız · Turkey", kopyalandi: "Copied", kopyalanamadi: "Could not copy, please select the text manually", kapat: "Close", imza: "Maestro and Quax" },
     de: { sayfalar: ["Start", "Apps", "Über uns", "Tagebuch", "Presse", "Kontakt"], anasayfa: "QuaTro Studios Startseite", menu: "Menü", anaMenu: "Hauptmenü", tema: "Design", temalar: ["Gerätedesign", "Helles Design", "Dunkles Design"], dil: "Sprache",
-      duyuruEtiket: "Neuigkeiten", blogRozet: "Neu im Tagebuch", duyurular: [["quatro.html", "Neues Spiel", "QuaTro Cyber Simulator ist da, spiel es kostenlos im Browser.", "n1"], ["codlab.html", "Im Web verfügbar", "QuaTro CodLab · Im Browser testen", "n2"], ["quatro.html", "Bald", "Die Android-Version von Cyber Simulator ist im Google-Play-Test.", "n3"]], tanim: "Ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich.",
+      duyuruEtiket: "Neuigkeiten", blogRozet: "Neu im Tagebuch", duyurular: [["quatro-surumler.html","Im Web verfügbar","QuaTro Cyber Simulator","n1"],["codlab-surumler.html","Im Web verfügbar","QuaTro CodLab","n2"],["quatro-surumler.html","Google Play: Geschlossene Testphase","QuaTro Cyber Simulator","n3"]], tanim: "Ein unabhängiges App-Studio mit zwei Personen aus der Türkei. Einfache, sichere und nützliche Apps für jeden Bereich.",
       uygulamalar: "Apps", tumu: "Alle Apps", studyo: "Studio", hakkimizda: "Über uns", gunluk: "Tagebuch", basin: "Pressekit", iletisim: "Kontakt", yasal: "Rechtliches", gizlilik: "Datenschutz", kosullar: "Nutzungsbedingungen", kunye: "Impressum",
       telif: "© 2026 QuaTro Studios. Alle Rechte vorbehalten.", kisiler: "Geylani Karagenç und Yusuf Muammer Yıldız · Türkei", kopyalandi: "Kopiert", kopyalanamadi: "Kopieren fehlgeschlagen, bitte Text manuell auswählen", kapat: "Schließen", imza: "Maestro und Quax" },
   }[DIL];
@@ -34,68 +34,54 @@
   };
   temaUygula(temaAl());
 
-  const ust = document.createElement("header");
-  ust.className = "ust";
-  ust.innerHTML = `<div class="in"><a class="logo" href="index.html" aria-label="${METIN.anasayfa}">${Q}<span>QuaTro Studios</span></a>
-    <button class="menu-ac" aria-expanded="false" aria-controls="nav">${METIN.menu}</button>
-    <nav class="nav" id="nav" aria-label="${METIN.anaMenu}">${SAYFALAR.map(([h, a]) => `<a href="${h}"${h === burasi ? ' aria-current="page"' : ""}>${a}</a>`).join("")}</nav>
-    <div class="dil" role="group" aria-label="${METIN.dil}">${[["tr", "TR", "Türkçe"], ["en", "EN", "English"], ["de", "DE", "Deutsch"]].map(([d, k, a]) => `<a href="${(DIL === "tr" ? "" : "../") + (d === "tr" ? "" : d + "/") + burasi}" hreflang="${d}" lang="${d}" title="${a}"${d === DIL ? ' aria-current="true"' : ""}>${k}</a>`).join("")}</div>
-    <div class="tema" role="group" aria-label="${METIN.tema}">${[["sistem", METIN.temalar[0]], ["acik", METIN.temalar[1]], ["koyu", METIN.temalar[2]]].map(([t, a]) => `<button data-t="${t}" aria-label="${a}" title="${a}">${IKON[t]}</button>`).join("")}</div></div>
-    <div class="serit" role="region" aria-label="${METIN.duyuruEtiket}"><span class="serit-etiket"><i aria-hidden="true"></i><span>${METIN.duyuruEtiket}</span></span><div class="serit-gorus" tabindex="0"><div class="serit-yol"></div></div></div>`;
-  document.body.prepend(ust);
-  temaUygula(temaAl());
-  ust.querySelectorAll(".tema button").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("qs-tema", b.dataset.t); } catch (e) {} temaUygula(b.dataset.t); }));
-  // Duyuru şeridi: menünün altında sürekli kayan haber satırı. Günlük'teki en yeni iki yazı kendiliğinden eklenir,
-  // diğer duyurular METIN.duyurular listesinden gelir. Üstüne gelince ya da odaklanınca durur.
-  const seritYol = ust.querySelector(".serit-yol"), seritGorus = ust.querySelector(".serit-gorus");
-  const seritKacis = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  const seritKur = () => {
-    const blog = ((window.QSV && QSV.GUNLUK) || []).slice(0, 2).map(y => ["gunluk.html#" + encodeURIComponent(y.id), METIN.blogRozet, y.baslik, "n2", y.id]);
-    const bir = blog.concat(METIN.duyurular).map(([h, r, m, k, y]) => `<a class="serit-it" href="${h}"${y ? ` data-yazi="${seritKacis(y)}"` : ""} style="--k:var(--${k})"><b>${seritKacis(r)}</b>${seritKacis(m)}</a>`).join("");
-    seritYol.innerHTML = `<div class="serit-set">${bir}</div>`;
-    const gen = seritYol.firstChild.scrollWidth || 1;
-    const tekrar = Math.max(1, Math.ceil((seritGorus.clientWidth || 800) / gen));
-    const set = `<div class="serit-set">${bir.repeat(tekrar)}</div>`;
-    seritYol.innerHTML = set + set.replace('class="serit-set"', 'class="serit-set" aria-hidden="true"');
-    seritYol.querySelectorAll(".serit-set[aria-hidden] a").forEach(a => a.setAttribute("tabindex", "-1"));
-    seritYol.style.setProperty("--serit-sure", Math.max(30, (gen * tekrar) / 40) + "s");
-  };
-  seritKur();
-  document.addEventListener("DOMContentLoaded", seritKur);
-  addEventListener("resize", () => { clearTimeout(seritKur.z); seritKur.z = setTimeout(seritKur, 250); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(seritKur);
+  const ust = document.querySelector("header.ust");
   const ac = ust.querySelector(".menu-ac"), nav = ust.querySelector(".nav");
-  ac.addEventListener("click", () => { const a = nav.classList.toggle("acik"); ac.setAttribute("aria-expanded", String(a)); });
-
-  const alt = document.createElement("footer");
-  alt.className = "alt";
-  alt.innerHTML = `<div class="in">
-    <div><a class="logo" href="index.html">${Q}<span>QuaTro Studios</span></a><p class="mut kucuk" style="margin-top:12px">${METIN.tanim}</p></div>
-    <div><h4>${METIN.uygulamalar}</h4><ul><li><a href="quatro.html">QuaTro Cyber Simulator</a></li><li><a href="codlab.html">QuaTro CodLab</a></li><li><a href="oyunlar.html">${METIN.tumu}</a></li></ul></div>
-    <div><h4>${METIN.studyo}</h4><ul><li><a href="hakkimizda.html">${METIN.hakkimizda}</a></li><li><a href="gunluk.html">${METIN.gunluk}</a></li><li><a href="basin.html">${METIN.basin}</a></li><li><a href="iletisim.html">${METIN.iletisim}</a></li></ul></div>
-    <div><h4>${METIN.yasal}</h4><ul><li><a href="gizlilik.html">${METIN.gizlilik}</a></li><li><a href="kosullar.html">${METIN.kosullar}</a></li><li><a href="kosullar.html#kunye">${METIN.kunye}</a></li></ul></div></div>
-    <div class="telif"><span>${METIN.telif}</span><span>${METIN.kisiler}</span></div>`;
-  document.body.append(alt);
-  const support = document.createElement("a");
-  support.href = "destek.html";
-  support.textContent = {tr:"Destek ve sürümler",en:"Support & releases",de:"Hilfe und Versionen"}[DIL];
-  alt.querySelector("ul").appendChild(document.createElement("li")).append(support);
-  ac.setAttribute("aria-label", METIN.menu);
+  document.documentElement.classList.add("qs-enhanced");
+  [ac, ust.querySelector(".tema"), ust.querySelector(".serit")].forEach(el => { el.hidden = false; });
+  temaUygula(temaAl());
+  ust.querySelectorAll(".tema button").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("qs-tema", b.dataset.t); } catch {} temaUygula(b.dataset.t); }));
   document.addEventListener("keydown", event => {
     if (event.key === "Escape" && nav.classList.contains("acik")) { ac.click(); ac.focus(); }
   });
   document.addEventListener("click", event => {
-    if(nav.classList.contains("acik") && !ust.contains(event.target)) ac.click();
+    if (nav.classList.contains("acik") && !ust.contains(event.target)) ac.click();
   });
-  const heading=document.querySelector('h1');
-  if(heading){
-    const skip=document.createElement("a");
-    skip.className="qs-skip";
-    heading.id=heading.id||"qs-content"; heading.tabIndex=-1;
-    skip.href="#"+heading.id;
-    skip.textContent={tr:"İçeriğe geç",en:"Skip to content",de:"Zum Inhalt"}[DIL];
-    document.body.prepend(skip);
+  const seritYol = ust.querySelector(".serit-yol"), seritGorus = ust.querySelector(".serit-gorus");
+  const seritKacis = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const seritKur = () => {
+    const blog = ((window.QSV && QSV.GUNLUK) || []).slice(0, 2).map(y => ["gunluk.html#" + encodeURIComponent(y.id), METIN.blogRozet, y.baslik, "n2", y.id]);
+    const bir = blog.concat(METIN.duyurular).map(([h, r, m, k, y]) => `<a class="serit-it" href="${h}"${y ? ` data-yazi="${seritKacis(y)}"` : ""} data-tone="${k}"><b>${seritKacis(r)}</b>${seritKacis(m)}</a>`).join("");
+    seritYol.innerHTML = `<div class="serit-set">${bir}</div>`;
+    const gen = seritYol.firstChild.scrollWidth || 1;
+    const tekrar = Math.max(1, Math.ceil((seritGorus.clientWidth || 800) / gen));
+    const set = `<div class="serit-set">${bir + bir.repeat(tekrar - 1).replaceAll("<a ", '<a tabindex="-1" aria-hidden="true" ')}</div>`;
+    seritYol.innerHTML = set + set.replace('class="serit-set"', 'class="serit-set" aria-hidden="true"');
+    seritYol.querySelectorAll(".serit-set[aria-hidden] a").forEach(a => a.setAttribute("tabindex", "-1"));
+    seritYol.style.setProperty("--serit-sure", Math.max(30, (gen * tekrar) / 40) + "s");
+  };
+  const pause = ust.querySelector(".serit-dur");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const labels = {tr:["Duraklat","Oynat"],en:["Pause","Play"],de:["Pausieren","Abspielen"]}[DIL];
+  let hold;
+  try { const value = sessionStorage.getItem("qs-ticker-paused"); if (value !== null) hold = value === "1"; } catch {}
+  function applyPause() {
+    const active = hold ?? motion.matches;
+    ust.querySelector(".serit").classList.toggle("duraklatildi", active);
+    pause.dataset.paused = String(active);
+    pause.textContent = labels[active ? 1 : 0];
   }
+  applyPause();
+  motion.addEventListener("change", applyPause);
+  pause.addEventListener("click", () => {
+    hold = pause.dataset.paused !== "true";
+    try { sessionStorage.setItem("qs-ticker-paused", hold ? "1" : "0"); } catch {}
+    applyPause();
+  });
+  seritKur();
+  document.addEventListener("DOMContentLoaded", seritKur);
+  addEventListener("resize", () => { clearTimeout(seritKur.z); seritKur.z = setTimeout(seritKur, 250); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(seritKur);
+  ac.addEventListener("click", () => { const a = nav.classList.toggle("acik"); ac.setAttribute("aria-expanded", String(a)); });
 
   // Kopyala düğmeleri: data-kopyala="#hedef" ya da data-metin="..."
   const bildirim = document.createElement("div");
