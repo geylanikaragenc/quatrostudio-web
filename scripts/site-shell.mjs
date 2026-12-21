@@ -32,6 +32,7 @@ for(const DIL of ["tr","en","de"]){
  const METIN=LABELS[DIL], EXTRA=extras[DIL];
  const SAYFALAR=["","oyunlar.html","hakkimizda.html","gunluk.html","basin.html","iletisim.html"].map((h,i)=>[h,METIN.sayfalar[i]]);
  for(const burasi of fs.readdirSync(folder).filter(f=>f.endsWith(".html"))){
+  if(DIL==="tr" && burasi==="404.html") continue; // Standalone multilingual fallback for GitHub Pages
   const file=path.join(folder,burasi);
   let source=fs.readFileSync(file,"utf8");
   const route=burasi==="index.html"?"":burasi;

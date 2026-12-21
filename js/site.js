@@ -94,59 +94,116 @@
     try { await navigator.clipboard.writeText(metin.trim()); qsBildir(METIN.kopyalandi); } catch (err) { qsBildir(METIN.kopyalanamadi); }
   });
 
-  // Günlük yazısı penceresi: arka plan kararır, yazı tıklanan karttan ekranın ortasına büyüyerek gelir
+  // Günlük modalı: görsel geçişi koru, klavye ve yardımcı teknoloji odağını içeride tut.
   const kacis = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-  let acikPencere = null, oncekiOdak = null;
+  const odaklanabilir = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]';
+  let acikPencere = null;
+  const yaziyiBul = id => (window.QSV?.GUNLUK || []).find(x => x.id === id);
+  const kaynagiBul = id => [...document.querySelectorAll("main [data-yazi]"), ...document.querySelectorAll(".serit-it[data-yazi]")]
+    .find(a => a.dataset.yazi === id && !a.closest("[aria-hidden=true]") && a.tabIndex >= 0);
+  function adrestekiYazi() {
+    if (history.state?.qsYazi) return history.state.qsYazi;
+    if (burasi !== "gunluk.html") return "";
+    try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; }
+  }
   window.qsYaziAc = (id, kaynak) => {
-    const y = (window.QSV && QSV.GUNLUK || []).find(x => x.id === id); if (!y) return;
-    if (acikPencere) return;
-    oncekiOdak = kaynak || document.activeElement;
+    if (acikPencere) return false;
+    const y = yaziyiBul(id); if (!y) return false;
     const p = document.createElement("div");
-    p.className = "yazi-perde"; p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "yazi-baslik");
-    p.innerHTML = `<article class="yazi-kutu" tabindex="-1"><button class="yazi-kapat" aria-label="${METIN.kapat}">×</button>
+    p.className = "yazi-perde";
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-modal", "true"); p.setAttribute("aria-labelledby", "yazi-baslik");
+    p.innerHTML = `<article class="yazi-kutu"><button type="button" class="yazi-kapat" aria-label="${METIN.kapat}">×</button>
       <div class="yazi-ust"><time>${kacis(y.tarih)}${y.saat ? " · " + kacis(y.saat) : ""}</time><span class="etiket">${kacis(y.etiket)}</span></div>
-      <h2 id="yazi-baslik">${kacis(y.baslik)}</h2>${y.metin.map(m => `<p>${kacis(m)}</p>`).join("")}
+      <h2 id="yazi-baslik" tabindex="-1">${kacis(y.baslik)}</h2>${y.metin.map(m => `<p>${kacis(m)}</p>`).join("")}
       <p class="yazi-imza">${METIN.imza}</p></article>`;
-    const kutu = p.querySelector(".yazi-kutu");
-    if (kaynak) { const r = kaynak.getBoundingClientRect(); kutu.style.setProperty("--x", (r.left + r.width / 2 - innerWidth / 2) + "px"); kutu.style.setProperty("--y", (r.top + r.height / 2 - innerHeight / 2) + "px"); }
-    document.body.append(p); document.documentElement.classList.add("kilitli");
-    requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add("acik")));
-    kutu.focus(); acikPencere = p;
-    p.addEventListener("click", e => { if (e.target === p || e.target.closest(".yazi-kapat")) qsYaziKapat(); });
+    const kutu = p.querySelector(".yazi-kutu"), baslik = p.querySelector("h2");
+    if (kaynak) {
+      const r = kaynak.getBoundingClientRect();
+      kutu.style.setProperty("--x", (r.left + r.width / 2 - innerWidth / 2) + "px");
+      kutu.style.setProperty("--y", (r.top + r.height / 2 - innerHeight / 2) + "px");
+    }
+    const onceki = kaynak || document.activeElement;
+    const arka = [...document.body.children].filter(el => !["SCRIPT", "STYLE", "TEMPLATE"].includes(el.tagName))
+      .map(el => [el, el.getAttribute("inert"), el.getAttribute("aria-hidden")]);
+    acikPencere = { p, baslik, arka, onceki, id, bekliyor: false };
+    document.body.append(p);
+    document.documentElement.classList.add("kilitli");
+    baslik.focus({ preventScroll: true });
+    arka.forEach(([el]) => { el.setAttribute("inert", ""); el.setAttribute("aria-hidden", "true"); });
+    if (motion.matches) {
+      p.style.transition = kutu.style.transition = "none";
+      p.classList.add("acik");
+    } else {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (acikPencere?.p === p) p.classList.add("acik");
+      }));
+    }
+    p.addEventListener("click", e => { if (e.target === p || e.target.closest(".yazi-kapat")) window.qsYaziKapat(); });
+    return true;
   };
   function pencereyiGizle() {
-    const p = acikPencere; if (!p) return; acikPencere = null;
-    p.inert = true;
-    p.removeAttribute("role");
+    if (!acikPencere) return;
+    const { p, arka, onceki } = acikPencere;
+    acikPencere = null;
+    p.setAttribute("inert", "");
+    p.removeAttribute("role"); p.removeAttribute("aria-modal"); p.removeAttribute("aria-labelledby");
     p.querySelector("h2").removeAttribute("id");
-    p.classList.remove("acik"); p.classList.add("kapaniyor");
+    arka.forEach(([el, inert, gizli]) => {
+      if (inert === null) el.removeAttribute("inert"); else el.setAttribute("inert", inert);
+      if (gizli === null) el.removeAttribute("aria-hidden"); else el.setAttribute("aria-hidden", gizli);
+    });
     document.documentElement.classList.remove("kilitli");
+    const hedef = onceki?.isConnected && onceki !== document.body && !onceki.closest("[inert]")
+      ? onceki : document.getElementById("qs-content");
+    hedef?.focus({ preventScroll: true });
+    // If a filtering/rerendering action removed the trigger, focus returns to main.
+    if (document.activeElement === document.body) document.getElementById("qs-content")?.focus({ preventScroll: true });
+    if (motion.matches) { p.remove(); return; }
+    p.setAttribute("aria-hidden", "true");
+    p.classList.remove("acik"); p.classList.add("kapaniyor");
     setTimeout(() => p.remove(), 320);
-    if (oncekiOdak?.isConnected) oncekiOdak.focus({ preventScroll:true });
   }
   window.qsYaziKapat = () => {
-    if (!acikPencere) return;
-    if (history.state?.qsYazi) { history.back(); return; }
+    if (!acikPencere || acikPencere.bekliyor) return;
+    if (history.state?.qsYazi === acikPencere.id) {
+      acikPencere.bekliyor = true;
+      history.back();
+      return;
+    }
     // Doğrudan paylaşılan bağlantının önceki sayfasına dönmeden listeyi göster.
-    history.replaceState(history.state, "", location.pathname + location.search);
+    if (adrestekiYazi() === acikPencere.id) history.replaceState(history.state, "", location.pathname + location.search);
     pencereyiGizle();
   };
-  window.addEventListener("popstate", e => {
+  function adresiUygula() {
+    const id = adrestekiYazi();
+    if (acikPencere?.id === id) return;
     pencereyiGizle();
-    const id = e.state?.qsYazi;
-    if (!id) return;
-    const kaynak = Array.from(document.querySelectorAll("[data-yazi]")).find(a => a.dataset.yazi === id);
-    qsYaziAc(id, kaynak);
-  });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && acikPencere) qsYaziKapat(); });
+    if (id) window.qsYaziAc(id, kaynagiBul(id));
+  }
+  addEventListener("popstate", adresiUygula);
+  addEventListener("hashchange", adresiUygula);
+  document.addEventListener("focusin", e => {
+    if (acikPencere && !acikPencere.p.contains(e.target)) acikPencere.baslik.focus({ preventScroll: true });
+  }, true);
+  document.addEventListener("keydown", e => {
+    if (!acikPencere) return;
+    if (e.key === "Escape") { e.preventDefault(); e.stopImmediatePropagation(); window.qsYaziKapat(); }
+    if (e.key !== "Tab") return;
+    const { p, baslik } = acikPencere;
+    const aday = [...p.querySelectorAll(odaklanabilir)].filter(el => el.tabIndex >= 0 && el.getClientRects().length && !el.closest("[hidden], [inert]"));
+    const i = aday.indexOf(document.activeElement);
+    if (i < 0 || (e.shiftKey ? i === 0 : i === aday.length - 1)) {
+      e.preventDefault();
+      (aday[e.shiftKey ? aday.length - 1 : 0] || baslik).focus({ preventScroll: true });
+    }
+  }, true);
   document.addEventListener("click", e => {
     const a = e.target.closest("[data-yazi]");
-    if (!a || !window.QSV || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    e.preventDefault();
-    if (acikPencere) return;
+    if (!a || !window.QSV || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const id = a.dataset.yazi;
-    qsYaziAc(id, a);
-    if (acikPencere) history.pushState({qsYazi:id}, "", "#" + encodeURIComponent(id));
+    if (!yaziyiBul(id)) return;
+    e.preventDefault();
+    if (window.qsYaziAc(id, a)) history.pushState({ ...history.state, qsYazi: id }, "", "#" + encodeURIComponent(id));
   });
   window.QS = { OYUN_ADRESI, Q, DIL, METIN };
   document.querySelectorAll("[data-oyun]").forEach(a => a.href = OYUN_ADRESI);

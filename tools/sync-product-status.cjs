@@ -55,13 +55,15 @@ const releasePage = (lang,id) => {
 ${links}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="QuaTro Studios">
+<meta property="og:locale" content="${{tr:"tr_TR",en:"en_US",de:"de_DE"}[lang]}">
+${langs.filter(code=>code!==lang).map(code=>'<meta property="og:locale:alternate" content="'+{tr:"tr_TR",en:"en_US",de:"de_DE"}[code]+'">').join("\n")}
 <meta property="og:title" content="${esc(name)}">
 <meta property="og:description" content="${esc(t.about)}">
 <meta property="og:url" content="${url(lang)}">
 <meta property="og:image" content="https://quatrostudios.com/img/og.png">
 <link rel="icon" href="/img/favicon.png">
 <link rel="stylesheet" href="/css/fontlar.css">
-<link rel="stylesheet" href="/css/site.css?v=261221a">
+<link rel="stylesheet" href="/css/site.css?v=261221b">
 </head>
 <body>
 <!-- generated: node tools/sync-product-status.cjs -->
@@ -79,7 +81,7 @@ ${p.channels.map(ch => '<li><strong>'+esc(statusText(lang,ch))+'</strong>'+(ch.d
 <section><h2>${esc(t.notes)}</h2>
 ${p.notes[lang].map(([head,copy])=>'<article><h3>'+esc(head)+'</h3><p>'+esc(copy)+'</p></article>').join('\n')}
 </section></div></main>
-<script src="/js/site.js?v=261221a"></script>
+<script src="/js/site.js?v=261221b"></script>
 <script src="/js/veri${lang === "tr" ? "" : "."+lang}.js?v=261221a"></script>
 </body></html>
 `;

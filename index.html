@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--son:bas-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-unNCUNCht3BROrsR8QzeEfNRatOO70kRy+qolmVsVKs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-tJjDQ4P83A4O8/CVLGK5hEDGqQE6Md9SbxzW0PcO8mU=' 'sha256-5soo9fqcO/kKNRTk92u5CfW25eBchri6B5zGEN2S3GQ='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://quatrostudios.com/">
@@ -30,7 +30,7 @@
 <meta name="description" content="QuaTro Studios: Türkiye'den iki kişilik bağımsız uygulama stüdyosu. Eğitimden oyuna her alan için kolay, güvenli ve işe yarayan uygulamalar.">
 <link rel="icon" href="img/favicon.png">
 <link rel="stylesheet" href="css/fontlar.css">
-<link rel="stylesheet" href="css/site.css?v=261221a">
+<link rel="stylesheet" href="css/site.css?v=261221b">
 <script>try{const t=localStorage.getItem("qs-tema");if(t&&t!=="sistem")document.documentElement.dataset.theme=t==="koyu"?"dark":"light"}catch(e){}</script>
 </head>
 <body>
@@ -104,7 +104,7 @@
   <div class="eylem"><a class="btn dolu" href="#oyunlar">Uygulamalarımızı gör</a><a class="btn" href="iletisim.html">Bize ulaş</a></div>
 </div><div class="qs-products"><a href="https://geylanikaragenc.com/quatro-web/"><img width="200" height="350" src="img/ss/harita.webp" alt=""><strong>Cyber Simulator</strong><span>Ücretsiz oyna ↗</span></a><a href="https://geylanikaragenc.com/codlab/"><img width="200" height="350" src="img/codlab/ogren.webp" alt=""><strong>CodLab</strong><span>Tarayıcıda dene ↗</span></a></div></div>
   <div class="sahne buyutec" id="sahne">
-    <svg class="sema" viewBox="0 0 400 400" role="img" aria-label="QuaTro Studios logosu: dört düğümlü Q; her düğüm bir ilke">
+    <svg class="sema" viewBox="0 0 400 400" role="group" aria-label="QuaTro Studios logosu: dört düğümlü Q; her düğüm bir ilke">
       <defs>
         <linearGradient id="q-halka" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7d93ff"/><stop offset=".45" stop-color="#2a43ff"/><stop offset="1" stop-color="#0c1a8f"/></linearGradient>
         <linearGradient id="q-sap" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a63ff"/><stop offset="1" stop-color="#0a157a"/></linearGradient>
@@ -235,7 +235,7 @@
     <div><h4>Yasal</h4><ul><li><a href="/gizlilik.html">Gizlilik</a></li><li><a href="/kosullar.html">Kullanım koşulları</a></li><li><a href="/kosullar.html#kunye">Künye</a></li></ul></div></div>
     <div class="telif"><span>© 2026 QuaTro Studios. Tüm hakları saklıdır.</span><span>Geylani Karagenç ve Yusuf Muammer Yıldız · Türkiye</span></div></footer>
 <!-- qs-footer:end -->
-<script src="js/site.js?v=261221a"></script>
+<script src="js/site.js?v=261221b"></script>
 <script src="js/veri.js?v=261221a"></script>
 <script>
 {
@@ -276,7 +276,7 @@
       [[".isin-a", pt], [".isin-b", pb]].forEach(([q, yy]) => { const l = sahne.querySelector(q); l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", px); l.setAttribute("y2", yy); });
     };
     const izle = () => { const bas = performance.now(); cancelAnimationFrame(iz); const adim = t => { isinCiz(); if (t - bas < 1700) iz = requestAnimationFrame(adim); }; iz = requestAnimationFrame(adim); };
-    const ac = (i, kaynak = dugumler[i]) => {
+    const ac = (i, kaynak = dugumler[i], fokus = true) => {
       if (etkinBuyutec && etkinBuyutec !== kapat) etkinBuyutec(false);
       etkinBuyutec = kapat;
       const k = OGE[i]; secili = i;
@@ -293,7 +293,7 @@
       baslik.id = panelId + "-baslik";
       pen.setAttribute("aria-labelledby", baslik.id);
       sahne.classList.add("acik"); izle();
-      fokusIzi = requestAnimationFrame(() => { if (secili === i) baslik.focus(); });
+      if (fokus) fokusIzi = requestAnimationFrame(() => { if (secili === i) baslik.focus(); });
     };
     const kapat = (fokus = true) => {
       if (secili < 0) return;
@@ -325,6 +325,7 @@
       dugumler.forEach(d => { d.setAttribute("aria-controls", panelId); d.setAttribute("aria-expanded", "false"); });
     };
     degistir.ac = ac;
+    degistir.kapat = kapat;
     return degistir;
   };
   buyutec(document.getElementById("sahne"), document.getElementById("dugumler"), ILKE,
@@ -369,22 +370,64 @@
     }));
     shortcuts.hidden=false;
   };
+  // Stable links are based on product IDs, not displayed names or language.
+  const wheelBase = "#oyunlar", wheelRoutes = new Map();
+  const productPaths = new Map([["berber","berber"],["quatro.html","cyber-simulator"],
+    ["codlab.html","codlab"],["iletisim.html","next-app"],["crm","crm"],
+    ["call-billing","call-billing"],["consulting-site","consulting-site"],["one-page-site","one-page-site"],
+    ["football-predictor","football-predictor"],["game-forum","game-forum"],
+    ["logo-concepts","logo-concepts"],["db-audit","db-audit"]]);
+  const wheelHashes = gruplar.map((items, group) => items.map((item, index) => {
+    const parts = new URL(item.dugme[1], location.href).pathname.split("/").filter(Boolean);
+    const marker = parts.indexOf("demos");
+    const key = marker >= 0 ? parts[marker+1] : parts.includes("berber") ? "berber" : parts.at(-1);
+    const slug = productPaths.get(key);
+    if (!slug) return null;
+    const hash = wheelBase + "/" + slug;
+    wheelRoutes.set(hash, {group,index});
+    return hash;
+  }));
+  let wheelGroup = 0, wheelIndex = -1, wheelRouting = false;
   shortcutsCiz(gruplar[0]);
+  const showWheelGroup = group => {
+    if (wheelGroup === group) return;
+    dumenDegistir(gruplar[group]);
+    wheelGroup = group;
+    kategoriler.querySelectorAll("[data-wheel-group]").forEach(x =>
+      x.setAttribute("aria-pressed",String(Number(x.dataset.wheelGroup)===group)));
+    shortcutsCiz(gruplar[group]);
+  };
   shortcuts.addEventListener("click", e => {
     const b = e.target.closest("button[data-i]");
     if (b) dumenDegistir.ac(Number(b.dataset.i), b);
   });
   wheelScene.addEventListener("qs-wheel-selection", e => {
-    Array.from(shortcuts.children).forEach((b,i)=>b.setAttribute("aria-expanded",String(i===e.detail)));
+    wheelIndex = e.detail;
+    Array.from(shortcuts.children).forEach((b,i)=>b.setAttribute("aria-expanded",String(i===wheelIndex)));
+    if (wheelRouting) return;
+    const hash = wheelIndex < 0 ? (wheelRoutes.has(location.hash) ? wheelBase : null) : wheelHashes[wheelGroup][wheelIndex];
+    if (hash && location.hash !== hash) history.pushState(null,"",hash);
   });
   kategoriler.addEventListener("click",e=>{
     const b=e.target.closest("button[data-wheel-group]");
-    if(!b||b.getAttribute("aria-pressed")==="true")return;
-    kategoriler.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-    const group = gruplar[Number(b.dataset.wheelGroup)];
-    dumenDegistir(group);
-    shortcutsCiz(group);
+    if(b)showWheelGroup(Number(b.dataset.wheelGroup));
   });
+  const syncWheelHash = (initial = false) => {
+    const route = wheelRoutes.get(location.hash);
+    if (route?.group === wheelGroup && route.index === wheelIndex) return;
+    const focusInPanel = wheelScene.querySelector(".ilke-pencere").contains(document.activeElement);
+    wheelRouting = true;
+    try {
+      if (route) {
+        showWheelGroup(route.group);
+        dumenDegistir.ac(route.index, shortcuts.children[route.index], focusInPanel);
+        if (initial) document.getElementById("oyunlar").scrollIntoView({behavior:"instant"});
+      } else dumenDegistir.kapat(focusInPanel);
+    } finally { wheelRouting = false; }
+  };
+  addEventListener("popstate", () => syncWheelHash());
+  addEventListener("hashchange", () => syncWheelHash());
+  syncWheelHash(true);
 
   // Yol haritası: zaman çizelgesi, ürüne göre süzme, kaydırınca beliren kartlar
   const zaman = document.getElementById("zaman");
