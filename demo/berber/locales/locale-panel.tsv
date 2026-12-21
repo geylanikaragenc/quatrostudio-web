@@ -1,0 +1,128 @@
+QuaTro Berber · işletme paneli (demo)|QuaTro Berber · Business dashboard (demo)|QuaTro Berber · Geschäftsdashboard (Demo)
+Bu ekranı yalnız dükkan sahibi görür. Müşteri sitesinden gelen randevular buraya düşer.|This is the owner’s dashboard. Customer bookings appear here.|Dies ist das Inhaber-Dashboard. Kundenbuchungen erscheinen hier.
+Demo PIN. Gerçek sistemde her sahip kendi şifresini belirler.|Demo PIN. In a real system, each owner sets their own password.|Demo-PIN. In einem echten System legt jeder Inhaber ein eigenes Passwort fest.
+Müşteri sitesine dön|Return to the booking site|Zur Buchungsseite
+Takvim|Calendar|Kalender
+Randevular|Appointments|Termine
+Ödemeler|Payments|Zahlungen
+Demoyu sıfırla|Reset demo|Demo zurücksetzen
+Canlı|Live|Live
+Sıradaki randevular|Next appointments|Nächste Termine
+Kodla eşleştir|Match by code|Per Code zuordnen
+Müşteri geldiğinde randevu kodunu sor. Aynı isimde iki randevu olsa bile doğru kişi kodla bulunur.|Ask for the booking code when the customer arrives. It finds the correct booking even if two customers share a name.|Frage bei der Ankunft nach dem Buchungscode. Auch bei gleichem Namen wird der richtige Termin gefunden.
+Altın bloklar online ve kapıdan gelen randevular, gri bloklar diğer kanallardan gelmiş örnek doluluktur. Bir randevuya dokununca ayrıntısı açılır.|Gold blocks are online or walk-in bookings; grey blocks are sample bookings from other channels. Select an appointment for details.|Goldene Blöcke sind Online- oder spontane Termine, graue sind Beispielbuchungen aus anderen Kanälen. Wähle einen Termin für Details.
+Kapıdan gelen müşteriyi ekle|Add a walk-in|Spontanen Termin hinzufügen
+Müşteri adı|Customer name|Kundenname
+Ara|Search|Suchen
+Bugün ve sonrası|From today|Ab heute
+Son 7 gün|Last 7 days|Letzte 7 Tage
+Tümü|All|Alle
+Durum|Status|Status
+Bekleniyor|Expected|Erwartet
+Geldi|Checked in|Eingecheckt
+Gelmedi|No-show|Nicht erschienen
+İptal|Cancelled|Storniert
+Ödenmedi|Unpaid|Unbezahlt
+Müşteri|Customer|Kunde
+Kod|Code|Code
+Ödeme|Payment|Zahlung
+Hareketler|Transactions|Transaktionen
+CSV indir|Download CSV|CSV herunterladen
+Yöntem|Method|Methode
+Tutar|Amount|Betrag
+Bekleyen tahsilat|Outstanding payments|Offene Zahlungen
+Aynı isim · kodla doğrula|Same name · Verify by code|Gleicher Name · Code prüfen
+süresi geçti|time passed|Zeit abgelaufen
+Bugün için randevu yok.|No appointments today.|Heute keine Termine.
+Aynı isimli randevular|Bookings with the same name|Termine unter demselben Namen
+Bu müşterileri karıştırmamak için “Geldi” işaretlemeden önce randevu kodunu sor.|Ask for the code before checking anyone in to avoid mixing up these customers.|Frage vor dem Check-in nach dem Code, um Verwechslungen zu vermeiden.
+Bugün aynı isimde birden fazla randevu yok.|No duplicate booking names today.|Heute keine Buchungen mit gleichem Namen.
+Bu randevu bugün için değil.|This booking is for another day.|Dieser Termin ist an einem anderen Tag.
+Geldi olarak işaretle|Check in|Einchecken
+Ayrıntı|Details|Details
+İzinli|Time off|Frei
+izinli|time off|frei
+Bu gün kimse çalışmıyor|Nobody is working on this day|An diesem Tag arbeitet niemand
+Boş saat yok|No available times|Keine freien Zeiten
+Tüm ustalar|All barbers|Alle Friseure
+Bu filtreye uyan randevu yok.|No bookings match this filter.|Keine Termine passen zu diesem Filter.
+Henüz ödeme yok.|No payments yet.|Noch keine Zahlungen.
+Bekleyen tahsilat yok.|No outstanding payments.|Keine offenen Zahlungen.
+Zaman|Time|Zeit
+Telefon|Phone|Telefon
+Not|Note|Notiz
+Kaynak|Source|Quelle
+Oluşturma|Created|Erstellt
+Müşteriden kodu iste ve yaz|Ask for and enter the customer’s code|Frage nach dem Kundencode und gib ihn ein
+Doğrula|Verify|Prüfen
+✓ Kod doğrulandı, bu kişi doğru müşteri.|✓ Code verified; this is the right customer.|✓ Code geprüft, richtiger Kunde.
+İşareti kaldır|Clear status|Status zurücksetzen
+Bu düğmeler kod doğrulanınca açılır.|These buttons activate once the code is verified.|Diese Buttons werden nach der Codeprüfung aktiv.
+Müşteri aradı, gelemeyecek|Customer called to cancel|Kunde hat telefonisch abgesagt
+Usta rahatsızlandı|Barber is unwell|Friseur ist erkrankt
+Dükkan kapalı|Shop closed|Salon geschlossen
+Diğer|Other|Sonstiges
+İptali onayla|Confirm cancellation|Stornierung bestätigen
+Vazgeç|Go back|Zurück
+Randevuyu iptal et|Cancel appointment|Termin stornieren
+İptal edildi|Cancelled|Storniert
+İade et|Refund|Erstatten
+Nakit aldım|Cash received|Barzahlung erhalten
+Kartla aldım|Card payment received|Kartenzahlung erhalten
+Demo: gerçek ödeme alınmaz, kayıt tutulur.|Demo: no money is taken; only the record changes.|Demo: Es wird kein Geld eingezogen; nur der Eintrag ändert sich.
+Ödeme alınmadı.|No payment was taken.|Es wurde keine Zahlung eingezogen.
+Panel menüsü|Dashboard menu|Dashboard-Menü
+Müşteri sitesi aynı tarayıcıda açıkken yeni randevular anında gelir|Bookings update instantly when the customer site is open in the same browser|Neue Buchungen erscheinen sofort, wenn die Buchungsseite im selben Browser geöffnet ist
+İsteğe bağlı|Optional|Optional
+Ad, telefon ya da kod|Name, phone or booking code|Name, Telefonnummer oder Buchungscode
+Randevu ayrıntısı|Appointment details|Termindetails
+Aynı gün aynı isimde başka randevu var|Another appointment has the same name on the same day|Ein weiterer Termin ist am selben Tag unter demselben Namen gebucht
+Önce kodu doğrula|Verify the code first|Zuerst den Code prüfen
+Müşteri iptal etti|Cancelled by customer|Vom Kunden storniert
+İade edildi|Refunded|Erstattet
+Ödendi|Paid|Bezahlt
+PIN hatalı.|Incorrect PIN.|Falsche PIN.
+Pazar, dükkan kapalı|Sunday, shop closed|Sonntag, Salon geschlossen
+Açılış 10:00, kapanış 21:00|Open 10:00–21:00|Geöffnet 10:00–21:00
+aktif randevu|active bookings|aktive Termine
+gelen müşteri|customer arrivals|angekommene Kunden
+tahsil edildi|payments received|vereinnahmt
+bekleyen tahsilat|outstanding payments|offene Zahlungen
+ tel. sonu | phone ending in | Telefon endet auf[space]
+ · kapıdan| · walk-in| · spontan
+Bu kodla randevu yok. Kodu müşteriyle bir kez daha kontrol et.|No booking matches this code. Check it again with the customer.|Kein Termin zu diesem Code. Prüfe ihn erneut mit dem Kunden.
+ randevu<| bookings<| Termine<
+Bu usta için uygun saat yok.|No times are available for this barber.|Für diesen Friseur sind keine Zeiten frei.
+Bu saat az önce doldu, başka bir saat seç.|That time was just booked. Pick another.|Diese Uhrzeit wurde gerade gebucht. Wähle eine andere.
+Kapıdan müşteri|Walk-in customer|Spontaner Kunde
+Takvime eklendi · kod|Added to calendar · Code|Zum Kalender hinzugefügt · Code
+bugün tahsil edildi|received today|heute vereinnahmt
+bugün nakit|cash today|heute bar
+bugün kart|card today|heute per Karte
+bugün online (demo)|online today (demo)|heute online (Demo)
+son 7 gün|last 7 days|letzte 7 Tage
+iade edilen|refunded|erstattet
+İade|Refund|Erstattung
+Ödeme zamanı|Payment time|Zahlungszeit
+Randevu tarihi|Booking date|Termindatum
+Kapıdan|Walk-in|Spontan
+örnek veri|sample data|Beispieldaten
+Aynı gün aynı isimde ${tw.length} randevu daha var|${tw.length} more appointments use this name on the same day|${tw.length} weitere Termine am selben Tag unter demselben Namen
+Dükkan|Shop|Salon
+ iptal etti| cancelled| hat storniert
+ iade edildi (demo).| was refunded (demo).| wurden erstattet (Demo).
+ tahsil edilecek.| due.| zu zahlen.
+Geldi olarak işaretlendi|Checked in|Eingecheckt
+Gelmedi olarak işaretlendi|Marked as no-show|Als nicht erschienen markiert
+İşaret kaldırıldı|Status cleared|Status zurückgesetzt
+Tahsilat kaydedildi|Payment recorded|Zahlung erfasst
+İade kaydedildi (demo)|Refund recorded (demo)|Erstattung erfasst (Demo)
+Kod doğrulandı|Code verified|Code geprüft
+Bu kod başka bir randevuya ait:|This code belongs to another booking:|Dieser Code gehört zu einem anderen Termin:
+Kod eşleşmedi.|Code did not match.|Der Code stimmt nicht überein.
+Demo verileri baştan yüklendi|Demo data reset|Demodaten zurückgesetzt
+Emin misin? Sıfırla|Confirm reset|Zurücksetzen bestätigen
+PIN 1. hane|PIN digit 1|PIN: 1. Ziffer
+PIN 2. hane|PIN digit 2|PIN: 2. Ziffer
+PIN 3. hane|PIN digit 3|PIN: 3. Ziffer
+PIN 4. hane|PIN digit 4|PIN: 4. Ziffer

@@ -1,0 +1,79 @@
+QuaTro Berber · Randevu ve işletme paneli demosu|QuaTro Berber · Booking and business dashboard demo|QuaTro Berber · Terminbuchung und Geschäftsdashboard
+QuaTro Berber demosunda hizmet, usta ve saat seçip örnek randevu oluştur. Aynı randevuyu işletme panelinde koduyla bul. Gerçek SMS veya ödeme yok.|Choose a service, barber and time to book a sample appointment. Find it by its code in the business dashboard. No real texts or payments.|Wähle Dienstleistung, Friseur und Uhrzeit für einen Beispieltermin. Finde ihn per Code im Geschäftsdashboard. Keine echten SMS oder Zahlungen.
+Hizmet ve saat seç, örnek randevunu al, aynı kaydı işletme panelinde koduyla bul.|Pick a service and a time, book a sample appointment and find it by code in the dashboard.|Wähle Dienstleistung und Uhrzeit, buche einen Beispieltermin und finde ihn per Code im Dashboard.
+QuaTro Berber: randevu sitesi ve işletme paneli demosu|QuaTro Berber: booking site and business dashboard demo|QuaTro Berber: Demo für Terminbuchung und Geschäftsdashboard
+İçeriğe geç|Skip to content|Zum Inhalt springen
+Siteler|Sites|Webseiten
+Nasıl çalışır|How it works|So funktioniert es
+demo proje|demo project|Demoprojekt
+Berberler için <em>iki parçalı</em> randevu sistemi|A <em>two-part</em> booking system for barbers|Ein <em>zweiteiliges</em> Buchungssystem für Barbershops
+QuaTro Berber, bir berber dükkanının müşteri sitesini ve dükkan sahibinin yönetim panelini tek projede bir araya getirir. Müşteri sitesinden alınan her randevu panele düşer, panelde yapılan iptal ve tahsilat müşterinin hesabında görünür.|QuaTro Berber combines a barbershop’s customer website and an owner dashboard. Appointments appear in the dashboard, and cancellations and payments are reflected in the customer account.|QuaTro Berber verbindet Kundenwebseite und Inhaber-Dashboard eines Barbershops. Buchungen erscheinen im Dashboard; Stornierungen und Zahlungen werden im Kundenkonto angezeigt.
+Müşteri sitesini aç|Open the booking site|Buchungsseite öffnen
+İşletme panelini aç|Open the business dashboard|Geschäftsdashboard öffnen
+2 site|2 sites|2 Webseiten
+müşteri ve sahip|customer and owner|Kundschaft und Inhaber
+Tekil kod|Unique code|Eindeutiger Code
+her randevuya|per appointment|pro Termin
+2 tema|2 themes|2 Designs
+beyaz-altın, siyah-altın|white and gold, black and gold|Weiß-Gold, Schwarz-Gold
+gerçek SMS ve ödeme yok|no real texts or payments|keine echten SMS oder Zahlungen
+Randevu kodu|Booking code|Buchungscode
+Kodla eşleşti · Geldi ✓|Code matched · Checked in ✓|Code gefunden · Eingecheckt ✓
+Bugün 12:00|Today at 12:00|Heute um 12:00 Uhr
+Saç kesimi · Kemal Usta|Haircut · Kemal|Haarschnitt · Kemal
+Projedeki siteler|Included sites|Enthaltene Webseiten
+Bir yanda müşteri, bir yanda dükkan|One side for customers, one for the shop|Eine Seite für Kunden, eine für den Salon
+Müşteri sitesi|Booking site|Buchungsseite
+QuaTro Berber · randevu sitesi|QuaTro Berber · booking site|QuaTro Berber · Buchungsseite
+Müşterinin gördüğü yüz. Hizmeti, ustayı ve boş saati seçip bir dakikada randevu alır.|The customer picks a service, barber and available time, then books in about a minute.|Kunden wählen eine Dienstleistung, einen Friseur und eine freie Uhrzeit und buchen in etwa einer Minute.
+Hizmet, usta, gün ve saat seçimi; dolu saatler kapalı görünür|Choose a service, barber, date and time; unavailable slots are disabled|Dienstleistung, Friseur, Datum und Uhrzeit wählen; belegte Zeiten sind deaktiviert
+Kayıt yok: ad soyad, telefon ve 6 haneli kodla giriş|No registration: sign in with a name, phone number and six-digit code|Keine Registrierung: Anmeldung mit Namen, Telefonnummer und sechsstelligem Code
+Her randevuya <span class="code">QT-XXXXXX</span> biçiminde tekil kod|Each appointment gets a unique <span class="code">QT-XXXXXX</span> code|Jeder Termin erhält einen eindeutigen Code im Format <span class="code">QT-XXXXXX</span>
+Girişsiz sorgulama: kod ve telefonun son 4 hanesiyle bul, iptal et|Find or cancel without signing in using the code and the last four digits of the phone number|Ohne Anmeldung mit dem Code und den letzten vier Ziffern der Telefonnummer finden oder stornieren
+Dükkanda ya da online ödeme (demo), takvime ekleme|Pay in the shop or online (demo), or add the appointment to a calendar|Im Salon oder online zahlen (Demo) oder Termin zum Kalender hinzufügen
+Geçmiş, bugün ve yaklaşan randevular; 3B salon ve salon fotoğrafları|Past, current and upcoming appointments; 3D salon view and photos|Vergangene, heutige und kommende Termine; 3D-Salonansicht und Fotos
+Siteyi aç|Open the site|Seite öffnen
+Sahip paneli|Owner dashboard|Inhaber-Dashboard
+QuaTro Berber · işletme paneli|QuaTro Berber · business dashboard|QuaTro Berber · Geschäftsdashboard
+Dükkan sahibinin ekranı. Gün boyu kimin geleceğini, kimin ödediğini ve iptalleri tek yerde gösterir.|One screen for the owner to see upcoming customers, payments and cancellations.|Eine zentrale Ansicht für bevorstehende Termine, Zahlungen und Stornierungen.
+Bugünün özeti: aktif randevu, gelen müşteri, tahsilat ve iptaller|Today’s overview: active bookings, arrivals, payments and cancellations|Tagesübersicht: aktive Termine, Ankünfte, Zahlungen und Stornierungen
+Kodla eşleştir: gelen müşterinin kodunu yaz, doğru randevu açılsın|Match by code: enter the customer’s code to open the correct booking|Per Code zuordnen: Kundencode eingeben und den richtigen Termin öffnen
+Aynı isimli randevular işaretlenir; “Geldi” demeden önce kod doğrulanır|Appointments under the same name are flagged; verify the code before checking in|Termine unter demselben Namen werden markiert; vor dem Check-in den Code prüfen
+Usta bazlı günlük takvim ve kapıdan gelen müşteri ekleme|Daily calendar by barber, with walk-in booking|Tageskalender pro Friseur mit spontanen Terminen
+İptal (sebebiyle), nakit veya kart tahsilat, iade|Cancellations with reasons, cash or card payments, and refunds|Stornierungen mit Grund, Bar- oder Kartenzahlung und Erstattungen
+Ödeme raporu ve CSV dışa aktarma; demo PIN:|Payment report and CSV export; demo PIN:|Zahlungsbericht und CSV-Export; Demo-PIN:
+Paneli aç|Open dashboard|Dashboard öffnen
+Nasıl birlikte çalışır|How the two sides work together|So arbeiten beide Seiten zusammen
+Randevudan tahsilata üç adım|Three steps from booking to payment|Vom Termin zur Zahlung in drei Schritten
+Müşteri randevu alır|Customer books an appointment|Kunde bucht einen Termin
+Telefonuna gelen kodla girer, saati seçer ve onaylar. Sistem ona <span class="code">QT-7KF4M2</span> gibi tekil bir randevu kodu verir.|Sign in using the demo code, pick a time and confirm. The system returns a unique booking code such as <span class="code">QT-7KF4M2</span>.|Mit dem Demo-Code anmelden, Uhrzeit wählen und bestätigen. Das System vergibt einen eindeutigen Buchungscode wie <span class="code">QT-7KF4M2</span>.
+Randevu panele düşer|Booking appears in the dashboard|Termin erscheint im Dashboard
+Aynı tarayıcıda panel açıksa yeni randevu anında bildirim olarak gelir ve takvimde altın blok olarak görünür.|If the dashboard is open in the same browser, the appointment triggers a notification and appears as a gold block on the calendar.|Ist das Dashboard im selben Browser geöffnet, wird der Termin sofort gemeldet und erscheint als Goldblock im Kalender.
+Dükkanda kodla eşleşir|The shop matches it by code|Der Salon ordnet den Termin per Code zu
+Müşteri kodunu söyler, sahip panelde yazar. Aynı gün iki “Ahmet Yılmaz” olsa bile doğru randevu açılır, ödeme o kayda işlenir.|The customer gives the code and the owner enters it in the dashboard. Even if two customers have the same name, payment is linked to the right booking.|Der Kunde nennt den Code, der Inhaber gibt ihn im Dashboard ein. Auch bei gleichem Namen wird die Zahlung dem richtigen Termin zugeordnet.
+Ürün turunu indir|Download the walkthrough|Videotour herunterladen
+Örnek bir randevunun müşteri ekranından işletme paneline geçişini izle. Gerçek SMS gönderilmez ve ödeme alınmaz.|See a sample appointment travel from the booking site to the business dashboard. No real SMS is sent and no payment is taken.|Verfolge einen Beispieltermin von der Buchungsseite bis zum Geschäftsdashboard. Es werden keine echten SMS versandt und keine Zahlungen eingezogen.
+Videonun yazılı anlatımı|Written walkthrough|Schriftliche Videobeschreibung
+Müşteri saç kesimini ve ustayı seçer.|The customer chooses a haircut and a barber.|Der Kunde wählt einen Haarschnitt und einen Friseur.
+Takvimden boş bir saati seçer, ekrandaki demo koduyla giriş yapar ve randevuyu onaylar.|They choose an available time, sign in with the on-screen demo code and confirm the booking.|Er wählt eine freie Uhrzeit, meldet sich mit dem angezeigten Demo-Code an und bestätigt den Termin.
+Müşteri ekranındaki randevu kodu işletme paneline girilir. Panel aynı hizmeti, saati ve örnek müşteriyi gösterir.|Enter the customer’s booking code in the dashboard. It shows the same service, time and sample customer.|Der Buchungscode wird im Dashboard eingegeben. Dort erscheinen dieselbe Dienstleistung, Uhrzeit und derselbe Beispielkunde.
+Karışmayan kayıtlar|Easy-to-read codes|Gut lesbare Codes
+Kodlarda 0/O ve 1/I gibi karışan karakterler yok. Her kod yalnız bir kez üretilir.|Codes omit ambiguous characters like 0/O and 1/I. Each code is generated only once.|Codes enthalten keine leicht verwechselbaren Zeichen wie 0/O oder 1/I. Jeder Code wird nur einmal vergeben.
+İptal ve iade izi|Cancellation and refund history|Stornierungs- und Erstattungsverlauf
+İptal edilen randevu silinmez; kimin iptal ettiği, ne zaman ve neden kaydedilir. Ödendiyse iade olarak işaretlenir.|Cancelled appointments retain who cancelled, when and why. If paid, the booking is marked refunded.|Stornierte Termine bleiben mit Person, Zeitpunkt und Grund nachvollziehbar. Bezahlte Termine werden als erstattet markiert.
+Çakışma koruması|Double-booking protection|Schutz vor Doppelbuchungen
+Müşteri onaylarken saat doluysa sistem uyarır; sahip aynı saate kapıdan müşteri yazamaz.|If a slot fills before confirmation, the customer sees a warning; the owner cannot put a walk-in in the same slot.|Wird eine Uhrzeit vor der Bestätigung belegt, erscheint eine Warnung. Der Inhaber kann dort keinen spontanen Termin eintragen.
+Erişilebilirlik|Accessibility|Barrierefreiheit
+Klavye ile kullanım, odak çizgileri, hareket azaltma tercihine uyum ve iki tema.|Keyboard controls, visible focus, support for reduced motion, and two themes.|Tastatursteuerung, sichtbarer Fokus, Unterstützung für reduzierte Bewegung und zwei Designs.
+Renk dili|Colour palette|Farbpalette
+Beyaz-altın ve siyah-altın|White and gold, black and gold|Weiß-Gold und Schwarz-Gold
+Gövde nötr kalır, altın yalnız çağrılarda ve önemli bilgilerde kullanılır. Sağ üstteki düğmeyle iki mod arasında geçebilirsin; seçim iki sitede de hatırlanır.|Gold highlights actions and important information. Use the top-right button to switch themes; both sites remember the setting.|Gold hebt Aktionen und wichtige Informationen hervor. Über die Taste oben rechts wechselst du das Design; beide Seiten merken sich die Auswahl.
+Aydınlık mod|Light theme|Helles Design
+Karanlık mod|Dark theme|Dunkles Design
+Bu bir demodur.|This is a demo.|Dies ist eine Demo.
+Veriler yalnız bu tarayıcıda tutulur; SMS gönderilmez, para çekilmez. İşletme adı, adres ve telefon kurgusaldır. Gerçek bir dükkan için aynı tasarım bir sunucu, SMS sağlayıcısı ve ödeme altyapısıyla bağlanır. Salon fotoğrafları Unsplash'ten, ücretsiz lisansla alınmıştır.|Data stays in this browser; no SMS is sent and no money is charged. The shop name, address and phone number are fictional. A real shop would connect this design to a server, SMS provider and payment system. The shop photos are from Unsplash under its free licence.|Daten bleiben in diesem Browser; keine SMS werden verschickt und kein Geld wird eingezogen. Name, Adresse und Telefonnummer sind fiktiv. Für einen echten Salon wären ein Server, ein SMS-Anbieter und ein Zahlungssystem nötig. Salonfotos stammen von Unsplash unter dessen kostenloser Lizenz.
+QuaTro Studios demo projesi|QuaTro Studios demo project|QuaTro-Studios-Demoprojekt
+İşletme paneli|Business dashboard|Geschäftsdashboard
+QuaTro Berber ürün turu|QuaTro Berber walkthrough|QuaTro-Berber-Videotour
+Tema|Theme|Design
+Panel|Dashboard|Dashboard

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuaTro Berber · Geschäftsdashboard (Demo)</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="QuaTro-Studios-Demo: Termine ansehen, per Code zuordnen, stornieren, erstatten und Zahlungen erfassen.">
+<script src="ortak.js?v=20261218c"></script>
+<link rel="stylesheet" href="../fonts.css?v=1">
+<style>
+:root{color-scheme:light;--bg:#f8f6f1;--card:#ffffff;--soft:#f1ede3;--ink:#121212;--mut:#5e5a52;--line:#e6e0d2;--acc:#c9a227;--accink:#121212;--acct:#8a6d12;--bad:#b3261e;--side:#121212}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b0b0b;--card:#161513;--soft:#1d1b18;--ink:#f3eee2;--mut:#a9a294;--line:#2c2925;--acc:#d4af37;--acct:#e3c25a;--bad:#ff9c94;--side:#111010}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b0b0b;--card:#161513;--soft:#1d1b18;--ink:#f3eee2;--mut:#a9a294;--line:#2c2925;--acc:#d4af37;--acct:#e3c25a;--bad:#ff9c94;--side:#111010}}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{font-variant-numeric:lining-nums}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(26px,3vw,34px)}h2{font-size:22px}h3{font-size:18px;font-family:Figtree,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acct);outline-offset:2px}
+a{color:inherit}
+.small{font-size:13px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 18px;border-radius:999px;border:2px solid transparent;background:var(--acc);color:var(--accink);font-weight:700;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}.btn.ghost:hover{border-color:var(--acc)}
+.btn.bad{background:transparent;border-color:var(--bad);color:var(--bad)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:14px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ib{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;padding:0}
+input,select{min-height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;width:100%}
+input:focus,select:focus{border-color:var(--acc);outline:none}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;padding:3px 9px;border-radius:999px;background:var(--soft);font-weight:700;white-space:nowrap;font-family:Figtree,system-ui,sans-serif;vertical-align:middle}
+.badge.gold{background:var(--acc);color:var(--accink)}.badge.warn{background:transparent;border:1.5px solid var(--acc);color:var(--acct)}.badge.x{text-decoration:line-through;color:var(--mut)}
+.code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+/* login */
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .card{max-width:380px;width:100%;text-align:center}
+.pin{display:flex;gap:8px;justify-content:center;margin:16px 0 8px}.pin input{width:52px;height:60px;text-align:center;font-size:24px;font-weight:700;padding:0}
+.demo{background:var(--soft);border:1.5px dashed var(--acc);border-radius:14px;padding:10px 14px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left}
+.demo b{font-size:22px;letter-spacing:.2em;color:var(--acct)}
+.err{color:var(--bad);font-weight:600;font-size:14px;min-height:1.2em;margin-top:6px}
+/* layout */
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+aside.side{background:var(--side);color:#f3eee2;padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:22px;text-decoration:none;color:#f3eee2;padding:4px 10px 14px}
+.logo b{color:#d4af37}.logo small{display:block;font-family:Figtree,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#d4af37;font-weight:700}
+.nv{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;border:0;background:transparent;color:#d8d1c2;font-weight:600;text-align:left}
+.nv:hover{background:#1f1d19;color:#fff}.nv[aria-current=page]{background:#d4af37;color:#121212}
+.nv .n{margin-left:auto;font-size:12px;background:#2a2722;color:#f3eee2;border-radius:999px;padding:1px 8px}.nv[aria-current=page] .n{background:#121212;color:#d4af37}
+.side .grow{flex:1}
+.side a.sl{color:#bdb6a8;font-size:14px;padding:6px 12px;text-decoration:none}.side a.sl:hover{color:#d4af37}
+main{padding:22px clamp(14px,3vw,36px) 60px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.top .sp{flex:1}
+.live{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}.live i{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 25%,transparent);animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 0 8px transparent}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,2vw,22px)}
+.grid{display:grid;gap:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kpi b{display:block;font-family:"Playfair Display",Georgia,serif;font-size:28px;line-height:1.1}
+.kpi.g{border-color:color-mix(in srgb,var(--acc) 60%,var(--line))}.kpi.g b{color:var(--acct)}
+.two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.match{display:flex;gap:8px}.match input{font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:18px}
+.mres{margin-top:12px}
+.list{display:flex;flex-direction:column}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 6px;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;width:100%}
+.it:first-child{border-top:0}.it:hover{background:var(--soft);border-radius:12px}
+.it .t{font-family:"Playfair Display",Georgia,serif;font-size:20px;font-weight:700}
+.it .nm{font-weight:700;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.it.cx{opacity:.6}.it.cx .nm{text-decoration:line-through}
+.it.on{outline:2px solid var(--acc);border-radius:12px}
+.right{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.empty{padding:18px;border:2px dashed var(--line);border-radius:16px;color:var(--mut);text-align:center}
+/* takvim */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.day{flex:none;width:72px;min-height:70px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.day b{font-family:"Playfair Display",Georgia,serif;font-size:20px}.day[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--accink)}
+.tl{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.tlg{min-width:760px;padding:10px 12px}
+.tlh,.tlr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.hrs{position:relative;height:22px}.hrs span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mut)}
+.tlr{min-height:58px;border-top:1px solid var(--line)}
+.tlr .nm{font-weight:700;font-size:14px}.tlr .nm small{display:block;font-weight:500;color:var(--mut)}
+.trk{position:relative;height:46px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/11 - 1px),var(--line) calc(100%/11 - 1px) calc(100%/11))}
+.blk{position:absolute;top:5px;bottom:5px;border-radius:8px;background:var(--soft);color:var(--mut);font-size:11px;padding:3px 6px;overflow:hidden;white-space:nowrap;border:1px solid var(--line)}
+.blk.me{background:var(--acc);color:var(--accink);border:0;font-weight:700;text-align:left}
+.blk.me.st-geldi{background:color-mix(in srgb,var(--acc) 55%,var(--card));}
+.blk.me.st-gelmedi{background:var(--card);color:var(--bad);border:1.5px dashed var(--bad)}
+.blk.me.on{outline:3px solid var(--ink);outline-offset:1px}
+.blk.offd{left:0;right:0;text-align:center;line-height:34px}
+.nowl{position:absolute;top:0;bottom:0;width:2px;background:var(--bad);z-index:2}
+/* tablo */
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.flt label{margin:0 0 4px;font-size:12px;color:var(--mut)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-top:0}
+tr.rw{cursor:pointer}tr.rw:hover td{background:var(--soft)}
+.tw{overflow-x:auto}
+td.num,th.num{text-align:right}
+/* detay */
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-30px 0 60px -30px rgba(0,0,0,.4);z-index:40;padding:22px;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.drawer.open{transform:none;visibility:visible;transition:transform .25s ease}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:39;opacity:0;pointer-events:none;transition:opacity .2s}.scrim.open{opacity:1;pointer-events:auto}
+.dhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.bigcode{font-family:ui-monospace,monospace;font-size:24px;font-weight:800;letter-spacing:.06em;color:var(--acct)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:14px 0}
+.kv dt{color:var(--mut)}.kv dd{margin:0;font-weight:600;text-align:right}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-top:12px}
+.box.warn{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}
+.toast.show{opacity:1}
+.bar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.mb{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside.side{position:sticky;top:0;height:auto;z-index:30;flex-direction:row;align-items:center;overflow-x:auto;padding:8px 10px;gap:4px;scrollbar-width:none}aside.side::-webkit-scrollbar{display:none}.side>*{flex:none}
+ .logo{padding:0 8px 0 4px;font-size:18px}.logo small{display:none}.nv{width:auto;flex:none;min-height:40px}.side .grow,.side a.sl{display:none}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- qb-language-head:start -->
+<link rel="stylesheet" href="/demo/berber/locales/languages.css">
+<!-- qb-language-head:end -->
+</head>
+<body>
+<!-- qb-locales:start --><div class="qb-language" role="navigation" aria-label="Sprache"><a href="/demo/berber/panel.html" hreflang="tr" lang="tr">Türkçe</a><a href="/demo/berber/en/panel.html" hreflang="en" lang="en">English</a><a href="/demo/berber/de/panel.html" hreflang="de" lang="de" aria-current="page">Deutsch</a></div><!-- qb-locales:end -->
+<div id="gate" class="gate" hidden>
+ <div class="card">
+  <div class="logo" style="justify-content:center;color:var(--ink)"><span>Qua<b>Tro</b></span></div>
+  <h1>Geschäftsdashboard</h1>
+  <p class="small">Dies ist das Inhaber-Dashboard. Kundenbuchungen erscheinen hier.</p>
+  <div class="pin" id="pin">
+   <input inputmode="numeric" maxlength="1" aria-label="PIN: 1. Ziffer" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="PIN: 2. Ziffer" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="PIN: 3. Ziffer" autocomplete="off"><input inputmode="numeric" maxlength="1" aria-label="PIN: 4. Ziffer" autocomplete="off">
+  </div>
+  <div class="err" id="gerr"></div>
+  <div class="demo"><span><b>2026</b><br><span class="small">Demo-PIN. In einem echten System legt jeder Inhaber ein eigenes Passwort fest.</span></span></div>
+  <p class="small" style="margin-top:18px"><a href="musteri.html">Zur Buchungsseite</a> · <a href="./">Projektseite</a></p>
+  <p style="margin-top:8px;display:flex;justify-content:center"><button class="ib" data-theme-btn type="button" aria-label="Design"></button></p>
+ </div>
+</div>
+
+<div class="app" id="app" hidden>
+ <aside class="side" aria-label="Dashboard-Menü">
+  <a class="logo" href="#"><span>Qua<b>Tro</b><small>Geschäftsdashboard</small></span></a>
+  <button class="nv" data-v="bugun" aria-current="page">Heute <span class="n" id="n-bugun"></span></button>
+  <button class="nv" data-v="takvim">Kalender</button>
+  <button class="nv" data-v="liste">Termine <span class="n" id="n-liste"></span></button>
+  <button class="nv" data-v="odeme">Zahlungen</button>
+  <div class="grow"></div>
+  <a class="sl" href="musteri.html" target="_blank" rel="noopener">Buchungsseite öffnen ↗</a>
+  <a class="sl" href="./">Projektseite</a>
+  <button class="nv" id="reset" style="font-size:13px">Demo zurücksetzen</button>
+  <button class="nv" id="out" style="font-size:13px">Abmelden</button>
+ </aside>
+ <main>
+  <div class="top">
+   <div><h1 id="vt">Heute</h1><div class="small" id="vs"></div></div>
+   <div class="sp"></div>
+   <span class="live" title="Neue Buchungen erscheinen sofort, wenn die Buchungsseite im selben Browser geöffnet ist"><i></i>Live</span>
+   <button class="ib" data-theme-btn type="button" aria-label="Design"></button>
+  </div>
+
+  <section id="v-bugun">
+   <div class="kpis" id="kpis"></div>
+   <div class="two">
+    <div class="card"><h2>Nächste Termine</h2><div class="list" id="today"></div></div>
+    <div class="grid">
+     <div class="card">
+      <h2>Per Code zuordnen</h2>
+      <p class="small" style="margin-top:0">Frage bei der Ankunft nach dem Buchungscode. Auch bei gleichem Namen wird der richtige Termin gefunden.</p>
+      <div class="match"><input id="mcode" placeholder="QT-XXXXXX" autocomplete="off" aria-label="Buchungscode"><button class="btn" id="mgo">Suchen</button></div>
+      <div class="err" id="merr"></div>
+      <div class="mres" id="mres"></div>
+     </div>
+     <div class="card" id="twinsCard"></div>
+    </div>
+   </div>
+  </section>
+
+  <section id="v-takvim" hidden>
+   <div class="days" id="cdays"></div>
+   <div class="tl"><div class="tlg" id="ctl"></div></div>
+   <p class="small">Goldene Blöcke sind Online- oder spontane Termine, graue sind Beispielbuchungen aus anderen Kanälen. Wähle einen Termin für Details.</p>
+   <div class="card" style="max-width:560px;margin-top:16px">
+    <h2>Spontanen Termin hinzufügen</h2>
+    <div class="flt" style="margin:0">
+     <div><label for="wkb">Friseur</label><select id="wkb"></select></div>
+     <div><label for="wks">Dienstleistung</label><select id="wks"></select></div>
+     <div><label for="wkt">Uhrzeit</label><select id="wkt"></select></div>
+    </div>
+    <label for="wkn">Kundenname</label><input id="wkn" placeholder="Optional">
+    <div class="err" id="wkerr"></div>
+    <button class="btn" id="wkadd">Zum Kalender hinzufügen</button>
+   </div>
+  </section>
+
+  <section id="v-liste" hidden>
+   <div class="flt">
+    <div><label for="fq">Suchen</label><input id="fq" placeholder="Name, Telefonnummer oder Buchungscode"></div>
+    <div><label for="fr">Datum</label><select id="fr"><option value="today">Heute</option><option value="next">Ab heute</option><option value="week">Letzte 7 Tage</option><option value="all">Alle</option></select></div>
+    <div><label for="fb">Friseur</label><select id="fb"></select></div>
+    <div><label for="fs">Status</label><select id="fs"><option value="">Alle</option><option value="bekliyor">Erwartet</option><option value="geldi">Eingecheckt</option><option value="gelmedi">Nicht erschienen</option><option value="iptal">Storniert</option><option value="odenmedi">Unbezahlt</option></select></div>
+   </div>
+   <div class="card tw"><table><thead><tr><th>Datum</th><th>Kunde</th><th>Code</th><th>Friseur</th><th>Status</th><th class="num">Zahlung</th></tr></thead><tbody id="rows"></tbody></table><div id="rempty"></div></div>
+  </section>
+
+  <section id="v-odeme" hidden>
+   <div class="kpis" id="pk"></div>
+   <div class="two">
+    <div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Transaktionen</h2><button class="btn ghost sm" id="csv">CSV herunterladen</button></div><div class="tw"><table><thead><tr><th>Datum</th><th>Code</th><th>Kunde</th><th>Methode</th><th class="num">Betrag</th></tr></thead><tbody id="prow"></tbody></table></div></div>
+    <div class="card"><h2>Offene Zahlungen</h2><div class="list" id="pend"></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Termindetails" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const PIN='2026',SKEY='quatro-panel-oturum';
+let view='bugun',cday=null,sel=null,confirmCx=null,verified={},known=new Set();
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2600)};
+const stTxt=s=>s.status==='iptal'?(s.cancelBy==='dukkan'?'Vom Salon storniert':'Vom Kunden storniert'):s.status==='geldi'?'Eingecheckt':s.status==='gelmedi'?'Nicht erschienen':'Erwartet';
+const stBadge=s=>`<span class="badge${s.status==='geldi'?' gold':s.status==='iptal'?' x':''}">${stTxt(s)}</span>`;
+const payTxt=s=>{const p=s.pay||{};return p.state==='odendi'?`Bezahlt · ${PAYN[p.method]||''}`:p.state==='iade'?'Erstattet':s.status==='iptal'?'—':'Unbezahlt'};
+const twinBadge=s=>live(s)&&twins(s).length?`<span class="badge warn" title="Ein weiterer Termin ist am selben Tag unter demselben Namen gebucht">Gleicher Name · Code prüfen</span>`:'';
+const when=s=>(s.date===todayK()?'Heute':fmtD(s.date,{day:'numeric',month:'short',weekday:'short'}))+' '+hm(s.time);
+
+/* giriş */
+function gate(){let ok=false;try{ok=sessionStorage.getItem(SKEY)==='1'}catch(e){}$('gate').hidden=ok;$('app').hidden=!ok;$('gate').style.display=ok?'none':'';$('app').style.display=ok?'':'none';if(ok)boot();else setTimeout(()=>$('pin').querySelector('input').focus(),50)}
+$('pin').addEventListener('input',e=>{const ins=[...$('pin').querySelectorAll('input')],i=ins.indexOf(e.target);const v=e.target.value.replace(/\D/g,'');
+ if(v.length>1){v.split('').slice(0,4-i).forEach((c,k)=>ins[i+k].value=c)}else e.target.value=v;
+ const nx=ins.find(x=>!x.value);if(nx)nx.focus();
+ const code=ins.map(x=>x.value).join('');if(code.length===4){if(code===PIN){try{sessionStorage.setItem(SKEY,'1')}catch(_){}$('gerr').textContent='';gate()}else{$('gerr').textContent='Falsche PIN.';ins.forEach(x=>x.value='');ins[0].focus()}}});
+$('pin').addEventListener('keydown',e=>{if(e.key==='Backspace'&&!e.target.value){const p=e.target.previousElementSibling;if(p){p.value='';p.focus()}}});
+
+/* görünümler */
+const TITLES={bugun:'Heute',takvim:'Kalender',liste:'Termine',odeme:'Zahlungen'};
+function setView(v){view=v;Object.keys(TITLES).forEach(k=>{$('v-'+k).hidden=k!==v});document.querySelectorAll('.nv[data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));$('vt').textContent=TITLES[v];render()}
+function render(){
+ $('vs').textContent=fmtD(todayK())+' · '+(new Date().getDay()===0?'Sonntag, Salon geschlossen':'Geöffnet 10:00–21:00');
+ const td=saved.filter(s=>s.date===todayK());
+ $('n-bugun').textContent=td.filter(live).length||'';
+ $('n-liste').textContent=saved.filter(s=>live(s)&&s.date>=todayK()).length||'';
+ if(view==='bugun')renderToday();if(view==='takvim'){renderCal();renderWalk(true)}if(view==='liste')renderList();if(view==='odeme')renderPay();
+ renderDrawer();
+}
+function kpi(v,l,g){return`<div class="kpi${g?' g':''}"><b>${v}</b><span class="small">${l}</span></div>`}
+function renderToday(){
+ const k=todayK(),td=saved.filter(s=>s.date===k),L=td.filter(live),nm=nowMin();
+ const got=L.filter(s=>s.status==='geldi').length,cx=td.filter(s=>!live(s)).length;
+ const paid=td.filter(s=>s.pay.state==='odendi').reduce((a,s)=>a+s.pay.amount,0),due=L.filter(s=>s.pay.state==='bekliyor'&&s.status!=='gelmedi').reduce((a,s)=>a+s.price,0);
+ $('kpis').innerHTML=kpi(L.length,'aktive Termine')+kpi(got+' / '+L.length,'angekommene Kunden')+kpi(tl(paid),'vereinnahmt',1)+kpi(tl(due),'offene Zahlungen')+kpi(cx,'Stornierungen');
+ const ord=td.slice().sort((a,b)=>(live(b)-live(a))||a.time-b.time);
+ $('today').innerHTML=ord.length?ord.map(s=>row(s,s.time+s.dur<=nm&&live(s)&&!s.status?' <span class="badge">Zeit abgelaufen</span>':'')).join(''):'<div class="empty">Heute keine Termine.</div>';
+ // aynı isim uyarıları
+ const g={};L.forEach(s=>{const n=nname(s.name);(g[n]=g[n]||[]).push(s)});const dup=Object.values(g).filter(a=>a.some(s=>twins(s).length));
+ $('twinsCard').innerHTML=`<h2>Termine unter demselben Namen</h2>`+(dup.length?`<p class="small" style="margin-top:0">Frage vor dem Check-in nach dem Code, um Verwechslungen zu vermeiden.</p>`+dup.map(a=>`<div class="box warn"><b>${esc(a[0].name)}</b> · ${a.length} Termine<div class="list" style="margin-top:6px">${a.map(s=>`<button class="it" data-open="${s.code}" style="grid-template-columns:56px 1fr auto"><span class="t" style="font-size:16px">${hm(s.time)}</span><span><span class="code">${s.code}</span><br><span class="small">${esc(brN(s.barber))} · Telefon endet auf ${ntel(s.tel).slice(-4)||'—'}</span></span><span>${stBadge(s)}</span></button>`).join('')}</div></div>`).join(''):'<p class="small" style="margin:0">Heute keine Buchungen mit gleichem Namen.</p>');
+}
+function row(s,extra){
+ return`<button class="it${live(s)?'':' cx'}${sel===s.code?' on':''}" data-open="${s.code}"><span class="t">${hm(s.time)}</span><span><span class="nm">${esc(s.name)} ${twinBadge(s)}</span><span class="small">${esc(svcN(s))} · ${esc(brN(s.barber))} · <span class="code">${s.code}</span>${s.src==='kapi'||s.walk?' · spontan':''}</span></span><span class="right">${stBadge(s)}<span class="small">${payTxt(s)}</span>${extra||''}</span></button>`;
+}
+/* kodla eşleştir */
+function match(){
+ const c=$('mcode').value.trim().toUpperCase(),r=byCode(c);$('merr').textContent='';
+ if(!c){$('mres').innerHTML='';return}
+ if(!r){$('mres').innerHTML='';$('merr').textContent='Kein Termin zu diesem Code. Prüfe ihn erneut mit dem Kunden.';return}
+ verified[r.code]=1;
+ $('mres').innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><b>${esc(r.name)}</b>${stBadge(r)}</div><div class="small">${when(r)} · ${esc(brN(r.barber))} · ${esc(svcN(r))}</div><div class="small">${payTxt(r)} · ${tl(r.price)}</div>
+ ${r.date!==todayK()?`<p class="small" style="color:var(--bad);margin:6px 0 0">Dieser Termin ist an einem anderen Tag.</p>`:''}
+ <div class="row" style="margin-top:10px">${live(r)&&r.date===todayK()&&r.status!=='geldi'?`<button class="btn sm" data-st="geldi" data-c="${r.code}">Einchecken</button>`:''}<button class="btn ghost sm" data-open="${r.code}">Details</button></div></div>`;
+}
+/* takvim */
+function renderCal(){
+ const ds=workDays(7);if(!cday||!ds.includes(cday))cday=ds[0];
+ $('cdays').innerHTML=ds.map(k=>{const d=pd(k),n=saved.filter(s=>live(s)&&s.date===k).length;return`<button class="day" data-day="${k}" aria-pressed="${k===cday}"><small>${d.toLocaleDateString('de-DE',{weekday:'short'})}</small><b>${d.getDate()}</b><small>${n} Termine</small></button>`}).join('');
+ const hrs=[];for(let h=10;h<=21;h++)hrs.push(`<span style="left:${(h*60-OPEN)/(CLOSE-OPEN)*100}%">${h}</span>`);
+ const nm=nowMin(),nowl=cday===todayK()&&nm>OPEN&&nm<CLOSE?`<i class="nowl" style="left:${(nm-OPEN)/(CLOSE-OPEN)*100}%"></i>`:'';
+ const rows=B.map(b=>{
+  const off=isOff(b.id,cday),bl=busy(b.id,cday);
+  const pct=off?null:Math.round(bl.filter(x=>x[2]!=='Pause').reduce((a,x)=>a+x[1]-x[0],0)/(CLOSE-OPEN-30)*100);
+  const blocks=off?'<div class="blk offd">Frei</div>':bl.map(([a,e,l,code])=>{const pos=`left:${(a-OPEN)/(CLOSE-OPEN)*100}%;width:${(e-a)/(CLOSE-OPEN)*100}%`;if(!code)return`<div class="blk" style="${pos}" title="${hm(a)}–${hm(e)} ${l}">${l==='Pause'?'Pause':hm(a)}</div>`;const r=byCode(code);return`<button class="blk me${r.status?' st-'+r.status:''}${sel===code?' on':''}" data-open="${code}" style="${pos}" title="${hm(a)} ${esc(r.name)} · ${code}">${hm(a)} ${esc(r.name)}</button>`}).join('');
+  return`<div class="tlr"><div class="nm">${esc(b.n)}<small>${off?'frei':'%'+pct+' % belegt'}</small></div><div class="trk">${nowl}${blocks}</div></div>`}).join('');
+ $('ctl').innerHTML=`<div class="tlh"><div></div><div class="hrs">${hrs.join('')}</div></div>${rows}`;
+}
+function renderWalk(keep){
+ const k=cday||todayK(),work=B.filter(b=>!isOff(b.id,k)),kb=$('wkb'),ks=$('wks'),kt=$('wkt');
+ const pb=keep?kb.value:'',ps=keep?ks.value:'';
+ kb.innerHTML=work.length?work.map(b=>`<option value="${b.id}" ${b.id===pb?'selected':''}>${b.n}</option>`).join(''):'<option value="">An diesem Tag arbeitet niemand</option>';
+ ks.innerHTML=S.map(s=>`<option value="${s.id}" ${s.id===ps?'selected':''}>${s.n} · ${s.m} Min. · ${tl(s.p)}</option>`).join('');
+ const s=S.find(x=>x.id===ks.value),opts=[];const mn=k===todayK()?nowMin()-15:0;if(kb.value)for(let t=OPEN;t+s.m<=CLOSE;t+=15)if(t>=mn&&free(kb.value,k,t,s.m))opts.push(t);
+ kt.innerHTML=opts.length?opts.map(t=>`<option value="${t}">${hm(t)}</option>`).join(''):'<option value="">Keine freien Zeiten</option>';
+}
+function addWalk(){
+ const k=cday||todayK(),e=$('wkerr'),bid=$('wkb').value,s=S.find(x=>x.id===$('wks').value),t=$('wkt').value;
+ if(!bid||t===''){e.textContent='Für diesen Friseur sind keine Zeiten frei.';return}
+ loadSaved();if(!free(bid,k,+t,s.m)){e.textContent='Diese Uhrzeit wurde gerade gebucht. Wähle eine andere.';renderWalk(true);return}
+ const rec={code:newCode(),svc:[s.id],barber:bid,date:k,time:+t,dur:s.m,price:s.p,name:$('wkn').value.trim()||'Spontaner Kunde',tel:'',note:'',rem:'-',walk:1,src:'kapi',status:null,pay:{state:'bekliyor',method:null,amount:s.p,at:null},at:Date.now()};
+ saved.push(rec);known.add(rec.code);store();$('wkn').value='';e.textContent='';sel=rec.code;render();toast('Zum Kalender hinzugefügt · Code '+rec.code);
+}
+/* liste */
+function renderList(){
+ const fb=$('fb');if(!fb.options.length)fb.innerHTML='<option value="">Alle Friseure</option>'+B.map(b=>`<option value="${b.id}">${b.n}</option>`).join('');
+ const q=nname($('fq').value),qc=$('fq').value.trim().toUpperCase(),qt=ntel($('fq').value),r=$('fr').value,b=fb.value,fs=$('fs').value,t=todayK();
+ const wk=(()=>{const d=new Date();d.setDate(d.getDate()-7);return dk(d)})();
+ let L=saved.filter(s=>{
+  if(r==='today'&&s.date!==t)return false;if(r==='next'&&s.date<t)return false;if(r==='week'&&(s.date<wk||s.date>t))return false;
+  if(b&&s.barber!==b)return false;
+  if(fs==='iptal'&&live(s))return false;if(fs&&fs!=='iptal'&&!live(s))return false;
+  if(fs==='bekliyor'&&s.status)return false;if((fs==='geldi'||fs==='gelmedi')&&s.status!==fs)return false;if(fs==='odenmedi'&&s.pay.state!=='bekliyor')return false;
+  if(q&&!(nname(s.name).includes(q)||s.code.includes(qc)||(qt.length>=3&&ntel(s.tel).includes(qt))))return false;
+  return true});
+ L.sort((a,b)=>r==='week'||r==='all'?(b.date+hm(b.time)).localeCompare(a.date+hm(a.time)):(a.date+hm(a.time)).localeCompare(b.date+hm(b.time)));
+ $('rows').innerHTML=L.map(s=>`<tr class="rw" data-open="${s.code}" tabindex="0"><td>${when(s)}</td><td><b>${esc(s.name)}</b> ${twinBadge(s)}<br><span class="small">${esc(svcN(s))}${s.tel?' · '+esc(ftel(s.tel)):''}</span></td><td class="code">${s.code}</td><td>${esc(brN(s.barber))}</td><td>${stBadge(s)}</td><td class="num">${tl(s.price)}<br><span class="small">${payTxt(s)}</span></td></tr>`).join('');
+ $('rempty').innerHTML=L.length?'':'<div class="empty" style="margin-top:10px">Keine Termine passen zu diesem Filter.</div>';
+}
+/* ödemeler */
+function payRows(){return saved.filter(s=>s.pay&&(s.pay.state==='odendi'||s.pay.state==='iade')).sort((a,b)=>(b.pay.at||0)-(a.pay.at||0))}
+function renderPay(){
+ const t=todayK(),P=payRows(),dOf=s=>s.pay.at?dk(new Date(s.pay.at)):s.date;
+ const td=P.filter(s=>dOf(s)===t&&s.pay.state==='odendi'),wk=(()=>{const d=new Date();d.setDate(d.getDate()-6);return dk(d)})();
+ const sum=(a,m)=>a.filter(s=>!m||s.pay.method===m).reduce((x,s)=>x+s.pay.amount,0);
+ const w7=P.filter(s=>dOf(s)>=wk&&s.pay.state==='odendi'),ref=P.filter(s=>s.pay.state==='iade');
+ $('pk').innerHTML=kpi(tl(sum(td)),'heute vereinnahmt',1)+kpi(tl(sum(td,'nakit')),'heute bar')+kpi(tl(sum(td,'kart')),'heute per Karte')+kpi(tl(sum(td,'online')),'heute online (Demo)')+kpi(tl(sum(w7)),'letzte 7 Tage')+kpi(tl(sum(ref)),'erstattet');
+ $('prow').innerHTML=P.length?P.map(s=>`<tr class="rw" data-open="${s.code}" tabindex="0"><td>${s.pay.at?new Date(s.pay.at).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'—'}</td><td class="code">${s.code}</td><td>${esc(s.name)}</td><td>${s.pay.state==='iade'?'Erstattung · ':''}${PAYN[s.pay.method]||'—'}</td><td class="num">${s.pay.state==='iade'?'−':''}${tl(s.pay.amount)}</td></tr>`).join(''):'<tr><td colspan="5"><div class="empty">Noch keine Zahlungen.</div></td></tr>';
+ const pend=saved.filter(s=>live(s)&&s.pay.state==='bekliyor'&&s.date<=t&&s.status!=='gelmedi').sort((a,b)=>(a.date+hm(a.time)).localeCompare(b.date+hm(b.time)));
+ $('pend').innerHTML=pend.length?pend.map(s=>row(s)).join(''):'<div class="empty">Keine offenen Zahlungen.</div>';
+}
+function csv(){
+ const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const L=[['Zahlungszeit','Termindatum','Uhrzeit','Code','Kunde','Friseur','Dienstleistung','Status','Methode','Betrag'].map(q).join(';')].concat(payRows().map(s=>[s.pay.at?new Date(s.pay.at).toLocaleString('de-DE'):'',s.date,hm(s.time),s.code,s.name,brN(s.barber),svcN(s),s.pay.state==='iade'?'Erstattung':'Bezahlt',PAYN[s.pay.method]||'',(s.pay.state==='iade'?-1:1)*s.pay.amount].map(q).join(';')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.join('\r\n')],{type:'text/csv'}));a.download='quatro-berber-odemeler-'+todayK()+'.csv';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+/* ayrıntı */
+function openD(code){sel=code;confirmCx=null;render();$('drawer').classList.add('open');$('scrim').classList.add('open');$('drawer').setAttribute('aria-hidden','false');setTimeout(()=>$('dclose')?.focus(),60)}
+function closeD(){sel=null;$('drawer').classList.remove('open');$('scrim').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');render()}
+function renderDrawer(){
+ const r=sel&&byCode(sel);if(!r){$('drawer').innerHTML='';return}
+ const tw=twins(r),needV=live(r)&&tw.length&&!verified[r.code];
+ const p=r.pay;
+ $('drawer').innerHTML=`<div class="dhead"><div><div class="small">Buchungscode</div><div class="bigcode">${r.code}</div></div><button class="ib" id="dclose" aria-label="Schließen">✕</button></div>
+ <h2 style="margin-top:12px">${esc(r.name)} ${stBadge(r)}</h2>
+ <dl class="kv"><dt>Zeit</dt><dd>${fmtD(r.date,{day:'numeric',month:'long',weekday:'long'})} · ${hm(r.time)}–${hm(r.time+r.dur)}</dd><dt>Friseur</dt><dd>${esc(brN(r.barber))}</dd><dt>Dienstleistung</dt><dd>${esc(svcN(r))}</dd><dt>Betrag</dt><dd>${tl(r.price)}</dd><dt>Telefon</dt><dd>${r.tel?esc(ftel(r.tel)):'—'}</dd><dt>Notiz</dt><dd>${r.note?esc(r.note):'—'}</dd><dt>Quelle</dt><dd>${r.walk||r.src==='kapi'?'Spontan':'Online'}${r.demo?' · Beispieldaten':''}</dd><dt>Erstellt</dt><dd>${new Date(r.at).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</dd></dl>
+ ${tw.length?`<div class="box warn"><b>${tw.length} weitere Termine am selben Tag unter demselben Namen</b><div class="small">${tw.map(x=>`<span class="code">${x.code}</span> · ${hm(x.time)} · ${esc(brN(x.barber))}`).join('<br>')}</div>
+  ${needV?`<label for="vcode">Frage nach dem Kundencode und gib ihn ein</label><div class="match"><input id="vcode" placeholder="QT-XXXXXX" autocomplete="off"><button class="btn sm" id="vgo">Prüfen</button></div><div class="err" id="verr"></div>`:`<p class="small" style="margin:8px 0 0">✓ Code geprüft, richtiger Kunde.</p>`}</div>`:''}
+ ${live(r)?`<div class="box"><h3>Status</h3><div class="row"><button class="btn sm" data-st="geldi" data-c="${r.code}" ${needV?'disabled title="Zuerst den Code prüfen"':''}>${r.status==='geldi'?'✓ Eingecheckt':'Eingecheckt'}</button><button class="btn ghost sm" data-st="gelmedi" data-c="${r.code}" ${needV?'disabled':''}>${r.status==='gelmedi'?'✓ Nicht erschienen':'Nicht erschienen'}</button>${r.status?`<button class="btn ghost sm" data-st="" data-c="${r.code}">Status zurücksetzen</button>`:''}</div>${needV?'<p class="small" style="margin:8px 0 0">Diese Buttons werden nach der Codeprüfung aktiv.</p>':''}
+  <div class="row" style="margin-top:10px">${confirmCx===r.code?`<select id="cxr" style="flex:1 1 180px"><option>Kunde hat telefonisch abgesagt</option><option>Friseur ist erkrankt</option><option>Salon geschlossen</option><option>Sonstiges</option></select><button class="btn bad sm" data-cx2="${r.code}">Stornierung bestätigen</button><button class="btn ghost sm" data-cxno>Zurück</button>`:`<button class="btn bad sm" data-cx="${r.code}">Termin stornieren</button>`}</div></div>`:`<div class="box"><h3>Storniert</h3><p class="small" style="margin:0">${r.cancelBy==='dukkan'?'Salon':'Kunde'} hat storniert${r.cancelAt?' · '+new Date(r.cancelAt).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}${r.cancelReason?' · '+esc(r.cancelReason):''}.</p></div>`}
+ <div class="box"><h3>Zahlung</h3>
+  ${p.state==='odendi'?`<p style="margin:0 0 8px"><b>${tl(p.amount)}</b> · ${PAYN[p.method]||''} · ${p.at?new Date(p.at).toLocaleString('de-DE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}</p><button class="btn ghost sm" data-ref="${r.code}">Erstatten</button>`
+  :p.state==='iade'?`<p style="margin:0">${tl(p.amount)} wurden erstattet (Demo).</p>`
+  :live(r)?`<p class="small" style="margin:0 0 8px">${tl(r.price)} zu zahlen.</p><div class="row"><button class="btn sm" data-pay="nakit" data-c="${r.code}" ${needV?'disabled':''}>Barzahlung erhalten</button><button class="btn sm" data-pay="kart" data-c="${r.code}" ${needV?'disabled':''}>Kartenzahlung erhalten</button></div><p class="small">Demo: Es wird kein Geld eingezogen; nur der Eintrag ändert sich.</p>`:'<p class="small" style="margin:0">Es wurde keine Zahlung eingezogen.</p>'}
+ </div>`;
+}
+function mut(code,fn,msg){loadSaved();const r=byCode(code);if(!r)return;fn(r);store();render();if(msg)toast(msg)}
+
+/* olaylar */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-open]');if(!t)return;const d=t.dataset;
+ if(d.v){setView(d.v);return}
+ if(d.open){openD(d.open);return}
+ if(d.day){cday=d.day;renderCal();renderWalk(true);return}
+ if(d.st!==undefined&&d.c){mut(d.c,r=>{r.status=d.st||null},d.st==='geldi'?'Eingecheckt':d.st==='gelmedi'?'Als nicht erschienen markiert':'Status zurückgesetzt');if(view==='bugun')match();return}
+ if(d.pay&&d.c){mut(d.c,r=>{r.pay={state:'odendi',method:d.pay,amount:r.price,at:Date.now()};if(!r.status&&r.date===todayK())r.status='geldi'},'Zahlung erfasst');return}
+ if(d.ref){mut(d.ref,r=>{r.pay.state='iade';r.pay.refAt=Date.now()},'Erstattung erfasst (Demo)');return}
+ if(d.cx){confirmCx=d.cx;renderDrawer();return}
+ if(d.cxno!==undefined){confirmCx=null;renderDrawer();return}
+ if(d.cx2){const why=$('cxr')?.value||'';confirmCx=null;mut(d.cx2,r=>{r.status='iptal';r.cancelBy='dukkan';r.cancelAt=Date.now();r.cancelReason=why;if(r.pay.state==='odendi')r.pay.state='iade';else r.pay.state='yok'},'Termin storniert');return}
+ if(t.id==='dclose'){closeD();return}
+ if(t.id==='vgo'){const v=($('vcode').value||'').trim().toUpperCase(),r=byCode(sel);if(r&&v===r.code){verified[r.code]=1;renderDrawer();toast('Code geprüft')}else{$('verr').textContent=byCode(v)?'Dieser Code gehört zu einem anderen Termin: '+byCode(v).name+', '+hm(byCode(v).time)+'.':'Der Code stimmt nicht überein.'}return}
+ if(t.id==='mgo'){match();return}
+ if(t.id==='wkadd'){addWalk();return}
+ if(t.id==='csv'){csv();return}
+ if(t.id==='out'){try{sessionStorage.removeItem(SKEY)}catch(_){}location.reload();return}
+ if(t.id==='reset'){if(t.dataset.sure){resetDemo();known=new Set(saved.map(s=>s.code));verified={};sel=null;t.textContent='Demo zurücksetzen';delete t.dataset.sure;render();toast('Demodaten zurückgesetzt')}else{t.dataset.sure='1';t.textContent='Zurücksetzen bestätigen'}return}
+});
+$('scrim').addEventListener('click',closeD);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel)closeD();if(e.key==='Enter'){if(e.target.id==='mcode')match();else if(e.target.id==='vcode')$('vgo').click();else if(e.target.matches('tr[data-open]'))openD(e.target.dataset.open)}});
+['fq','fr','fb','fs'].forEach(id=>$(id).addEventListener('input',renderList));
+$('wkb').addEventListener('change',()=>renderWalk(true));$('wks').addEventListener('change',()=>renderWalk(true));
+
+function boot(){
+ if(boot.done)return;boot.done=1;
+ seedDemo();loadSaved();known=new Set(saved.map(s=>s.code));
+ setView(view);
+ onSync(()=>{const fresh=saved.filter(s=>!known.has(s.code));fresh.forEach(s=>known.add(s.code));
+  if(fresh.length)toast('Neuer Termin: '+fresh[0].name+' · '+when(fresh[0])+' · '+fresh[0].code);render()});
+ setInterval(render,60000);
+}
+gate();
+}
+</script>
+</body>
+</html>

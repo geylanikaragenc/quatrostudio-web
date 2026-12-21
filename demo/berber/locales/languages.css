@@ -1,0 +1,6 @@
+.qb-language{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px 12px;background:var(--soft,#f8f6f1);color:var(--ink,#121212);font:600 14px/1.3 Figtree,system-ui,sans-serif}
+.qb-language a{display:inline-flex;align-items:center;min-height:36px;padding:6px 10px;border-radius:999px;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.qb-language a[aria-current="page"]{background:var(--acc,#d4af37);color:var(--accink,#121212);text-decoration:none}
+.qb-language a:focus-visible{outline:2px solid var(--acct,#8a6d12);outline-offset:2px}
+html[lang="de"] body{overflow-wrap:anywhere}
+html[lang="de"] .hd .l{overflow-wrap:normal}

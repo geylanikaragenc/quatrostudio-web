@@ -107,7 +107,10 @@ async function run() {
       const response = await page.goto(origin + target, { waitUntil: 'load' });
       if (!response?.ok()) { failures.add(`${target}: HTML load failed`); continue; }
       const info = await checkLayout(page, target);
-      if (!target.startsWith('/demo/')) {
+      if (target.startsWith('/demo/berber/')) {
+        const expect = target.match(/^\/demo\/berber\/(en|de)\//)?.[1] ?? 'tr';
+        if (info.lang !== expect) failures.add(`${target}: lang is ${info.lang}, expected ${expect}`);
+      } else if (!target.startsWith('/demo/')) {
         const expected = locales.find(([, p]) => p !== '/' && target.startsWith(p))?.[0] ?? 'tr';
         if (info.lang !== expected) failures.add(`${target}: lang is ${info.lang}, expected ${expected}`);
       }
@@ -151,6 +154,9 @@ async function run() {
             const title = card.getByRole('heading', { name: 'QuaTro Berber', exact: true });
             await title.waitFor({ timeout: 3500 });
             assert.equal(await card.locator('a').count(), 3);
+            const berberPath = '/demo/berber/' + (lang === 'tr' ? '' : lang + '/');
+            assert.deepEqual(await card.locator('a').evaluateAll(a => a.map(el => el.getAttribute('href'))),
+              [berberPath, berberPath + 'musteri.html', berberPath + 'panel.html']);
             await p.waitForFunction(() => document.activeElement?.matches('#dumen-sahne .ilke-pencere h3'), null, { timeout: 3500 });
             const bounds = await card.boundingBox();
             assert.ok(bounds && bounds.x >= -1 && bounds.x + bounds.width <= width + 1,
@@ -175,7 +181,8 @@ async function run() {
           assert.equal(await p.locator('main#qs-content').count(), 1, 'exactly one main landmark');
           assert.equal(await p.locator('.qs-skip[href="#qs-content"]').count(), 1, 'skip link must target main content');
           await visible(p.locator('#zaman li'), 'roadmap items must render without scripts');
-          await visible(p.locator('#oyunlar noscript a[href$="demo/berber/"]'), 'Berber no-script launcher must be usable');
+          const berberPath = '/demo/berber/' + (lang === 'tr' ? '' : lang + '/');
+          await visible(p.locator(`#oyunlar noscript a[href="${berberPath}"]`), 'Berber no-script launcher must be usable');
         } finally { await ctx.close(); }
       });
     }
