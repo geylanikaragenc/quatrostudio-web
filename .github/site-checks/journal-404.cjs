@@ -95,10 +95,12 @@ async function execute() {
         const nextLocale = locales.find(x=>x[0]===next);
         await page.locator(`a[data-locale="${next}"]`).click();
         assert.equal(page.url(),path+'#'+next);
-        assert.equal(await page.locator('html').getAttribute('lang'),next);
+        // The page switches language on 'hashchange', which the browser fires as a separate task
+        // after the fragment navigation, so wait for it instead of reading the state at once.
+        await page.waitForFunction(([l,id])=>document.documentElement.lang===l&&document.activeElement?.id===id,[next,next],{timeout:5000});
         assert.equal(await page.getByRole('heading',{name:nextLocale[2]}).evaluate(el=>document.activeElement===el),true);
         await page.goBack();
-        assert.equal(await page.locator('html').getAttribute('lang'),lang);
+        await page.waitForFunction(l=>document.documentElement.lang===l,lang,{timeout:5000});
       }
       assert.deepEqual(errors,[]);
       await context.close();
